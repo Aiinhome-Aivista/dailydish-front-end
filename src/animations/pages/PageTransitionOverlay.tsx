@@ -31,7 +31,7 @@ const AnimatedLogo = () => {
         }
       `}</style>
       <div
-        className="absolute w-24 h-24 bg-[#E6E6D8] rounded-full blur-2xl -z-10 top-8"
+        className="absolute w-24 h-24 bg-[#F3E5D8] rounded-full blur-2xl -z-10 top-8"
         style={{ animation: 'glow-pulse 3s ease-in-out infinite' }}
       />
       <svg
@@ -39,7 +39,7 @@ const AnimatedLogo = () => {
         height="120"
         viewBox="0 0 200 200"
         xmlns="http://www.w3.org/2000/svg"
-        style={{ color: '#F2F0E4', animation: 'bounce-in 1s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards' }}
+        style={{ color: '#FFF6EB', animation: 'bounce-in 1s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards' }}
       >
         {/* Smoke Group */}
         <g style={{ transformOrigin: 'bottom' }}>
@@ -137,7 +137,7 @@ const PageTransitionOverlay = ({ isTransitioning, direction = 'bottom' }: PageTr
                 initial="initial"
                 animate="animate"
                 exit="exit"
-                className="h-full w-[20vw] bg-linear-to-b from-brand-dark to-[#7A8F63]"
+                className="h-full w-[20vw] bg-linear-to-b from-brand-dark to-[#9C6644]"
               />
             ))}
 

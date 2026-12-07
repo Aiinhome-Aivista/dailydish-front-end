@@ -42,7 +42,7 @@ const SuitabilityModal: React.FC<SuitabilityModalProps> = ({ isOpen, onClose, ca
                         initial={{ opacity: 0, scale: 0.9, y: 20 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.9, y: 20 }}
-                        className="relative w-full max-w-md  bg-[#CEDEBDB2]   backdrop-blur-lg rounded-4xl shadow-2xl  overflow-hidden max-h-[85vh] flex flex-col"
+                        className="relative w-full max-w-md  bg-[#FFF0E5B2]   backdrop-blur-lg rounded-4xl shadow-2xl  overflow-hidden max-h-[85vh] flex flex-col"
                     >
                         {/* Sticky Header */}
                         <div className="sticky top-0 z-20 h-28 bg-brand-accent flex items-center px-8 overflow-hidden shrink-0">

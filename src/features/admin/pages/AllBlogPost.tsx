@@ -112,7 +112,7 @@ const AllBlogPost = () => {
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.95 }}
-                    className="group relative flex flex-col p-4 rounded-4xl cursor-pointer transition-all duration-500 bg-[#CEDEBDB2] backdrop-blur-xl border border-white/30 hover:shadow-xl hover:scale-[1.01]"
+                    className="group relative flex flex-col p-4 rounded-4xl cursor-pointer transition-all duration-500 bg-[#FFF0E5B2] backdrop-blur-xl border border-white/30 hover:shadow-xl hover:scale-[1.01]"
                   >
                     <div className="h-40 w-full mb-5 overflow-hidden rounded-2xl relative">
                       <img
@@ -132,16 +132,16 @@ const AllBlogPost = () => {
 
                     <div className="flex flex-col grow">
                       <div className="mb-2">
-                        <h4 className="text-xl font-bold mb-1 text-[#3e5035] line-clamp-1">{post.menu_name}</h4>
-                        <div className="flex items-center gap-2 text-[#5e7054] text-xs font-medium">
+                        <h4 className="text-xl font-bold mb-1 text-[#231915] line-clamp-1">{post.menu_name}</h4>
+                        <div className="flex items-center gap-2 text-[#6B5344] text-xs font-medium">
                           <Users size={14} className="text-brand-accent" />
-                          <span>By <span className="text-[#3e5035] font-bold">{post.shared_by}</span></span>
+                          <span>By <span className="text-[#231915] font-bold">{post.shared_by}</span></span>
                           <span className="w-1 h-1 rounded-full bg-brand-dark/10" />
                           <span>{new Date(post.created_at).toLocaleDateString()}</span>
                         </div>
                       </div>
 
-                      <p className="text-sm leading-relaxed text-[#5e7054] mb-6 line-clamp-3 italic">"{post.comment}"</p>
+                      <p className="text-sm leading-relaxed text-[#6B5344] mb-6 line-clamp-3 italic">"{post.comment}"</p>
 
                       <div className="mt-auto pt-6 border-t border-brand-dark/5 flex items-center justify-between gap-3">
                         <button

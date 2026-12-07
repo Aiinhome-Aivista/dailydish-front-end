@@ -91,10 +91,10 @@ const Community = () => {
                                         />
                                     </div>
                                     <div className="flex flex-col justify-center">
-                                        <h3 className="text-lg font-bold text-[#3e5035] leading-snug line-clamp-2">
+                                        <h3 className="text-lg font-bold text-[#231915] leading-snug line-clamp-2">
                                             {post.menu_name}
                                         </h3>
-                                        <span className="text-xs font-bold text-[#7A8F63] uppercase tracking-wider mt-1">
+                                        <span className="text-xs font-bold text-[#9C6644] uppercase tracking-wider mt-1">
                                             By {post.shared_by}
                                         </span>
                                     </div>
@@ -107,7 +107,7 @@ const Community = () => {
                                         const normalizedRating = post.rating / 2;
                                         return (
                                             <span key={i} className="relative">
-                                                <Star size={14} className="text-[#43533426]" />
+                                                <Star size={14} className="text-[#23191526]" />
                                                 {normalizedRating >= starValue ? (
                                                     <Star size={14} className="text-brand-accent fill-brand-accent absolute inset-0" />
                                                 ) : normalizedRating >= starValue - 0.5 ? (
@@ -131,17 +131,17 @@ const Community = () => {
                                 {/* Footer Info */}
                                 <div className="mt-auto flex items-center justify-between pt-4 border-t border-white/20">
                                     <div className="flex gap-3">
-                                        <div className="flex items-center gap-1 text-[#3e5035]">
+                                        <div className="flex items-center gap-1 text-[#231915]">
                                             <Clock size={12} />
                                             <span className="text-[9px] font-bold uppercase tracking-widest">{post.meal_details?.time_breakdown?.cook_time || 'N/A'}</span>
                                         </div>
-                                        <div className="flex items-center gap-1 text-[#3e5035]">
+                                        <div className="flex items-center gap-1 text-[#231915]">
                                             <Users size={12} />
                                             <span className="text-[9px] font-bold uppercase tracking-widest">Serves {post.meal_details?.servings || '1'}</span>
                                         </div>
                                     </div>
 
-                                    <div className="flex items-center gap-1.5 text-[#7A8F63] hover:text-brand-dark font-bold text-[9px] uppercase tracking-widest transition-colors group/btn">
+                                    <div className="flex items-center gap-1.5 text-[#9C6644] hover:text-brand-dark font-bold text-[9px] uppercase tracking-widest transition-colors group/btn">
                                         Review
                                         <ArrowRight size={12} className="group-hover/btn:translate-x-1 transition-transform" />
                                     </div>

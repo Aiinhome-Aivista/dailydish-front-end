@@ -80,13 +80,13 @@ const ManageBlogPost = () => {
         </div>
 
         {/* Tab Switcher */}
-        <motion.div layout className="flex bg-[#F1EDDC] rounded-full p-1.5 w-fit">
+        <motion.div layout className="flex bg-[#FFF6EB] rounded-full p-1.5 w-fit">
           <motion.button
             layout
             onClick={() => setActiveTab('published')}
             className={`px-6 py-2 rounded-full text-sm font-bold transition-all cursor-pointer ${activeTab === 'published'
-              ? 'bg-[#7A8F63] text-white shadow-md'
-              : 'text-[#3e5035] hover:bg-black/5'
+              ? 'bg-[#9C6644] text-white shadow-md'
+              : 'text-[#231915] hover:bg-black/5'
               }`}
           >
             Published Post
@@ -95,8 +95,8 @@ const ManageBlogPost = () => {
             layout
             onClick={() => setActiveTab('pending')}
             className={`px-6 py-2 rounded-full text-sm font-bold transition-all cursor-pointer ${activeTab === 'pending'
-              ? 'bg-[#7A8F63] text-white shadow-md'
-              : 'text-[#3e5035] hover:bg-black/5'
+              ? 'bg-[#9C6644] text-white shadow-md'
+              : 'text-[#231915] hover:bg-black/5'
               }`}
           >
             Under Review
@@ -105,8 +105,8 @@ const ManageBlogPost = () => {
             layout
             onClick={() => setActiveTab('rejected')}
             className={`px-6 py-2 rounded-full text-sm font-bold transition-all cursor-pointer ${activeTab === 'rejected'
-              ? 'bg-[#7A8F63] text-white shadow-md'
-              : 'text-[#3e5035] hover:bg-black/5'
+              ? 'bg-[#9C6644] text-white shadow-md'
+              : 'text-[#231915] hover:bg-black/5'
               }`}
           >
             Rejected Post
@@ -125,7 +125,7 @@ const ManageBlogPost = () => {
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9 }}
-                className="group relative flex flex-col p-4 rounded-4xl cursor-pointer transition-all duration-500 bg-[#CEDEBDB2] backdrop-blur-xl border border-white/30 hover:shadow-xl hover:scale-[1.01]"
+                className="group relative flex flex-col p-4 rounded-4xl cursor-pointer transition-all duration-500 bg-[#FFF0E5B2] backdrop-blur-xl border border-white/30 hover:shadow-xl hover:scale-[1.01]"
                 onClick={() => navigate(`/blog/${encodeURIComponent(post.menu_name.toLowerCase().trim().replace(/\s+/g, '-'))}`, { state: { post } })}
               >
                 {/* Image Container */}
@@ -143,11 +143,11 @@ const ManageBlogPost = () => {
 
                 {/* Content */}
                 <div className="flex flex-col grow">
-                  <h3 className="text-xl font-bold mb-2 text-[#3e5035]">
+                  <h3 className="text-xl font-bold mb-2 text-[#231915]">
                     {post.menu_name}
                   </h3>
 
-                  <p className="text-sm leading-relaxed text-[#5e7054] mb-4 line-clamp-3">
+                  <p className="text-sm leading-relaxed text-[#6B5344] mb-4 line-clamp-3">
                     {post.comment}
                   </p>
 
@@ -158,7 +158,7 @@ const ManageBlogPost = () => {
                       const normalizedRating = post.rating / 2;
                       return (
                         <span key={i} className="relative">
-                          <Star size={14} className="text-[#43533426]" />
+                          <Star size={14} className="text-[#23191526]" />
                           {normalizedRating >= starValue ? (
                             <Star size={14} className="text-brand-accent fill-brand-accent absolute inset-0" />
                           ) : normalizedRating >= starValue - 0.5 ? (
@@ -203,7 +203,7 @@ const ManageBlogPost = () => {
                                 }
                               });
                             }}
-                            className="w-10 h-10 flex items-center justify-center bg-[#7A8F63] text-white rounded-xl shadow-lg transition-all active:scale-95 hover:bg-[#6b7e56] hover:shadow-xl group/edit"
+                            className="w-10 h-10 flex items-center justify-center bg-[#9C6644] text-white rounded-xl shadow-lg transition-all active:scale-95 hover:bg-[#6b7e56] hover:shadow-xl group/edit"
                           >
                             <span className="material-symbols-outlined text-lg transition-transform group-hover/edit:rotate-12">edit</span>
                           </button>
@@ -222,7 +222,7 @@ const ManageBlogPost = () => {
             ))
           ) : (
             <div className="col-span-full flex flex-col justify-center items-center py-32">
-              <div className="w-16 h-16 bg-[#43533414] rounded-full flex items-center justify-center mb-4">
+              <div className="w-16 h-16 bg-[#23191514] rounded-full flex items-center justify-center mb-4">
                 <span className="material-symbols-outlined text-brand-accent text-3xl">
                   {activeTab === 'published' ? 'article' : activeTab === 'pending' ? 'schedule' : 'error'}
                 </span>

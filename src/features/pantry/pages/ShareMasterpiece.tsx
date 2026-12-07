@@ -97,7 +97,7 @@ const ShareMasterpiece = () => {
 
             {/* Upload Area */}
             <div
-                className={`relative w-full aspect-[33/9] rounded-[2.5rem] border-2 border-dashed border-[#7A8F63]/30 bg-[#F1EDDC] flex flex-col items-center justify-center gap-6`}
+                className={`relative w-full aspect-[33/9] rounded-[2.5rem] border-2 border-dashed border-[#9C6644]/30 bg-[#FFF6EB] flex flex-col items-center justify-center gap-6`}
                 onClick={() => {
                     if (!selectedImage) return;
                     setSelectedImage(null);
@@ -124,10 +124,10 @@ const ShareMasterpiece = () => {
                             <span className="material-symbols-outlined">add_a_photo</span>
                         </div>
                         <div className="text-center space-y-1">
-                            <h3 className="text-lg font-bold text-[#3e5035]">Click or drag your dish photo here</h3>
+                            <h3 className="text-lg font-bold text-[#231915]">Click or drag your dish photo here</h3>
                             <p className="text-xs text-brand-dark">High-resolution PNG or JPG (Max 10MB)</p>
                         </div>
-                        <label className="bg-brand-primary hover:bg-[#a3b987] text-[#3e5035] px-14 py-3.5 rounded-2xl font-bold text-sm transition-all cursor-pointer hover:shadow-md active:scale-95">
+                        <label className="bg-brand-primary hover:bg-[#FDBA74] text-[#231915] px-14 py-3.5 rounded-2xl font-bold text-sm transition-all cursor-pointer hover:shadow-md active:scale-95">
                             Select File
                             <input type="file" className="hidden" accept="image/*" onChange={handleImageChange} />
                         </label>
@@ -166,14 +166,14 @@ const ShareMasterpiece = () => {
                             [&::-webkit-slider-thumb]:w-5 
                             [&::-webkit-slider-thumb]:h-5 
                             [&::-webkit-slider-thumb]:rounded-full 
-                            [&::-webkit-slider-thumb]:bg-[#95B974]
+                            [&::-webkit-slider-thumb]:bg-[#F48C06]
                             [&::-webkit-slider-thumb]:border-[3px]
                             [&::-webkit-slider-thumb]:border-white
                             [&::-webkit-slider-thumb]:shadow-md
                             [&::-moz-range-thumb]:w-7 
                             [&::-moz-range-thumb]:h-7 
                             [&::-moz-range-thumb]:rounded-full 
-                            [&::-moz-range-thumb]:bg-[#95B974]
+                            [&::-moz-range-thumb]:bg-[#F48C06]
                             [&::-moz-range-thumb]:border-[3px]
                             [&::-moz-range-thumb]:border-white
                             [&::-moz-range-thumb]:shadow-md"
@@ -192,19 +192,19 @@ const ShareMasterpiece = () => {
                     value={story}
                     onChange={(e) => setStory(e.target.value)}
                     placeholder="Tell the community how it went. Any custom tweaks to the recipe?"
-                    className="w-full h-30 bg-[#F1EDDC] border border-[#95B97480] rounded-2xl p-4 text-brand-accent placeholder:text-brand-accent focus:outline-none focus:border-[#7A8F63]/40  text-xs"
+                    className="w-full h-30 bg-[#FFF6EB] border border-[#F48C0680] rounded-2xl p-4 text-brand-accent placeholder:text-brand-accent focus:outline-none focus:border-[#9C6644]/40  text-xs"
                 />
             </div>
 
             {/* Actions */}
             <div className="flex flex-col sm:flex-row justify-end gap-6 pt-6 text-xs">
-                <button className="px-5 py-3.5 rounded-xl font-bold border border-[#95B974]  text-brand-dark hover:bg-[#E8EDDE] transition-all shadow-sm active:scale-95 cursor-pointer">
+                <button className="px-5 py-3.5 rounded-xl font-bold border border-[#F48C06]  text-brand-dark hover:bg-[#FFF4EC] transition-all shadow-sm active:scale-95 cursor-pointer">
                     Save to Draft
                 </button>
                 <button
                     onClick={handleShare}
                     disabled={isLoading || isShared}
-                    className="px-5 py-3.5 rounded-xl font-bold bg-brand-accent text-brand-dark hover:bg-[#84a863] transition-all active:scale-95 flex items-center justify-center gap-2 min-w-[180px] cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
+                    className="px-5 py-3.5 rounded-xl font-bold bg-brand-accent text-brand-dark hover:bg-[#EA580C] transition-all active:scale-95 flex items-center justify-center gap-2 min-w-[180px] cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
                 >
                     {isLoading ? (
                         <>

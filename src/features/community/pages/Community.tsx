@@ -332,7 +332,7 @@ const Community = () => {
                                             className="group h-full cursor-pointer"
                                             onClick={() => navigate(`/blog/${createSlug(post.menu_name)}`, { state: { post } })}
                                         >
-                                            <div className="bg-[#CEDEBDB2] backdrop-blur-xl border border-white/30 rounded-3xl overflow-hidden shadow-[0_4px_9px_5px_rgba(0,0,0,0.05)] hover:shadow-xl hover:scale-[1.01] transition-all duration-500 flex flex-col h-full p-4">
+                                            <div className="bg-[#FFF0E5B2] backdrop-blur-xl border border-white/30 rounded-3xl overflow-hidden shadow-[0_4px_9px_5px_rgba(0,0,0,0.05)] hover:shadow-xl hover:scale-[1.01] transition-all duration-500 flex flex-col h-full p-4">
                                                 {/* Image & Header Row */}
                                                 <div className="flex gap-4 mb-4">
                                                     <div className="relative w-24 h-24 rounded-2xl overflow-hidden flex-shrink-0 border border-white/50 shadow-sm">
@@ -346,11 +346,11 @@ const Community = () => {
                                                         />
                                                     </div>
                                                     <div className="flex flex-col justify-center min-w-0">
-                                                        <h3 className="text-lg font-bold text-[#3e5035] leading-snug line-clamp-2 group-hover:text-brand-dark transition-colors mb-1">
+                                                        <h3 className="text-lg font-bold text-[#231915] leading-snug line-clamp-2 group-hover:text-brand-dark transition-colors mb-1">
                                                             {post.menu_name}
                                                         </h3>
                                                         <div className="flex flex-col gap-0.5">
-                                                            <span className="text-xs font-bold text-[#7A8F63] uppercase tracking-wider truncate">
+                                                            <span className="text-xs font-bold text-[#9C6644] uppercase tracking-wider truncate">
                                                                 By {post.shared_by}
                                                             </span>
                                                             <span className="text-[10px] text-brand-dark/50 font-bold uppercase tracking-widest">
@@ -367,7 +367,7 @@ const Community = () => {
                                                         const normalizedRating = post.rating / 2;
                                                         return (
                                                             <span key={i} className="relative">
-                                                                <Star size={14} className="text-[#43533426]" />
+                                                                <Star size={14} className="text-[#23191526]" />
                                                                 {normalizedRating >= starValue ? (
                                                                     <Star size={14} className="text-brand-accent fill-brand-accent absolute inset-0" />
                                                                 ) : normalizedRating >= starValue - 0.5 ? (
@@ -392,17 +392,17 @@ const Community = () => {
                                                     {/* Footer Info */}
                                                     <div className="mt-auto flex items-center justify-between pt-4 border-t border-white/10">
                                                         <div className="flex gap-4">
-                                                            <div className="flex items-center gap-1.5 text-[#3e5035]">
+                                                            <div className="flex items-center gap-1.5 text-[#231915]">
                                                                 <Clock size={14} />
                                                                 <span className="text-[10px] font-bold uppercase tracking-widest">{post.meal_details?.time_breakdown?.cook_time || 'N/A'}</span>
                                                             </div>
-                                                            <div className="flex items-center gap-1.5 text-[#3e5035]">
+                                                            <div className="flex items-center gap-1.5 text-[#231915]">
                                                                 <Users size={14} />
                                                                 <span className="text-[10px] font-bold uppercase tracking-widest">Serves {post.meal_details?.servings || '1'}</span>
                                                             </div>
                                                         </div>
 
-                                                        <div className="flex items-center gap-2 text-[#7A8F63] hover:text-brand-dark font-bold text-[10px] uppercase tracking-widest transition-colors group/btn">
+                                                        <div className="flex items-center gap-2 text-[#9C6644] hover:text-brand-dark font-bold text-[10px] uppercase tracking-widest transition-colors group/btn">
                                                             Review
                                                             <ArrowRight size={14} className="group-hover/btn:translate-x-1 transition-transform" />
                                                         </div>
@@ -419,7 +419,7 @@ const Community = () => {
                                         <button
                                             onClick={() => handlePageChange(currentPage - 1)}
                                             disabled={currentPage === 1}
-                                            className={`w-10 h-10 rounded-full border border-[#43533414] flex items-center justify-center transition-all ${currentPage === 1 ? 'text-gray-300 cursor-not-allowed' : 'text-brand-dark hover:bg-white hover:shadow-md'}`}
+                                            className={`w-10 h-10 rounded-full border border-[#23191514] flex items-center justify-center transition-all ${currentPage === 1 ? 'text-gray-300 cursor-not-allowed' : 'text-brand-dark hover:bg-white hover:shadow-md'}`}
                                         >
                                             <ArrowLeft size={18} />
                                         </button>
@@ -429,7 +429,7 @@ const Community = () => {
                                                 <button
                                                     key={page}
                                                     onClick={() => handlePageChange(page)}
-                                                    className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold transition-all ${currentPage === page ? 'bg-brand-accent text-white scale-110 shadow-lg shadow-brand-accent/20' : 'bg-[#CEDEBD36] text-brand-dark hover:bg-white hover:shadow-md'}`}
+                                                    className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold transition-all ${currentPage === page ? 'bg-brand-accent text-white scale-110 shadow-lg shadow-brand-accent/20' : 'bg-[#FFF0E536] text-brand-dark hover:bg-white hover:shadow-md'}`}
                                                 >
                                                     {page}
                                                 </button>
@@ -439,7 +439,7 @@ const Community = () => {
                                         <button
                                             onClick={() => handlePageChange(currentPage + 1)}
                                             disabled={currentPage === totalPages}
-                                            className={`w-10 h-10 rounded-full border border-[#43533414] flex items-center justify-center transition-all ${currentPage === totalPages ? 'text-gray-300 cursor-not-allowed' : 'text-brand-dark hover:bg-white hover:shadow-md'}`}
+                                            className={`w-10 h-10 rounded-full border border-[#23191514] flex items-center justify-center transition-all ${currentPage === totalPages ? 'text-gray-300 cursor-not-allowed' : 'text-brand-dark hover:bg-white hover:shadow-md'}`}
                                         >
                                             <ArrowRight size={18} />
                                         </button>

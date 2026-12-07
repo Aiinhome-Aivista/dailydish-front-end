@@ -46,9 +46,9 @@ export const ToastProvider = ({ children }: ToastProviderProps) => {
        content: (props: any) => {
   const styles = {
     success: {
-      bg: "bg-[#829F70]",
-      border: "border-[#95B974]",
-      icon: <CheckCircle className="w-6 h-6 text-[#95B974]" />,
+      bg: "bg-[#EA580C]",
+      border: "border-[#F48C06]",
+      icon: <CheckCircle className="w-6 h-6 text-[#F48C06]" />,
     },
     info: {
       bg: "bg-blue-900",
@@ -80,7 +80,7 @@ export const ToastProvider = ({ children }: ToastProviderProps) => {
 
       {/* Text */}
       <div className="flex-1">
-        <h3 className="text-[#FAF1E4] font-bold text-lg tracking-wide">
+        <h3 className="text-[#FFFBF5] font-bold text-lg tracking-wide">
           {props.message.summary}
         </h3>
         <p className="text-white/80 text-sm font-medium mt-0.5 leading-relaxed">

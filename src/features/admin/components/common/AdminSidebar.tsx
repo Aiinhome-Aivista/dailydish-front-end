@@ -20,7 +20,7 @@ const AdminSidebar = ({ isSidebarOpen, isSidebarCollapsed, setIsSidebarCollapsed
     return (
         <aside className={`fixed inset-y-0 left-0 z-50 ${isSidebarCollapsed ? 'lg:w-24' : 'lg:w-64'} w-64 bg-brand-beige border-r border-brand-primary transform transition-all duration-300 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
             <div className="flex flex-col h-full">
-                <div className={`flex items-center ${isSidebarCollapsed ? 'justify-center' : 'justify-between'} px-6 h-20 bg-[#CEDEBD] shrink-0 transition-all mb-6`}>
+                <div className={`flex items-center ${isSidebarCollapsed ? 'justify-center' : 'justify-between'} px-6 h-20 bg-[#FFF0E5] shrink-0 transition-all mb-6`}>
                     <div className="flex items-center gap-3">
                         <div className="w-10 h-10 bg-brand-accent rounded-xl flex items-center justify-center font-bold text-white shadow-[0_0_15px_rgba(111,154,78,0.2)] flex-shrink-0">
                             {localStorage.getItem('admin_username')?.charAt(0).toUpperCase() || 'A'}
@@ -44,7 +44,7 @@ const AdminSidebar = ({ isSidebarOpen, isSidebarCollapsed, setIsSidebarCollapsed
                             <button
                                 key={idx}
                                 onClick={() => navigate(item.path)}
-                                className={`w-full flex items-center ${isSidebarCollapsed ? 'justify-center' : 'gap-3 px-4'} py-3 rounded-xl font-bold text-sm transition-all duration-300 ${isActive ? 'bg-[#CEDEBD36] text-brand-accent border border-brand-light' : 'text-brand-primary hover:bg-brand-light/50 hover:text-brand-dark'}`}
+                                className={`w-full flex items-center ${isSidebarCollapsed ? 'justify-center' : 'gap-3 px-4'} py-3 rounded-xl font-bold text-sm transition-all duration-300 ${isActive ? 'bg-[#FFF0E536] text-brand-accent border border-brand-light' : 'text-brand-primary hover:bg-brand-light/50 hover:text-brand-dark'}`}
                                 title={isSidebarCollapsed ? item.label : ''}
                             >
                                 <item.icon size={20} className="flex-shrink-0" />

@@ -82,7 +82,7 @@ const NutritionalScoring = () => {
           <section className="mb-16">
             <h2 className="text-3xl font-bold text-brand-dark mb-8 text-center">Macro-Nutrient Breakdown</h2>
             <Carousel>
-              <div className="bg-[#435334B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6 text-center h-full">
+              <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6 text-center h-full">
                 <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
                   <span className="text-2xl">🥩</span>
                 </div>
@@ -96,7 +96,7 @@ const NutritionalScoring = () => {
                 </div>
               </div>
 
-              <div className="bg-[#435334B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg  p-6 text-center h-full">
+              <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg  p-6 text-center h-full">
                 <div className="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
                   <span className="text-2xl">🍞</span>
                 </div>
@@ -110,7 +110,7 @@ const NutritionalScoring = () => {
                 </div>
               </div>
 
-              <div className="bg-[#435334B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6 text-center h-full">
+              <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6 text-center h-full">
                 <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
                   <span className="text-2xl">🧈</span>
                 </div>
@@ -124,7 +124,7 @@ const NutritionalScoring = () => {
                 </div>
               </div>
 
-              <div className="bg-[#435334B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6 text-center h-full">
+              <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6 text-center h-full">
                 <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
                   <span className="text-2xl">🥦</span>
                 </div>
@@ -138,7 +138,7 @@ const NutritionalScoring = () => {
                 </div>
               </div>
 
-              <div className="bg-[#435334B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6 text-center h-full">
+              <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6 text-center h-full">
                 <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
                   <span className="text-2xl">💊</span>
                 </div>
@@ -195,28 +195,28 @@ const NutritionalScoring = () => {
           <section className="mb-16">
             <h2 className="text-3xl font-bold text-brand-dark mb-8 text-center">Additional Nutritional Features</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="bg-[#435334B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6">
+              <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6">
                 <h3 className="text-xl font-semibold  mb-4">Calorie Tracking</h3>
                 <p className="">
                   Precise calorie calculations for each recipe, helping you manage your daily
                   energy intake and maintain your target weight goals.
                 </p>
               </div>
-              <div className="bg-[#435334B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6">
+              <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6">
                 <h3 className="text-xl font-semibold  mb-4">Portion Control</h3>
                 <p className="">
                   Nutritional information is provided per serving, making it easy to adjust
                   portions and understand the impact on your overall nutrition.
                 </p>
               </div>
-              <div className="bg-[#435334B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6">
+              <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6">
                 <h3 className="text-xl font-semibold  mb-4">Allergen Information</h3>
                 <p className="">
                   Clear identification of common allergens and dietary restrictions,
                   ensuring safe and suitable meal choices for everyone.
                 </p>
               </div>
-              <div className="bg-[#435334B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6">
+              <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6">
                 <h3 className="text-xl font-semibold  mb-4">Customizable Goals</h3>
                 <p className="">
                   Set personal nutritional targets and receive recommendations

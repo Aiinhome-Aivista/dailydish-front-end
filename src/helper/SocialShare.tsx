@@ -52,7 +52,7 @@ const SocialShare = () => {
           href={link.href}
           target="_blank"
           rel="noopener noreferrer"
-          className={`w-9 h-9 flex items-center justify-center border border-[#7A8F63]/20 rounded-full text-[#7A8F63] hover:bg-white/50 transition-all shadow-sm ${link.color}`}
+          className={`w-9 h-9 flex items-center justify-center border border-[#9C6644]/20 rounded-full text-[#9C6644] hover:bg-white/50 transition-all shadow-sm ${link.color}`}
           title={`Share on ${link.name}`}
         >
           {link.icon}
@@ -61,7 +61,7 @@ const SocialShare = () => {
 
       <button
         onClick={handleCopyLink}
-        className={`w-9 h-9 flex items-center justify-center border border-[#7A8F63]/20 rounded-full transition-all shadow-sm ${copied ? "text-[#435334] border-[#435334]/50 bg-white/50" : "text-[#7A8F63] hover:text-brand-dark hover:bg-white/50"
+        className={`w-9 h-9 flex items-center justify-center border border-[#9C6644]/20 rounded-full transition-all shadow-sm ${copied ? "text-[#231915] border-[#231915]/50 bg-white/50" : "text-[#9C6644] hover:text-brand-dark hover:bg-white/50"
           }`}
         title={copied ? "Link Copied!" : "Copy Link"}
       >

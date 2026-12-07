@@ -109,7 +109,7 @@ const SavedRecipes = () => {
                                     recipeId: recipe.menu_name
                                 }
                             })}
-                            className="group relative flex flex-col p-4 rounded-4xl cursor-pointer transition-all duration-500 bg-[#CEDEBDB2] backdrop-blur-xl border border-white/30 hover:shadow-xl hover:scale-[1.01]"
+                            className="group relative flex flex-col p-4 rounded-4xl cursor-pointer transition-all duration-500 bg-[#FFF0E5B2] backdrop-blur-xl border border-white/30 hover:shadow-xl hover:scale-[1.01]"
                         >
                             {/* Image Container */}
                             <motion.div
@@ -132,19 +132,19 @@ const SavedRecipes = () => {
                             <div className="flex flex-col grow">
                                 <motion.h3
                                     layoutId={`title-${recipe.menu_name}`}
-                                    className="text-xl font-bold mb-2 text-[#3e5035]"
+                                    className="text-xl font-bold mb-2 text-[#231915]"
                                 >
                                     {recipe.menu_name}
                                 </motion.h3>
 
-                                <p className="text-sm leading-relaxed text-[#5e7054] mb-6 line-clamp-3">
+                                <p className="text-sm leading-relaxed text-[#6B5344] mb-6 line-clamp-3">
                                     {recipe.description}
                                 </p>
 
                                 {/* Footer: Meta & Action */}
                                 <div className="mt-auto flex items-center justify-between">
                                     <div className="flex flex-col gap-3">
-                                        <span className="text-xs font-bold text-[#3e5035]">
+                                        <span className="text-xs font-bold text-[#231915]">
                                             {recipe.cooking_time}
                                         </span>
                                     </div>
@@ -159,7 +159,7 @@ const SavedRecipes = () => {
                                                 delete
                                             </span>
                                         </button>
-                                        <div className="flex flex-row items-center gap-1 text-xs font-bold text-[#9dbd87] group-hover:text-[#7a9d63] transition-colors">
+                                        <div className="flex flex-row items-center gap-1 text-xs font-bold text-[#F48C06] group-hover:text-[#7a9d63] transition-colors">
                                             <span>View Recipe</span>
                                             <ChevronRight size={16} />
                                         </div>

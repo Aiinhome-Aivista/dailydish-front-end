@@ -6,7 +6,7 @@ interface MaterialIconProps {
 }
 
 const MaterialIcon: React.FC<MaterialIconProps> = ({ iconName }) => (
-    <span className="material-symbols-outlined text-xl text-[#FAF1E4]">
+    <span className="material-symbols-outlined text-xl text-[#FFFBF5]">
         {iconName}
     </span>
 );
@@ -69,9 +69,9 @@ const LandingFeatures = () => {
                         <div
                             key={index}
                             onClick={() => navigate(feature.link)}
-                            className="p-8 rounded-2xl border border-[#4353343D] bg-[#43533414]  transition-all duration-300 cursor-pointer min-w-[300px] w-[300px] md:w-[380px] group shadow-sm hover:shadow-md"
+                            className="p-8 rounded-2xl border border-[#F3DFCE] bg-white transition-all duration-300 cursor-pointer min-w-[300px] w-[300px] md:w-[380px] group shadow-sm hover:shadow-xl hover:-translate-y-1"
                         >
-                            <div className="w-12 h-12 bg-brand-accent rounded-xl flex items-center justify-center mb-6 transition-transform group-hover:scale-110">
+                            <div className="w-12 h-12 bg-gradient-to-br from-[#E85D04] to-[#F48C06] rounded-xl flex items-center justify-center mb-6 shadow-sm transition-transform group-hover:scale-110">
                                 <MaterialIcon iconName={feature.iconName} />
                             </div>
                             <h3 className="text-xl font-bold text-brand-dark mb-3">{feature.title}</h3>

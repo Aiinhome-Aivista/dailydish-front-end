@@ -23,17 +23,17 @@ const NavItem = ({
   <Link
     to={to}
     className={`relative group flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 font-bold text-sm ${isActive
-      ? 'bg-[#CEDEBD36] text-brand-accent border border-brand-light'
+      ? 'bg-[#FFF0E536] text-brand-accent border border-brand-light'
       : 'text-brand-primary hover:bg-brand-light/50 hover:text-brand-dark '
       } ${isCollapsed ? 'justify-center px-2' : ''}`}
   >
     <span className="material-symbols-outlined text-[24px]">{icon}</span>
     {!isCollapsed && <span className="whitespace-nowrap overflow-hidden transition-all duration-300">{label}</span>}
     {isCollapsed && (
-      <div className="absolute left-full top-1/2 -translate-y-1/2 ml-3 px-3 py-1.5 bg-[#435334] text-[#F5F9ED] text-xs font-medium rounded-md opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap z-50 pointer-events-none shadow-lg border border-[#CEDEBD]/20">
+      <div className="absolute left-full top-1/2 -translate-y-1/2 ml-3 px-3 py-1.5 bg-[#231915] text-[#FFFBF5] text-xs font-medium rounded-md opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap z-50 pointer-events-none shadow-lg border border-[#FFF0E5]/20">
         {label}
         {/* Arrow */}
-        <div className="absolute left-0 top-1/2 -translate-x-1 -translate-y-1/2 border-4 border-transparent border-r-[#435334]"></div>
+        <div className="absolute left-0 top-1/2 -translate-x-1 -translate-y-1/2 border-4 border-transparent border-r-[#231915]"></div>
       </div>
     )}
   </Link>
@@ -68,7 +68,7 @@ const SideBar = ({ isOpen, onClose }: SideBarProps) => {
         `}
       >
         {/* Logo and Title */}
-        <div className={`flex items-center ${isCollapsed ? 'justify-center' : 'justify-between'} px-4 h-20 bg-[#CEDEBD] shrink-0 transition-all`}>
+        <div className={`flex items-center ${isCollapsed ? 'justify-center' : 'justify-between'} px-4 h-20 bg-[#FFF0E5] shrink-0 transition-all`}>
           <div className="flex items-center gap-3">
             <img src={Logo} alt="DailyDish Logo" className="w-10 h-10 object-contain" />
             {!isCollapsed && <h1 className="text-brand-dark text-xl font-bold whitespace-nowrap overflow-hidden">DailyDish</h1>}

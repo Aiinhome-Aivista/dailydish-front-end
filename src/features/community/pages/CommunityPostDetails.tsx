@@ -88,16 +88,16 @@ const CommunityPostDetails = () => {
     const prevPost = currentIndex > 0 ? allPosts[currentIndex - 1] : null;
     const nextPost = currentIndex !== -1 && currentIndex < allPosts.length - 1 ? allPosts[currentIndex + 1] : null;
 
-    if (loading) return <div className="min-h-full bg-[#FAF1E4] flex items-center justify-center py-20"><DailyDishLoader /></div>;
+    if (loading) return <div className="min-h-full bg-[#FFFBF5] flex items-center justify-center py-20"><DailyDishLoader /></div>;
     if (error || !post) return (
-        <div className="min-h-full bg-[#FAF1E4] flex flex-col items-center justify-center gap-4 py-20">
+        <div className="min-h-full bg-[#FFFBF5] flex flex-col items-center justify-center gap-4 py-20">
             <p className="text-red-500 font-bold">{error || 'Post not found'}</p>
             <button onClick={() => navigate('/blog')} className="text-brand-accent hover:underline">Back to Community</button>
         </div>
     );
 
     return (
-        <div className="bg-[#FAF1E4] text-brand-dark selection:bg-brand-accent/30 w-full overflow-x-hidden">
+        <div className="bg-[#FFFBF5] text-brand-dark selection:bg-brand-accent/30 w-full overflow-x-hidden">
             {/* Header */}
             <NavBar />
 
@@ -166,24 +166,24 @@ const CommunityPostDetails = () => {
 
                         {/* Stats Row */}
                         {/* <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                            <div className="bg-[#CEDEBDB2] backdrop-blur-xl border border-white/30 p-6 rounded-3xl flex flex-col items-center shadow-sm">
+                            <div className="bg-[#FFF0E5B2] backdrop-blur-xl border border-white/30 p-6 rounded-3xl flex flex-col items-center shadow-sm">
                                 <Clock size={20} className="text-brand-accent mb-2" />
-                                <span className="text-[10px] font-black text-[#7A8F63] uppercase tracking-widest mb-1">Cook Time</span>
+                                <span className="text-[10px] font-black text-[#9C6644] uppercase tracking-widest mb-1">Cook Time</span>
                                 <span className="text-sm font-bold text-brand-dark">{post.meal_details?.time_breakdown?.cook_time || 'N/A'}</span>
                             </div>
-                            <div className="bg-[#CEDEBDB2] backdrop-blur-xl border border-white/30 p-6 rounded-3xl flex flex-col items-center shadow-sm">
+                            <div className="bg-[#FFF0E5B2] backdrop-blur-xl border border-white/30 p-6 rounded-3xl flex flex-col items-center shadow-sm">
                                 <Users size={20} className="text-brand-accent mb-2" />
-                                <span className="text-[10px] font-black text-[#7A8F63] uppercase tracking-widest mb-1">Servings</span>
+                                <span className="text-[10px] font-black text-[#9C6644] uppercase tracking-widest mb-1">Servings</span>
                                 <span className="text-sm font-bold text-brand-dark">{post.meal_details?.servings || '1'}</span>
                             </div>
-                            <div className="bg-[#CEDEBDB2] backdrop-blur-xl border border-white/30 p-6 rounded-3xl flex flex-col items-center shadow-sm">
+                            <div className="bg-[#FFF0E5B2] backdrop-blur-xl border border-white/30 p-6 rounded-3xl flex flex-col items-center shadow-sm">
                                 <div className="text-brand-accent text-xl font-black mb-2">{post.meal_details?.ingredients_used?.length || 0}</div>
-                                <span className="text-[10px] font-black text-[#7A8F63] uppercase tracking-widest mb-1">Ingredients</span>
+                                <span className="text-[10px] font-black text-[#9C6644] uppercase tracking-widest mb-1">Ingredients</span>
                                 <span className="text-sm font-bold text-brand-dark">Items Included</span>
                             </div>
-                            <div className="bg-[#CEDEBDB2] backdrop-blur-xl border border-white/30 p-6 rounded-3xl flex flex-col items-center shadow-sm">
+                            <div className="bg-[#FFF0E5B2] backdrop-blur-xl border border-white/30 p-6 rounded-3xl flex flex-col items-center shadow-sm">
                                 <div className="text-brand-accent text-xl font-black mb-2">{post.meal_details?.steps?.cooking?.length || 0}</div>
-                                <span className="text-[10px] font-black text-[#7A8F63] uppercase tracking-widest mb-1">Process</span>
+                                <span className="text-[10px] font-black text-[#9C6644] uppercase tracking-widest mb-1">Process</span>
                                 <span className="text-sm font-bold text-brand-dark">Cooking Steps</span>
                             </div>
                         </div> */}
@@ -191,18 +191,18 @@ const CommunityPostDetails = () => {
                         {/* Ingredients & Steps */}
                         <div className="space-y-12">
                             {post.meal_details?.ingredients_used && (
-                                <section className="bg-[#CEDEBD36] border border-[#43533414] rounded-3xl p-8 backdrop-blur-xl shadow-sm">
-                                    <h3 className="text-xl font-black text-brand-dark mb-8 pb-4 border-b border-[#43533414]">
+                                <section className="bg-[#FFF0E536] border border-[#23191514] rounded-3xl p-8 backdrop-blur-xl shadow-sm">
+                                    <h3 className="text-xl font-black text-brand-dark mb-8 pb-4 border-b border-[#23191514]">
                                         Ingredients <span className="text-sm font-medium text-brand-accent ml-2">(Suggested)</span>
                                     </h3>
                                     <div className="space-y-4">
                                         {post.meal_details.ingredients_used.map((ingredient, idx) => (
                                             <div key={idx} className="flex items-center gap-3">
-                                                <div className="min-w-6 h-6 rounded-full bg-[#95B974] flex items-center justify-center text-white shrink-0">
+                                                <div className="min-w-6 h-6 rounded-full bg-[#F48C06] flex items-center justify-center text-white shrink-0">
                                                     <Check size={14} strokeWidth={4} />
                                                 </div>
                                                 <span className="font-bold text-sm lg:text-base text-brand-dark">
-                                                    {ingredient.name} <span className="text-[#7A8F63] font-normal">({ingredient.qty})</span>
+                                                    {ingredient.name} <span className="text-[#9C6644] font-normal">({ingredient.qty})</span>
                                                 </span>
                                             </div>
                                         ))}
@@ -211,8 +211,8 @@ const CommunityPostDetails = () => {
                             )}
 
                             {post.meal_details?.steps && (
-                                <section className="bg-[#CEDEBD36] border border-[#43533414] rounded-3xl p-8 backdrop-blur-xl shadow-sm space-y-10">
-                                    <h3 className="text-xl font-black text-brand-dark mb-2 pb-4 border-b border-[#43533414]">Preparation & Cooking</h3>
+                                <section className="bg-[#FFF0E536] border border-[#23191514] rounded-3xl p-8 backdrop-blur-xl shadow-sm space-y-10">
+                                    <h3 className="text-xl font-black text-brand-dark mb-2 pb-4 border-b border-[#23191514]">Preparation & Cooking</h3>
 
                                     {post.meal_details.steps.preparation && post.meal_details.steps.preparation.length > 0 && (
                                         <div className="space-y-6">
@@ -220,7 +220,7 @@ const CommunityPostDetails = () => {
                                             <div className="space-y-6">
                                                 {post.meal_details.steps.preparation.map((step, idx) => (
                                                     <div key={idx} className="flex gap-4">
-                                                        <div className="shrink-0 w-8 h-8 rounded-full bg-[#95B974] text-white flex items-center justify-center font-bold text-sm shadow-sm">
+                                                        <div className="shrink-0 w-8 h-8 rounded-full bg-[#F48C06] text-white flex items-center justify-center font-bold text-sm shadow-sm">
                                                             {idx + 1}
                                                         </div>
                                                         <p className="text-sm md:text-base text-brand-dark leading-relaxed font-medium">{step}</p>
@@ -236,7 +236,7 @@ const CommunityPostDetails = () => {
                                             <div className="space-y-6">
                                                 {post.meal_details.steps.cooking.map((step, idx) => (
                                                     <div key={idx} className="flex gap-4">
-                                                        <div className="shrink-0 w-8 h-8 rounded-full bg-[#4A5D3B] text-white flex items-center justify-center font-bold text-sm shadow-sm">
+                                                        <div className="shrink-0 w-8 h-8 rounded-full bg-[#C2410C] text-white flex items-center justify-center font-bold text-sm shadow-sm">
                                                             {idx + 1}
                                                         </div>
                                                         <p className="text-sm md:text-base text-brand-dark leading-relaxed font-medium">{step}</p>
@@ -250,7 +250,7 @@ const CommunityPostDetails = () => {
                         </div>
 
                         {/* Social Share & Nav */}
-                        <div className="flex flex-col gap-12 pt-12 border-t border-[#435334]/10">
+                        <div className="flex flex-col gap-12 pt-12 border-t border-[#231915]/10">
                             <div className="flex items-center gap-4">
                                 <h3 className="text-xs font-black text-brand-dark uppercase tracking-[0.2em] shrink-0">Share:</h3>
                                 <SocialShare />
@@ -260,18 +260,18 @@ const CommunityPostDetails = () => {
                                 {prevPost ? (
                                     <div
                                         onClick={() => navigate(`/community/${createSlug(prevPost.menu_name)}`, { state: { post: prevPost } })}
-                                        className="cursor-pointer group p-6 rounded-2xl border border-[#7A8F63]/10 hover:bg-[#CEDEBDB2] transition-all text-left"
+                                        className="cursor-pointer group p-6 rounded-2xl border border-[#9C6644]/10 hover:bg-[#FFF0E5B2] transition-all text-left"
                                     >
-                                        <p className="text-[10px] uppercase tracking-widest text-[#7A8F63] mb-2 group-hover:translate-x-1 transition-transform font-black">Previous Creation</p>
+                                        <p className="text-[10px] uppercase tracking-widest text-[#9C6644] mb-2 group-hover:translate-x-1 transition-transform font-black">Previous Creation</p>
                                         <h4 className="text-brand-dark font-bold group-hover:text-brand-accent transition-colors truncate">{prevPost.menu_name}</h4>
                                     </div>
                                 ) : <div />}
                                 {nextPost ? (
                                     <div
                                         onClick={() => navigate(`/community/${createSlug(nextPost.menu_name)}`, { state: { post: nextPost } })}
-                                        className="cursor-pointer group p-6 rounded-2xl border border-[#7A8F63]/10 hover:bg-[#CEDEBDB2] transition-all text-right"
+                                        className="cursor-pointer group p-6 rounded-2xl border border-[#9C6644]/10 hover:bg-[#FFF0E5B2] transition-all text-right"
                                     >
-                                        <p className="text-[10px] uppercase tracking-widest text-[#7A8F63] mb-2 group-hover:-translate-x-1 transition-transform font-black">Next Creation</p>
+                                        <p className="text-[10px] uppercase tracking-widest text-[#9C6644] mb-2 group-hover:-translate-x-1 transition-transform font-black">Next Creation</p>
                                         <h4 className="text-brand-dark font-bold group-hover:text-brand-accent transition-colors truncate">{nextPost.menu_name}</h4>
                                     </div>
                                 ) : <div />}
@@ -283,18 +283,18 @@ const CommunityPostDetails = () => {
                     <aside className="lg:w-[30%]">
                         <div className="sticky top-32 space-y-8">
                             {post.meal_details?.nutrition && (
-                                <div className="bg-[#CEDEBD36] border border-[#43533414] rounded-3xl p-8 backdrop-blur-xl shadow-sm">
+                                <div className="bg-[#FFF0E536] border border-[#23191514] rounded-3xl p-8 backdrop-blur-xl shadow-sm">
                                     <h3 className="text-xl font-bold text-brand-dark mb-6">Nutrition Dashboard</h3>
 
                                     <div className="grid grid-cols-2 gap-4 mb-8">
-                                        <div className="bg-[#CEDEBD36] border border-[#43533414] rounded-2xl p-6 text-center">
+                                        <div className="bg-[#FFF0E536] border border-[#23191514] rounded-2xl p-6 text-center">
                                             <div className="text-[10px] font-black text-brand-accent mb-1 uppercase tracking-widest">CALORIES</div>
                                             <div className="text-3xl font-black text-brand-accent">
                                                 {post.meal_details.nutrition.total_calories?.toString().replace(/[^\d]/g, '') || '0'}
                                             </div>
                                             <div className="text-[10px] font-bold text-brand-accent/60 uppercase tracking-tighter">Per Serving</div>
                                         </div>
-                                        <div className="bg-[#CEDEBD36] border border-[#43533414] rounded-2xl p-6 text-center">
+                                        <div className="bg-[#FFF0E536] border border-[#23191514] rounded-2xl p-6 text-center">
                                             <div className="text-[10px] font-black text-brand-accent mb-1 uppercase tracking-widest">FIBER</div>
                                             <div className="text-3xl font-black text-brand-accent">
                                                 {post.meal_details.nutrition.fiber || '0g'}
@@ -314,7 +314,7 @@ const CommunityPostDetails = () => {
                                                     <span className="text-xs font-black text-brand-dark uppercase tracking-widest">{macro.label}</span>
                                                     <span className="text-sm font-black text-brand-dark">{macro.value || '0g'}</span>
                                                 </div>
-                                                <div className="h-3 bg-[#CEDEBD36] rounded-full overflow-hidden border border-[#43533414]">
+                                                <div className="h-3 bg-[#FFF0E536] rounded-full overflow-hidden border border-[#23191514]">
                                                     <div
                                                         className={`h-full ${macro.color} transition-all duration-500`}
                                                         style={{ width: macro.width }}
@@ -329,7 +329,7 @@ const CommunityPostDetails = () => {
                             )}
 
                             {post.meal_details.suitability && post.meal_details.suitability.length > 0 && (
-                                <div className="bg-[#CEDEBD36] border border-[#43533414] rounded-3xl p-8 backdrop-blur-xl shadow-sm">
+                                <div className="bg-[#FFF0E536] border border-[#23191514] rounded-3xl p-8 backdrop-blur-xl shadow-sm">
                                     <h3 className="text-xl font-black text-brand-dark mb-6">Suitability Analysis</h3>
                                     <div className="flex flex-wrap gap-3">
                                         {post.meal_details.suitability.map((item, idx) => {
@@ -345,8 +345,8 @@ const CommunityPostDetails = () => {
                                                             setIsSuitabilityModalOpen(true);
                                                         }
                                                     }}
-                                                    className={`px-6 py-2.5 rounded-2xl text-sm font-black uppercase tracking-widest transition-all active:scale-95 shadow-lg border border-white/20 ${item.toLowerCase().includes('adult') ? 'bg-[#4A5D3B] text-white' :
-                                                        item.toLowerCase().includes('child') ? 'bg-[#95B974] text-white' :
+                                                    className={`px-6 py-2.5 rounded-2xl text-sm font-black uppercase tracking-widest transition-all active:scale-95 shadow-lg border border-white/20 ${item.toLowerCase().includes('adult') ? 'bg-[#C2410C] text-white' :
+                                                        item.toLowerCase().includes('child') ? 'bg-[#F48C06] text-white' :
                                                             'bg-brand-accent text-white'
                                                         } ${category && post.meal_details.suitability_reasons ? 'cursor-pointer hover:brightness-110' : 'cursor-default'}`}
                                                 >

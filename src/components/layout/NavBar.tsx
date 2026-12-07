@@ -56,7 +56,7 @@ const NavBar = ({ onLoginClick, onSignUpClick }: NavBarProps) => {
     return (
         <>
             <PageTransitionOverlay isTransitioning={isTransitioning} direction={transitionDirection} />
-            <nav className="w-full py-3 px-5 md:px-12 flex justify-between items-center bg-[#CEDEBD] relative z-50 sticky top-0 shadow-[0_4px_9px_5px_rgba(0,0,0,0.05)]">
+            <nav className="w-full py-3 px-5 md:px-12 flex justify-between items-center bg-[#FFFBF5]/85 backdrop-blur-md border-b border-[#E85D04]/10 z-50 sticky top-0 shadow-sm">
                 {/* Logo */}
                 <div className="flex items-center gap-2 cursor-pointer" onClick={handleLogoClick}>
                     <LogoLoop
@@ -80,11 +80,11 @@ const NavBar = ({ onLoginClick, onSignUpClick }: NavBarProps) => {
                 </div>
 
                 {/* Desktop Menu */}
-                <div className="hidden md:flex gap-8 text-brand-dark font-bold text-sm items-center">
+                <div className="hidden md:flex gap-4 font-bold text-sm items-center">
                     <motion.button
                         onClick={() => handleNavigation("/How-it-Works", 'top')}
-                        className={`hover:text-brand-accent transition-colors cursor-pointer ${location.pathname === '/How-it-Works' ? 'text-brand-accent font-bold' : ''}`}
-                        whileHover={{ scale: 1.1 }}
+                        className={`px-3 py-1.5 rounded-lg text-[#E85D04] hover:bg-[#FFF0E5] transition-colors cursor-pointer ${location.pathname === '/How-it-Works' ? 'bg-[#FFF0E5] font-bold' : ''}`}
+                        whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
                         transition={{ type: "spring", stiffness: 400, damping: 10 }}
                     >
@@ -92,8 +92,8 @@ const NavBar = ({ onLoginClick, onSignUpClick }: NavBarProps) => {
                     </motion.button>
                     <motion.button
                         onClick={() => handleNavigation("/explore-recipes", 'top')}
-                        className={`hover:text-brand-accent transition-colors cursor-pointer ${location.pathname === '/explore-recipes' ? 'text-brand-accent font-bold' : ''}`}
-                        whileHover={{ scale: 1.1 }}
+                        className={`px-3 py-1.5 rounded-lg text-[#F48C06] hover:bg-[#FFF4E0] transition-colors cursor-pointer ${location.pathname === '/explore-recipes' ? 'bg-[#FFF4E0] font-bold' : ''}`}
+                        whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
                         transition={{ type: "spring", stiffness: 400, damping: 10 }}
                     >
@@ -101,8 +101,8 @@ const NavBar = ({ onLoginClick, onSignUpClick }: NavBarProps) => {
                     </motion.button>
                     <motion.button
                         onClick={() => handleNavigation("/blog", 'top')}
-                        className={`hover:text-brand-accent transition-colors cursor-pointer ${location.pathname === '/blog' ? 'text-brand-accent font-bold' : ''}`}
-                        whileHover={{ scale: 1.1 }}
+                        className={`px-3 py-1.5 rounded-lg text-[#B23A48] hover:bg-[#FDF0F1] transition-colors cursor-pointer ${location.pathname === '/blog' ? 'bg-[#FDF0F1] font-bold' : ''}`}
+                        whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
                         transition={{ type: "spring", stiffness: 400, damping: 10 }}
                     >
@@ -124,7 +124,7 @@ const NavBar = ({ onLoginClick, onSignUpClick }: NavBarProps) => {
                             Log In
                         </motion.button>
                         <motion.button
-                            className="px-5 py-2 bg-brand-dark text-white font-semibold rounded-lg hover:bg-opacity-90 transition-opacity cursor-pointer"
+                            className="px-5 py-2 bg-gradient-to-r from-[#E85D04] to-[#F48C06] text-white font-semibold rounded-lg shadow-sm hover:shadow-md transition-all cursor-pointer"
                             onClick={handleSignUpClick}
                             whileHover={{ scale: 1.1 }}
                             whileTap={{ scale: 0.95 }}
@@ -147,10 +147,10 @@ const NavBar = ({ onLoginClick, onSignUpClick }: NavBarProps) => {
                 {/* Mobile Menu Overlay */}
                 {isOpen && (
                     <div className="absolute top-16 left-0 w-full bg-brand-light shadow-lg flex flex-col items-center py-6 gap-6 md:hidden">
-                        <button className={`text-brand-dark font-medium cursor-pointer ${location.pathname === '/How-it-Works' ? 'text-brand-accent font-bold' : ''}`} onClick={() => { setIsOpen(false); handleNavigation("/How-it-Works", 'top'); }}>How it Works</button>
+                        <button className={`text-[#E85D04] font-semibold cursor-pointer ${location.pathname === '/How-it-Works' ? 'font-bold underline' : ''}`} onClick={() => { setIsOpen(false); handleNavigation("/How-it-Works", 'top'); }}>How it Works</button>
                         <a href="#" className="text-brand-dark font-medium cursor-pointer" onClick={() => setIsOpen(false)}>Pricing</a>
-                        <button className={`text-brand-dark font-medium cursor-pointer ${location.pathname === '/explore-recipes' ? 'text-brand-accent font-bold' : ''}`} onClick={() => { setIsOpen(false); handleNavigation("/explore-recipes", 'top'); }}>Explore Recipes</button>
-                        <button className={`text-brand-dark font-medium cursor-pointer ${location.pathname === '/blog' || location.pathname.startsWith('/community') ? 'text-brand-accent font-bold' : ''}`} onClick={() => { setIsOpen(false); handleNavigation("/blog", 'top'); }}>Community</button>
+                        <button className={`text-[#F48C06] font-semibold cursor-pointer ${location.pathname === '/explore-recipes' ? 'font-bold underline' : ''}`} onClick={() => { setIsOpen(false); handleNavigation("/explore-recipes", 'top'); }}>Explore Recipes</button>
+                        <button className={`text-[#B23A48] font-semibold cursor-pointer ${location.pathname === '/blog' || location.pathname.startsWith('/community') ? 'font-bold underline' : ''}`} onClick={() => { setIsOpen(false); handleNavigation("/blog", 'top'); }}>Community</button>
                         <hr className="w-1/2 border-brand-dark opacity-20" />
 
                         <>
@@ -162,7 +162,7 @@ const NavBar = ({ onLoginClick, onSignUpClick }: NavBarProps) => {
                                 Log In
                             </motion.button>
                             <motion.button
-                                className="px-5 py-2 bg-brand-dark text-white font-semibold rounded-lg cursor-pointer"
+                                className="px-5 py-2 bg-gradient-to-r from-[#E85D04] to-[#F48C06] text-white font-semibold rounded-lg shadow-sm cursor-pointer"
                                 onClick={() => { setIsOpen(false); handleSignUpClick(); }}
                                 whileTap={{ scale: 0.95 }}
                             >

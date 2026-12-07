@@ -89,7 +89,7 @@ const ChefPersonalization = () => {
         <section className="mb-16">
           <h2 className="text-3xl font-bold text-brand-dark mb-8 text-center">Dr. Foodie-Powered Features</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div className="bg-[#435334B2] backdrop-blur-2xl text-[#F4F8F1]  rounded-2xl p-6 shadow-lg">
+            <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1]  rounded-2xl p-6 shadow-lg">
               <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
                 <span className="text-2xl">🎯</span>
               </div>
@@ -100,7 +100,7 @@ const ChefPersonalization = () => {
               </p>
             </div>
 
-            <div className="bg-[#435334B2] backdrop-blur-2xl text-[#F4F8F1]  rounded-2xl p-6 shadow-lg">
+            <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1]  rounded-2xl p-6 shadow-lg">
               <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
                 <span className="text-2xl">🚫</span>
               </div>
@@ -111,7 +111,7 @@ const ChefPersonalization = () => {
               </p>
             </div>
 
-            <div className="bg-[#435334B2] backdrop-blur-2xl text-[#F4F8F1]  rounded-2xl p-6 shadow-lg">
+            <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1]  rounded-2xl p-6 shadow-lg">
               <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
                 <span className="text-2xl">⚡</span>
               </div>
@@ -122,7 +122,7 @@ const ChefPersonalization = () => {
               </p>
             </div>
 
-            <div className="bg-[#435334B2] backdrop-blur-2xl text-[#F4F8F1]  rounded-2xl p-6 shadow-lg">
+            <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1]  rounded-2xl p-6 shadow-lg">
               <div className="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mb-4">
                 <span className="text-2xl">📊</span>
               </div>
@@ -133,7 +133,7 @@ const ChefPersonalization = () => {
               </p>
             </div>
 
-            <div className="bg-[#435334B2] backdrop-blur-2xl text-[#F4F8F1]  rounded-2xl p-6 shadow-lg">
+            <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1]  rounded-2xl p-6 shadow-lg">
               <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
                 <span className="text-2xl">🔄</span>
               </div>
@@ -144,7 +144,7 @@ const ChefPersonalization = () => {
               </p>
             </div>
 
-            <div className="bg-[#435334B2] backdrop-blur-2xl text-[#F4F8F1]  rounded-2xl p-6 shadow-lg">
+            <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1]  rounded-2xl p-6 shadow-lg">
               <div className="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center mb-4">
                 <span className="text-2xl">👥</span>
               </div>
@@ -220,28 +220,28 @@ const ChefPersonalization = () => {
         <section className="mb-16">
           <h2 className="text-3xl font-bold text-brand-dark mb-8 text-center">Why Dr. Foodie Personalization Matters</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="bg-[#435334B2] backdrop-blur-2xl text-[#F4F8F1]  rounded-2xl p-6 shadow-lg">
+            <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1]  rounded-2xl p-6 shadow-lg">
               <h3 className="text-xl font-semibold  mb-4">🎯 Reduced Food Waste</h3>
               <p className=" text-sm">
                 By suggesting recipes you'll actually enjoy and finish, you waste less food
                 and save money on groceries.
               </p>
             </div>
-            <div className="bg-[#435334B2] backdrop-blur-2xl text-[#F4F8F1]  rounded-2xl p-6 shadow-lg">
+            <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1]  rounded-2xl p-6 shadow-lg">
               <h3 className="text-xl font-semibold  mb-4">⏰ Time Savings</h3>
               <p className=" text-sm">
                 Skip the endless scrolling through irrelevant recipes. Get instant suggestions
                 that match your preferences and schedule.
               </p>
             </div>
-            <div className="bg-[#435334B2] backdrop-blur-2xl text-[#F4F8F1]  rounded-2xl p-6 shadow-lg">
+            <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1]  rounded-2xl p-6 shadow-lg">
               <h3 className="text-xl font-semibold  mb-4">🌱 Healthier Eating</h3>
               <p className=" text-sm">
                 The Dr. Foodie considers your nutritional goals while respecting your taste preferences,
                 making healthy eating enjoyable.
               </p>
             </div>
-            <div className="bg-[#435334B2] backdrop-blur-2xl text-[#F4F8F1]  rounded-2xl p-6 shadow-lg">
+            <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1]  rounded-2xl p-6 shadow-lg">
               <h3 className="text-xl font-semibold  mb-4">✨ Culinary Discovery</h3>
               <p className=" text-sm">
                 Gradually introduces new ingredients and flavors that complement your existing

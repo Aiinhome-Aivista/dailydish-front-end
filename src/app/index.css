@@ -3,11 +3,11 @@
 
 
 @theme {
-  --color-brand-light: #CEDEBD;
-  --color-brand-dark: #435334;
-  --color-brand-accent: #6F9A4E;
-  --color-brand-beige: #FAF1E4;
-  --color-brand-primary: #95B974;
+  --color-brand-light: #FFF0E5;
+  --color-brand-dark: #231915;
+  --color-brand-accent: #E85D04;
+  --color-brand-beige: #FFFBF5;
+  --color-brand-primary: #F48C06;
 }
 
 
@@ -21,7 +21,7 @@
   /* Colors & Scheme */
   color-scheme: light dark;
   color: rgb(0, 0, 0);
-  background-color: #FAF1E4;
+  background-color: #FFFBF5;
 
   /* Transitions */
   --transition-default: 200ms;

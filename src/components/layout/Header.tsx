@@ -73,20 +73,20 @@ const Header = ({ onMenuClick, className = '', currentDate, viewMode, onPrev, on
               </button>
             </div>
 
-            <motion.div layout className="flex bg-[#43533414] rounded-full p-1.5">
+            <motion.div layout className="flex bg-[#23191514] rounded-full p-1.5">
               {viewMode === 'week' ? (
                 <>
                   <motion.button
                     layout
                     onClick={() => onViewChange?.('week')}
-                    className="px-4 py-1.5 rounded-full text-sm font-bold bg-[#7A8F63] text-white shadow-md transition-all cursor-pointer"
+                    className="px-4 py-1.5 rounded-full text-sm font-bold bg-[#9C6644] text-white shadow-md transition-all cursor-pointer"
                   >
                     Week
                   </motion.button>
                   <motion.button
                     layout
                     onClick={() => onViewChange?.('month')}
-                    className="px-4 py-1.5 rounded-full text-sm font-bold text-[#3e5035] hover:bg-black/5 transition-all cursor-pointer"
+                    className="px-4 py-1.5 rounded-full text-sm font-bold text-[#231915] hover:bg-black/5 transition-all cursor-pointer"
                   >
                     Month
                   </motion.button>
@@ -96,14 +96,14 @@ const Header = ({ onMenuClick, className = '', currentDate, viewMode, onPrev, on
                   <motion.button
                     layout
                     onClick={() => onViewChange?.('month')}
-                    className="px-4 py-1.5 rounded-full text-sm font-bold bg-[#7A8F63] text-white shadow-md transition-all cursor-pointer"
+                    className="px-4 py-1.5 rounded-full text-sm font-bold bg-[#9C6644] text-white shadow-md transition-all cursor-pointer"
                   >
                     Month
                   </motion.button>
                   <motion.button
                     layout
                     onClick={() => onViewChange?.('week')}
-                    className="px-4 py-1.5 rounded-full text-sm font-bold text-[#3e5035] hover:bg-black/5 transition-all cursor-pointer"
+                    className="px-4 py-1.5 rounded-full text-sm font-bold text-[#231915] hover:bg-black/5 transition-all cursor-pointer"
                   >
                     Week
                   </motion.button>
@@ -113,9 +113,9 @@ const Header = ({ onMenuClick, className = '', currentDate, viewMode, onPrev, on
             <div className='flex justify-end flex-1 pr-4'>
               <button
                 onClick={onToday}
-                className="hidden md:flex items-center gap-2 border border-brand-dark cursor-pointer text-[#3e5035] px-4 py-1.5 rounded-full text-sm font-bold transition-colors"
+                className="hidden md:flex items-center gap-2 border border-brand-dark cursor-pointer text-[#231915] px-4 py-1.5 rounded-full text-sm font-bold transition-colors"
               >
-                <span className="bg-[#7A8F63] text-brand-dark p-2 text-xs rounded-full">{new Date().getDate()}</span>
+                <span className="bg-[#9C6644] text-brand-dark p-2 text-xs rounded-full">{new Date().getDate()}</span>
                 Today
               </button>
             </div>

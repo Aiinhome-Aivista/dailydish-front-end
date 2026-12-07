@@ -6,7 +6,7 @@ interface ReadyToCookProps {
 
 const ReadyToCook = ({ onSignUpClick }: ReadyToCookProps) => {
     return (
-        <div className="py-24 px-6 md:px-12 bg-[#CEDEBD36]">
+        <div className="py-24 px-6 md:px-12 bg-[#FFF0E536]">
             <div className="max-w-4xl mx-auto text-center scroll-animate scroll-animate-scale">
                 <h2 className="text-4xl md:text-5xl font-bold text-brand-dark mb-6">
                     Ready to cook Smarter?

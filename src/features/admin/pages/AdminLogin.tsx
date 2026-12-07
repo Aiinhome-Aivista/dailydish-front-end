@@ -177,7 +177,7 @@ const AdminLogin = () => {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full py-4 bg-[#7A8F63] hover:bg-[#8CA274] text-white rounded-2xl font-bold text-lg transition-all shadow-lg active:scale-[0.98] disabled:opacity-50 flex items-center justify-center gap-3"
+              className="w-full py-4 bg-[#9C6644] hover:bg-[#8CA274] text-white rounded-2xl font-bold text-lg transition-all shadow-lg active:scale-[0.98] disabled:opacity-50 flex items-center justify-center gap-3"
             >
               {isLoading ? (
                 <RefreshCw className="animate-spin text-white" size={24} />

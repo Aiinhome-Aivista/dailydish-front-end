@@ -74,7 +74,7 @@ const SpeedEfficiency = () => {
           <section className="mb-16">
             <h2 className="text-3xl font-bold text-brand-dark mb-8 text-center">Smart Time Optimization</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <div className="bg-[#435334B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6">
+              <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6">
                 <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
                   <span className="text-2xl">⏱️</span>
                 </div>
@@ -85,7 +85,7 @@ const SpeedEfficiency = () => {
                 </p>
               </div>
 
-              <div className="bg-[#435334B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6">
+              <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6">
                 <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
                   <span className="text-2xl">🔄</span>
                 </div>
@@ -96,7 +96,7 @@ const SpeedEfficiency = () => {
                 </p>
               </div>
 
-              <div className="bg-[#435334B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6">
+              <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6">
                 <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
                   <span className="text-2xl">📱</span>
                 </div>
@@ -107,7 +107,7 @@ const SpeedEfficiency = () => {
                 </p>
               </div>
 
-              <div className="bg-[#435334B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6">
+              <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6">
                 <div className="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mb-4">
                   <span className="text-2xl">🔥</span>
                 </div>
@@ -118,7 +118,7 @@ const SpeedEfficiency = () => {
                 </p>
               </div>
 
-              <div className="bg-[#435334B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6">
+              <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6">
                 <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
                   <span className="text-2xl">🧊</span>
                 </div>
@@ -129,7 +129,7 @@ const SpeedEfficiency = () => {
                 </p>
               </div>
 
-              <div className="bg-[#435334B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6">
+              <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6">
                 <div className="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center mb-4">
                   <span className="text-2xl">⚡</span>
                 </div>
@@ -201,7 +201,7 @@ const SpeedEfficiency = () => {
           <section className="mb-16">
             <h2 className="text-3xl font-bold text-brand-dark mb-8 text-center">Kitchen Efficiency Tools</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="bg-[#435334B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6">
+              <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6">
                 <h3 className="text-xl font-semibold  mb-4">🛒 Smart Shopping Lists</h3>
                 <p className=" mb-4">
                   Automatically generated shopping lists with quantities optimized for your recipes.
@@ -213,7 +213,7 @@ const SpeedEfficiency = () => {
                   • Cross-recipe ingredient consolidation
                 </div>
               </div>
-              <div className="bg-[#435334B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6">
+              <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6">
                 <h3 className="text-xl font-semibold  mb-4">📋 Step-by-Step Timers</h3>
                 <p className=" mb-4">
                   Built-in timers for each cooking step with notifications and progress tracking.
@@ -225,7 +225,7 @@ const SpeedEfficiency = () => {
                   • Multiple timer management
                 </div>
               </div>
-              <div className="bg-[#435334B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6">
+              <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6">
                 <h3 className="text-xl font-semibold  mb-4">🔍 Pantry Inventory</h3>
                 <p className=" mb-4">
                   Track what you have on hand and get recipes that use your existing ingredients first.
@@ -237,7 +237,7 @@ const SpeedEfficiency = () => {
                   • Recipe suggestions from inventory
                 </div>
               </div>
-              <div className="bg-[#435334B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6">
+              <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6">
                 <h3 className="text-xl font-semibold  mb-4">📊 Meal Planning Calendar</h3>
                 <p className=" mb-4">
                   Plan your week in advance with drag-and-drop meal scheduling.

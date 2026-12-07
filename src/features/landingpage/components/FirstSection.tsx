@@ -141,8 +141,8 @@ const FirstSection = ({ onGetStarted }: FirstSectionProps) => {
               disabled={false}
               speed={3}
               className="text-brand-beige leading-tight"
-              color="#FAF1E4"
-              shineColor="#95B974"
+              color="#FFFBF5"
+              shineColor="#F48C06"
             />
           )}
 
@@ -165,8 +165,8 @@ const FirstSection = ({ onGetStarted }: FirstSectionProps) => {
               disabled={false}
               speed={3}
               className="overflow-visible pb-2 mt-[-0.05em]"
-              color="#CEEBDD"
-              shineColor="#435334"
+              color="#FFE8D6"
+              shineColor="#231915"
             />
           )}
         </h1>
@@ -203,18 +203,18 @@ const FirstSection = ({ onGetStarted }: FirstSectionProps) => {
         pl-12
         pr-32
         rounded-xl
-        bg-[#F5F9ED]/90
+        bg-[#FFFBF5]/90
         backdrop-blur-md
         resize-none
         cursor-pointer
         text-[15px]
         leading-14
         font-medium
-        text-[#2C3E14]
+        text-[#231915]
         placeholder:text-brand-dark/70
         focus:outline-none
         focus:ring-2
-        focus:ring-[#A2B886]
+        focus:ring-[#FDBA74]
         shadow-xl
         transition-all
       "
@@ -228,15 +228,17 @@ const FirstSection = ({ onGetStarted }: FirstSectionProps) => {
         right-2
         bottom-3
         top-2
-        bg-[#2C3E14]
-        text-[#F5F9ED]
-        px-3
+        bg-gradient-to-r
+        from-[#E85D04]
+        to-[#F48C06]
+        text-[#FFFBF5]
+        px-4
         rounded-lg
         font-bold
         flex
         items-center
         gap-2
-        hover:bg-[#3A4A28]
+        hover:brightness-110
         hover:scale-105
         active:scale-95
         transition-all

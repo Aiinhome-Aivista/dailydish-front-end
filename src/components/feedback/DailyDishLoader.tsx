@@ -63,7 +63,7 @@ const DailyDishLoader: React.FC = () => {
                   : item.position === "far-left"
                   ? "translateX(-120px) translateY(25px) scale(0.5)"
                   : "translateX(120px) translateY(25px) scale(0.5)",
-              color: item.position === "center" ? "#435334" : item.color,
+              color: item.position === "center" ? "#231915" : item.color,
             }}
           >
             {item.icon}

@@ -223,7 +223,7 @@ const AiMenuDashboard: React.FC = () => {
                   layoutId={`card-${recipe.title}`}
                   onClick={() => setSelectedId(recipe.id)}
                   className={`
-                group relative flex flex-col p-4 rounded-4xl cursor-pointer transition-all duration-500 bg-[#CEDEBDB2] backdrop-blur-xl border border-white/30
+                group relative flex flex-col p-4 rounded-4xl cursor-pointer transition-all duration-500 bg-[#FFF0E5B2] backdrop-blur-xl border border-white/30
                 ${selectedId === recipe.id
                       ? "ring-[3px] ring-brand-accent shadow-lg scale-[1.02]"
                       : "hover:shadow-xl hover:scale-[1.01]"
@@ -251,34 +251,34 @@ const AiMenuDashboard: React.FC = () => {
                   <div className="flex flex-col grow">
                     <motion.h3
                       layoutId={`title-${recipe.title}`}
-                      className="text-xl font-bold mb-2 text-[#3e5035]"
+                      className="text-xl font-bold mb-2 text-[#231915]"
                     >
                       {recipe.title}
                     </motion.h3>
 
-                    <p className="text-sm leading-relaxed text-[#5e7054] mb-6 line-clamp-3">
+                    <p className="text-sm leading-relaxed text-[#6B5344] mb-6 line-clamp-3">
                       {recipe.description}
                     </p>
 
                     {/* Footer: Meta & Action */}
                     <div className="mt-auto flex items-center justify-between">
                       <div className="flex flex-col gap-3">
-                        <span className="text-xs font-bold text-[#3e5035]">
+                        <span className="text-xs font-bold text-[#231915]">
                           {recipe.time}
                         </span>
                         {/* Heart Icon */}
                         <button
                           onClick={(e) => handleSaveRecipe(e, recipe)}
                           disabled={savingId === recipe.id || savedRecipeIds.has(recipe.id)}
-                          className="text-[#8ba37a] hover:text-[#3e5035] transition-colors disabled:opacity-50"
+                          className="text-[#B07D62] hover:text-[#231915] transition-colors disabled:opacity-50"
                         >
                           {savingId === recipe.id ? (
                             <Loader2 size={18} className="animate-spin" />
                           ) : savedRecipeIds.has(recipe.id) ? (
                             <Heart
                               size={18}
-                              fill="#3e5035"
-                              className="text-[#3e5035]"
+                              fill="#231915"
+                              className="text-[#231915]"
                             />
                           ) : (
                             <Heart
@@ -290,7 +290,7 @@ const AiMenuDashboard: React.FC = () => {
                       </div>
 
                       <div
-                        className="flex items-center gap-1 text-xs font-bold text-[#9dbd87] group-hover:text-[#7a9d63] transition-colors cursor-pointer"
+                        className="flex items-center gap-1 text-xs font-bold text-[#F48C06] group-hover:text-[#7a9d63] transition-colors cursor-pointer"
                         onClick={(e) => {
                           e.stopPropagation();
                           navigate('/recipe-details', {

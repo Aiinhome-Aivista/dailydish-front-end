@@ -18,7 +18,7 @@ const LogOutModal: React.FC<LogOutModalProps> = ({ isOpen, onClose, onConfirm })
             Confirm Logout
           </h3>
 
-          <p className="text-[#7A8F63] text-sm mb-6">
+          <p className="text-[#9C6644] text-sm mb-6">
             Are you sure you want to log out? <br />
             You will need to sign in again to access your pantry.
           </p>

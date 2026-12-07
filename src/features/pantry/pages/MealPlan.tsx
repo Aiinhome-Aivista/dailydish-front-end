@@ -185,8 +185,8 @@ const MealPlan = () => {
 
                             <div className="mb-6 flex justify-between items-start">
                                 <div>
-                                    <h2 className="text-3xl font-bold text-[#3e5035]">{meal.menu_name}</h2>
-                                    <p className="text-sm text-[#7A8F63] font-medium">Saved for: {new Date(mealItem.saved_at).toLocaleDateString()}</p>
+                                    <h2 className="text-3xl font-bold text-[#231915]">{meal.menu_name}</h2>
+                                    <p className="text-sm text-[#9C6644] font-medium">Saved for: {new Date(mealItem.saved_at).toLocaleDateString()}</p>
                                 </div>
                                 <button
                                     onClick={() => confirmDelete(meal.menu_name)}
@@ -225,10 +225,10 @@ const MealPlan = () => {
 
                                     {/* Ingredients */}
                                     <div className="h-fit">
-                                        <div className="bg-[#CEDEBD36] border border-[#7A8F63]/20 rounded-3xl p-8 h-fit">
-                                            <div className="flex items-center justify-between mb-8 pb-4 border-b border-[#7A8F63]/20">
-                                                <h3 className="text-xl font-bold text-[#3e5035]">Ingredients</h3>
-                                                <div className="flex items-center bg-[#E8EDDE] rounded-lg p-1 text-[#3e5035]">
+                                        <div className="bg-[#FFF0E536] border border-[#9C6644]/20 rounded-3xl p-8 h-fit">
+                                            <div className="flex items-center justify-between mb-8 pb-4 border-b border-[#9C6644]/20">
+                                                <h3 className="text-xl font-bold text-[#231915]">Ingredients</h3>
+                                                <div className="flex items-center bg-[#FFF4EC] rounded-lg p-1 text-[#231915]">
                                                     <span className="text-xs font-bold px-2">Servings:</span>
                                                     <span className="w-8 text-center font-bold px-2">{meal.servings}</span>
                                                 </div>
@@ -238,11 +238,11 @@ const MealPlan = () => {
                                                 {allIngredients.map((ing, idx) => (
                                                     <div key={idx} className="flex items-center justify-between group py-2">
                                                         <div className="flex items-center gap-3">
-                                                            <div className={`min-w-6 h-6 rounded-full flex items-center justify-center text-white ${ing.available ? 'bg-[#95B974]' : 'bg-orange-400'}`}>
+                                                            <div className={`min-w-6 h-6 rounded-full flex items-center justify-center text-white ${ing.available ? 'bg-[#F48C06]' : 'bg-orange-400'}`}>
                                                                 <Check size={14} strokeWidth={4} />
                                                             </div>
-                                                            <span className="font-bold text-sm lg:text-base text-[#3e5035]">
-                                                                {ing.name} <span className="text-[#7A8F63] font-normal">({ing.qty})</span>
+                                                            <span className="font-bold text-sm lg:text-base text-[#231915]">
+                                                                {ing.name} <span className="text-[#9C6644] font-normal">({ing.qty})</span>
                                                             </span>
                                                         </div>
                                                     </div>
@@ -256,34 +256,34 @@ const MealPlan = () => {
                                 <div className="flex flex-col gap-8">
                                     {/* Nutrition Dashboard */}
                                     {meal.nutrition && (
-                                        <div className="bg-[#CEDEBD]/30 border border-[#7A8F63]/20 rounded-3xl p-8">
-                                            <h3 className="text-xl font-bold mb-6 text-[#3e5035]">Nutrition Dashboard</h3>
+                                        <div className="bg-[#FFF0E5]/30 border border-[#9C6644]/20 rounded-3xl p-8">
+                                            <h3 className="text-xl font-bold mb-6 text-[#231915]">Nutrition Dashboard</h3>
 
                                             <div className="grid grid-cols-2 gap-4 mb-8">
-                                                <div className="bg-[#E8EDDE] rounded-2xl p-6 text-center">
-                                                    <div className="text-xs font-bold text-[#7A8F63] mb-1 uppercase tracking-wider">Calories</div>
-                                                    <div className="text-3xl font-extrabold text-[#3e5035]">{meal.nutrition.total_calories?.replace(' kcal', '')}</div>
-                                                    <div className="text-xs text-[#7A8F63] mt-1">kcal</div>
+                                                <div className="bg-[#FFF4EC] rounded-2xl p-6 text-center">
+                                                    <div className="text-xs font-bold text-[#9C6644] mb-1 uppercase tracking-wider">Calories</div>
+                                                    <div className="text-3xl font-extrabold text-[#231915]">{meal.nutrition.total_calories?.replace(' kcal', '')}</div>
+                                                    <div className="text-xs text-[#9C6644] mt-1">kcal</div>
                                                 </div>
-                                                <div className="bg-[#E8EDDE] rounded-2xl p-6 text-center">
-                                                    <div className="text-xs font-bold text-[#7A8F63] mb-1 uppercase tracking-wider">Fiber</div>
-                                                    <div className="text-3xl font-extrabold text-[#3e5035]">{meal.nutrition.fiber}</div>
-                                                    <div className="text-xs text-[#7A8F63] mt-1">g</div>
+                                                <div className="bg-[#FFF4EC] rounded-2xl p-6 text-center">
+                                                    <div className="text-xs font-bold text-[#9C6644] mb-1 uppercase tracking-wider">Fiber</div>
+                                                    <div className="text-3xl font-extrabold text-[#231915]">{meal.nutrition.fiber}</div>
+                                                    <div className="text-xs text-[#9C6644] mt-1">g</div>
                                                 </div>
                                             </div>
 
                                             <div className="space-y-6">
                                                 {[
-                                                    { label: 'Protein', value: meal.nutrition.protein, color: 'bg-[#95B974]', width: '30%' },
+                                                    { label: 'Protein', value: meal.nutrition.protein, color: 'bg-[#F48C06]', width: '30%' },
                                                     { label: 'Carbohydrates', value: meal.nutrition.carbohydrates, color: 'bg-[#EoC9A6]', width: '65%' }, // Adjusted color placeholder
                                                     { label: 'Fats', value: meal.nutrition.fat, color: 'bg-[#F2D0A9]', width: '20%' }
                                                 ].map((nutrient, i) => (
                                                     <div key={i}>
-                                                        <div className="flex justify-between mb-2 text-sm font-bold text-[#3e5035]">
+                                                        <div className="flex justify-between mb-2 text-sm font-bold text-[#231915]">
                                                             <span>{nutrient.label}</span>
                                                             <span>{nutrient.value}</span>
                                                         </div>
-                                                        <div className="h-3 bg-[#E8EDDE] rounded-full overflow-hidden">
+                                                        <div className="h-3 bg-[#FFF4EC] rounded-full overflow-hidden">
                                                             <div className={`h-full ${nutrient.color === 'bg-[#EoC9A6]' ? 'bg-orange-300' : nutrient.color} w-full`} style={{ width: nutrient.width }}></div>
                                                         </div>
                                                     </div>
@@ -293,19 +293,19 @@ const MealPlan = () => {
                                     )}
 
                                     {/* Instructions */}
-                                    <div className="bg-[#CEDEBD]/30 border border-[#7A8F63]/20 rounded-3xl p-8">
-                                        <h3 className="text-xl font-bold mb-6 text-[#3e5035]">Instructions</h3>
+                                    <div className="bg-[#FFF0E5]/30 border border-[#9C6644]/20 rounded-3xl p-8">
+                                        <h3 className="text-xl font-bold mb-6 text-[#231915]">Instructions</h3>
 
                                         {prepSteps.length > 0 && (
                                             <div className="mb-8">
-                                                <h4 className="text-lg font-bold text-[#7A8F63] mb-4">Preparation</h4>
+                                                <h4 className="text-lg font-bold text-[#9C6644] mb-4">Preparation</h4>
                                                 <div className="space-y-4">
                                                     {prepSteps.map((step: string, idx: number) => (
                                                         <div key={idx} className="flex gap-4">
-                                                            <div className="shrink-0 w-8 h-8 rounded-full bg-[#B5C99A] text-[#3e5035] flex items-center justify-center font-bold text-sm">
+                                                            <div className="shrink-0 w-8 h-8 rounded-full bg-[#FED7AA] text-[#231915] flex items-center justify-center font-bold text-sm">
                                                                 {idx + 1}
                                                             </div>
-                                                            <p className="text-sm leading-relaxed text-[#3e5035] pt-1">{step}</p>
+                                                            <p className="text-sm leading-relaxed text-[#231915] pt-1">{step}</p>
                                                         </div>
                                                     ))}
                                                 </div>
@@ -313,14 +313,14 @@ const MealPlan = () => {
                                         )}
 
                                         <div>
-                                            <h4 className="text-lg font-bold text-[#7A8F63] mb-4">Cooking</h4>
+                                            <h4 className="text-lg font-bold text-[#9C6644] mb-4">Cooking</h4>
                                             <div className="space-y-4">
                                                 {cookingSteps.map((step: string, idx: number) => (
                                                     <div key={idx} className="flex gap-4">
-                                                        <div className="shrink-0 w-8 h-8 rounded-full bg-[#7A8F63] text-white flex items-center justify-center font-bold text-sm">
+                                                        <div className="shrink-0 w-8 h-8 rounded-full bg-[#9C6644] text-white flex items-center justify-center font-bold text-sm">
                                                             {idx + 1}
                                                         </div>
-                                                        <p className="text-sm leading-relaxed text-[#3e5035] pt-1">{step}</p>
+                                                        <p className="text-sm leading-relaxed text-[#231915] pt-1">{step}</p>
                                                     </div>
                                                 ))}
                                             </div>
@@ -403,8 +403,8 @@ const MealPlan = () => {
                                                         key={mealItem.id}
                                                         onClick={() => setSelectedCardId(mealItem.id === selectedCardId ? null : mealItem.id)}
                                                         className={`rounded-3xl p-3 transition-all hover:scale-[1.02] group cursor-pointer border-2 ${selectedCardId === mealItem.id
-                                                            ? 'border-brand-accent bg-[#F1EDDC] shadow-md'
-                                                            : 'border-transparent bg-[#F1EDDC]'
+                                                            ? 'border-brand-accent bg-[#FFF6EB] shadow-md'
+                                                            : 'border-transparent bg-[#FFF6EB]'
                                                             }`}
                                                     >
                                                         <div className="flex items-start gap-3 mb-2">
@@ -416,12 +416,12 @@ const MealPlan = () => {
                                                                 />
                                                             </div>
                                                             <div className="min-w-0">
-                                                                <h3 className="font-bold text-sm text-[#3e5035] leading-tight truncate w-full">{meal.menu_name}</h3>
+                                                                <h3 className="font-bold text-sm text-[#231915] leading-tight truncate w-full">{meal.menu_name}</h3>
                                                             </div>
                                                         </div>
 
                                                         <div className="text-center mb-2">
-                                                            <span className="text-3xl font-extrabold text-[#3e5035] block leading-none">{ingredientsCount}</span>
+                                                            <span className="text-3xl font-extrabold text-[#231915] block leading-none">{ingredientsCount}</span>
                                                             <span className="text-xs font-medium text-brand-dark">Ingredients</span>
                                                         </div>
 

@@ -137,7 +137,7 @@ export default function RecipeDetails() {
       if (value <= 35) return "bg-red-400";
       if (value <= 65) return "bg-orange-400";
       if (value <= 100) return "bg-brand-accent";
-      return "bg-[#95B974]";
+      return "bg-[#F48C06]";
     }
     return "bg-brand-accent";
   };
@@ -184,7 +184,7 @@ export default function RecipeDetails() {
         </div>
       ) : !recipeData ? (
         <div className="flex-1 flex flex-col items-center justify-center min-h-[50vh]">
-          <p className="text-xl text-[#7A8F63] font-bold mb-4">Recipe details not found.</p>
+          <p className="text-xl text-[#9C6644] font-bold mb-4">Recipe details not found.</p>
           <button
             onClick={() => navigate("/ai-menu")}
             className="bg-brand-accent text-white px-6 py-2 rounded-xl font-bold"
@@ -244,8 +244,8 @@ export default function RecipeDetails() {
               transition={{ delay: 0.3, duration: 0.6, type: "spring" }}
               className="h-fit"
             >
-              <div className="bg-[#CEDEBD36] border border-[#43533414] rounded-3xl p-8 h-fit backdrop-blur-xl">
-                <div className="flex items-center justify-between mb-8 pb-4 border-b border-[#43533414]">
+              <div className="bg-[#FFF0E536] border border-[#23191514] rounded-3xl p-8 h-fit backdrop-blur-xl">
+                <div className="flex items-center justify-between mb-8 pb-4 border-b border-[#23191514]">
                   <h3 className="text-xl font-bold">Ingredients <span className="text-sm font-medium text-brand-accent ml-2">(Suggested for {servings} {servings > 1 ? 'People' : 'Person'})</span></h3>
                   <div className="flex items-center bg-brand-light rounded-lg p-1">
                     <span className="text-xs font-bold px-2">Servings:</span>
@@ -260,28 +260,28 @@ export default function RecipeDetails() {
                     <button
                       onClick={() => handleUpdateServings(servings + 1)}
                       disabled={updatingServings}
-                      className={`w-6 h-6 flex items-center justify-center bg-[#7A8F63] text-white rounded text-sm hover:bg-[#687a54] ${updatingServings ? 'opacity-50 cursor-not-allowed' : ''}`}
+                      className={`w-6 h-6 flex items-center justify-center bg-[#9C6644] text-white rounded text-sm hover:bg-[#687a54] ${updatingServings ? 'opacity-50 cursor-not-allowed' : ''}`}
                     >+</button>
                   </div>
                 </div>
 
                 <div className="space-y-2 mb-8">
-                  <div className="flex items-center justify-between pb-2 border-b border-[#43533414]">
+                  <div className="flex items-center justify-between pb-2 border-b border-[#23191514]">
                     <span className="text-sm font-bold text-brand-dark pl-2">Actual ingredients</span>
-                    <span className="text-sm font-bold text-[#4A5D23]">Recommended</span>
+                    <span className="text-sm font-bold text-[#E85D04]">Recommended</span>
                   </div>
                   {allIngredients.map((ing, idx) => (
                     <div key={idx} className="flex items-center justify-between group">
                       <div className="flex items-center gap-3">
-                        <div className={`min-w-6 h-6 rounded-full flex items-center justify-center text-white ${ing.available ? 'bg-[#95B974]' : 'bg-orange-400'}`}>
+                        <div className={`min-w-6 h-6 rounded-full flex items-center justify-center text-white ${ing.available ? 'bg-[#F48C06]' : 'bg-orange-400'}`}>
                           <Check size={14} strokeWidth={4} />
                         </div>
                         <span className="font-bold text-sm lg:text-base">
-                          {ing.name} <span className="text-[#7A8F63] font-normal">({ing.qty})</span>
+                          {ing.name} <span className="text-[#9C6644] font-normal">({ing.qty})</span>
                         </span>
                       </div>
                       {ing.model_qty && (
-                        <span className="text-sm font-medium opacity-70 whitespace-nowrap bg-[#E8EDDE] px-2 py-1 rounded text-[#4A5D23] flex items-center text-center">
+                        <span className="text-sm font-medium opacity-70 whitespace-nowrap bg-[#FFF4EC] px-2 py-1 rounded text-[#E85D04] flex items-center text-center">
                           {ing.model_qty}
                         </span>
                       )}
@@ -294,8 +294,8 @@ export default function RecipeDetails() {
                 onClick={handleSaveRecipe}
                 disabled={saving || isSaved}
                 className={`w-full py-2 rounded-xl font-bold text-lg shadow-md transition-colors mt-6 flex items-center justify-center gap-2 cursor-pointer  ${isSaved
-                  ? 'bg-[#E8F5E9] text-[#2E7D32] border border-[#2E7D32]'
-                  : 'bg-brand-accent hover:bg-[#7A8F63] text-brand-beige'
+                  ? 'bg-[#FFF4EC] text-[#2E7D32] border border-[#2E7D32]'
+                  : 'bg-brand-accent hover:bg-[#9C6644] text-brand-beige'
                   }`}
               >
                 {saving ? (
@@ -324,17 +324,17 @@ export default function RecipeDetails() {
                 initial={{ opacity: 0, x: 50, rotate: -3, scale: 0.9 }}
                 animate={{ opacity: 1, x: 0, rotate: 0, scale: 1 }}
                 transition={{ delay: 0.4, duration: 0.6, type: "spring" }}
-                className="bg-[#CEDEBD36] border border-[#43533414] rounded-3xl p-8 flex flex-col justify-between backdrop-blur-xl "
+                className="bg-[#FFF0E536] border border-[#23191514] rounded-3xl p-8 flex flex-col justify-between backdrop-blur-xl "
               >
                 <h3 className="text-xl font-bold mb-4">Nutrition Dashboard</h3>
 
                 <div className="grid grid-cols-2 gap-4 mb-8">
-                  <div className="bg-[#CEDEBD36] rounded-2xl p-6 text-center">
+                  <div className="bg-[#FFF0E536] rounded-2xl p-6 text-center">
                     <div className="text-xs font-bold text-brand-accent mb-1">CALORIES</div>
                     <div className="text-3xl font-extrabold text-brand-accent">{recipeData.nutrition?.total_calories?.replace(' kcal', '')}</div>
                     <div className="text-xs text-brand-accent">Per Serving</div>
                   </div>
-                  <div className="bg-[#CEDEBD36] rounded-2xl p-6 text-center">
+                  <div className="bg-[#FFF0E536] rounded-2xl p-6 text-center">
                     <div className="text-xs font-bold text-brand-accent mb-1">FIBER</div>
                     <div className="text-3xl font-extrabold text-brand-accent">{recipeData.nutrition?.fiber}</div>
                     <div className="text-xs text-brand-accent">{/* Daily Value not in API */}</div>
@@ -347,7 +347,7 @@ export default function RecipeDetails() {
                       <span>Protein</span>
                       <span>{recipeData.nutrition?.protein}</span>
                     </div>
-                    <div className="h-3 bg-[#CEDEBD36] rounded-full overflow-hidden">
+                    <div className="h-3 bg-[#FFF0E536] rounded-full overflow-hidden">
                       <div className="h-full bg-brand-accent w-[30%]"></div>
                     </div>
                   </div>
@@ -356,7 +356,7 @@ export default function RecipeDetails() {
                       <span>Carbohydrates</span>
                       <span>{recipeData.nutrition?.carbohydrates}</span>
                     </div>
-                    <div className="h-3 bg-[#CEDEBD36] rounded-full overflow-hidden">
+                    <div className="h-3 bg-[#FFF0E536] rounded-full overflow-hidden">
                       <div className="h-full bg-brand-accent w-[65%]"></div>
                     </div>
                   </div>
@@ -365,7 +365,7 @@ export default function RecipeDetails() {
                       <span>Fats</span>
                       <span>{recipeData.nutrition?.fat}</span>
                     </div>
-                    <div className="h-3 bg-[#CEDEBD36] rounded-full overflow-hidden">
+                    <div className="h-3 bg-[#FFF0E536] rounded-full overflow-hidden">
                       <div className="h-full bg-brand-accent w-[20%]"></div>
                     </div>
                   </div>
@@ -378,7 +378,7 @@ export default function RecipeDetails() {
                   initial={{ opacity: 0, x: 50, rotate: 3, scale: 0.9 }}
                   animate={{ opacity: 1, x: 0, rotate: 0, scale: 1 }}
                   transition={{ delay: 0.5, duration: 0.6, type: "spring" }}
-                  className="bg-[#CEDEBD36] border border-[#43533414] rounded-3xl p-6 backdrop-blur-xl"
+                  className="bg-[#FFF0E536] border border-[#23191514] rounded-3xl p-6 backdrop-blur-xl"
                 >
                   <h3 className="text-lg font-bold mb-3">Suitability</h3>
                   <div className="flex flex-wrap gap-2">
@@ -411,7 +411,7 @@ export default function RecipeDetails() {
                   initial={{ opacity: 0, y: 50, rotate: -2, scale: 0.95 }}
                   animate={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
                   transition={{ delay: 0.6, duration: 0.6, type: "spring" }}
-                  className="bg-[#CEDEBD36] border border-[#43533414] rounded-3xl p-8 h-fit backdrop-blur-xl"
+                  className="bg-[#FFF0E536] border border-[#23191514] rounded-3xl p-8 h-fit backdrop-blur-xl"
                 >
                   <h3 className="text-xl font-bold pb-4">Preparation Steps</h3>
                   <div className="space-y-4">
@@ -434,13 +434,13 @@ export default function RecipeDetails() {
                 initial={{ opacity: 0, y: 50, rotate: 2, scale: 0.95 }}
                 animate={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
                 transition={{ delay: 0.7, duration: 0.6, type: "spring" }}
-                className="bg-[#CEDEBD36] border border-[#43533414] rounded-3xl p-8 h-fit backdrop-blur-xl"
+                className="bg-[#FFF0E536] border border-[#23191514] rounded-3xl p-8 h-fit backdrop-blur-xl"
               >
                 <h3 className="text-xl font-bold pb-4">Cooking Steps</h3>
                 <div className="space-y-4">
                   {cookingSteps.map((step, idx) => (
                     <div key={idx} className="flex gap-4">
-                      <div className="shrink-0 w-8 h-8 rounded-full bg-[#4A5D3B] text-brand-beige flex items-center justify-center font-bold text-sm">
+                      <div className="shrink-0 w-8 h-8 rounded-full bg-[#C2410C] text-brand-beige flex items-center justify-center font-bold text-sm">
                         {idx + 1}
                       </div>
                       <div>

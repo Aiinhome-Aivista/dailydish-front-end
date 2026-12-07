@@ -76,7 +76,7 @@ function HowItWorks() {
                 </p>
               </div>
               <div className="md:w-1/2">
-                <div className="bg-[#435334B2] backdrop-blur-2xl text-[#F4F8F1] rounded-3xl p-8 shadow-2xl">
+                <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1] rounded-3xl p-8 shadow-2xl">
                   <div className="text-center">
                     <div className="text-4xl mb-4">📱</div>
                     <h3 className="text-xl font-bold  mb-2">Smart Input</h3>
@@ -93,13 +93,13 @@ function HowItWorks() {
                 <h2 className="text-3xl md:text-4xl font-bold text-brand-dark mb-4">
                   2. Cook & Enjoy
                 </h2>
-                <p className="text-lg text-[#5e7054] leading-relaxed">
+                <p className="text-lg text-[#6B5344] leading-relaxed">
                   Follow step-by-step instructions with built-in timers and tips.
                   Save your favorites and build your personal recipe collection.
                 </p>
               </div>
               <div className="md:w-1/2">
-                <div className="bg-[#435334B2] backdrop-blur-2xl text-[#F4F8F1] rounded-3xl p-8 shadow-2xl relative overflow-hidden group">
+                <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1] rounded-3xl p-8 shadow-2xl relative overflow-hidden group">
                   <div className="absolute inset-0 bg-gradient-to-br from-orange-400/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                   <div className="text-center relative z-10">
                     <div className="mb-4 flex justify-center">
@@ -130,13 +130,13 @@ function HowItWorks() {
                 <h2 className="text-3xl md:text-4xl font-bold text-brand-dark mb-4">
                   3. Save Your Favorites
                 </h2>
-                <p className="text-lg text-[#5e7054] leading-relaxed">
+                <p className="text-lg text-[#6B5344] leading-relaxed">
                   Loved a recipe? Save it to your digital cookbook with a single click.
                   Build your personal collection of go-to meals for any occasion.
                 </p>
               </div>
               <div className="md:w-1/2">
-                <div className="bg-[#435334B2] backdrop-blur-2xl text-[#F4F8F1] rounded-3xl p-8 shadow-2xl">
+                <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1] rounded-3xl p-8 shadow-2xl">
                   <div className="text-center">
                     <div className="text-4xl mb-4">📚</div>
                     <h3 className="text-xl font-bold  mb-2">Digital Cookbook</h3>
@@ -153,13 +153,13 @@ function HowItWorks() {
                 <h2 className="text-3xl md:text-4xl font-bold text-brand-dark mb-4">
                   4. Plan Your Week
                 </h2>
-                <p className="text-lg text-[#5e7054] leading-relaxed">
+                <p className="text-lg text-[#6B5344] leading-relaxed">
                   Use our drag-and-drop meal planner to organize your week.
                   Generate shopping lists appropriately and stay effortless.
                 </p>
               </div>
               <div className="md:w-1/2">
-                <div className="bg-[#435334B2] backdrop-blur-2xl text-[#F4F8F1] rounded-3xl p-8 shadow-2xl relative overflow-hidden group">
+                <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1] rounded-3xl p-8 shadow-2xl relative overflow-hidden group">
                   <div className="absolute inset-0 bg-gradient-to-br from-emerald-400/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                   <div className="text-center relative z-10">
                     <div className="mb-4 flex justify-center">
@@ -190,13 +190,13 @@ function HowItWorks() {
                 <h2 className="text-3xl md:text-4xl font-bold text-brand-dark mb-4">
                   5. Share Your Journey
                 </h2>
-                <p className="text-lg text-[#5e7054] leading-relaxed">
+                <p className="text-lg text-[#6B5344] leading-relaxed">
                   Share your culinary creations with the DailyDish community.
                   Inspire others, exchange tips, and become a master home dr.Foodie.
                 </p>
               </div>
               <div className="md:w-1/2">
-                <div className="bg-[#435334B2] backdrop-blur-2xl text-[#F4F8F1] rounded-3xl p-8 shadow-2xl relative overflow-hidden group">
+                <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1] rounded-3xl p-8 shadow-2xl relative overflow-hidden group">
                   <div className="absolute inset-0 bg-gradient-to-br from-indigo-400/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                   <div className="text-center relative z-10">
                     <div className="mb-4 flex justify-center">
@@ -225,22 +225,22 @@ function HowItWorks() {
               <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-6 text-center hover:scale-105 transition-transform">
                 <div className="text-3xl mb-3">🌱</div>
                 <h3 className="font-bold text-brand-dark mb-2">Eco-Friendly</h3>
-                <p className="text-sm text-[#5e7054]">Reduce food waste with smart ingredient usage</p>
+                <p className="text-sm text-[#6B5344]">Reduce food waste with smart ingredient usage</p>
               </div>
               <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-6 text-center hover:scale-105 transition-transform">
                 <div className="text-3xl mb-3">⚡</div>
                 <h3 className="font-bold text-brand-dark mb-2">Lightning Fast</h3>
-                <p className="text-sm text-[#5e7054]">Get recipes in seconds, not hours</p>
+                <p className="text-sm text-[#6B5344]">Get recipes in seconds, not hours</p>
               </div>
               <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-6 text-center hover:scale-105 transition-transform">
                 <div className="text-3xl mb-3">🎯</div>
                 <h3 className="font-bold text-brand-dark mb-2">Personalized</h3>
-                <p className="text-sm text-[#5e7054]">Recipes tailored to your taste preferences</p>
+                <p className="text-sm text-[#6B5344]">Recipes tailored to your taste preferences</p>
               </div>
               <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-6 text-center hover:scale-105 transition-transform">
                 <div className="text-3xl mb-3">📱</div>
                 <h3 className="font-bold text-brand-dark mb-2">Mobile First</h3>
-                <p className="text-sm text-[#5e7054]">Cook anywhere with our mobile app</p>
+                <p className="text-sm text-[#6B5344]">Cook anywhere with our mobile app</p>
               </div>
             </div>
 
@@ -249,12 +249,12 @@ function HowItWorks() {
               <h2 className="text-3xl md:text-4xl font-bold text-brand-dark mb-6">
                 Ready to Start Cooking?
               </h2>
-              <p className="text-lg text-[#5e7054] mb-8">
+              <p className="text-lg text-[#6B5344] mb-8">
                 Join thousands of home cooks creating amazing meals every day
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <button
-                  className="bg-brand-dark text-white px-8 py-4 rounded-full text-lg font-bold hover:bg-[#2a3a24] transition-colors duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 cursor-pointer"
+                  className="bg-brand-dark text-white px-8 py-4 rounded-full text-lg font-bold hover:bg-[#231915] transition-colors duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 cursor-pointer"
                   onClick={openSignUpModal}
                 >
                   Get Started Free

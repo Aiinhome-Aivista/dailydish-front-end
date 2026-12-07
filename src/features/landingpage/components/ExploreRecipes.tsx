@@ -129,7 +129,7 @@ function ExploreRecipes() {
                 { title: 'Healthy Options', icon: '🥗', desc: 'Nutritious & flavorful' },
                 { title: 'Quick & Easy', icon: '⏱️', desc: 'Meals in under 30 mins' },
               ].map((cat, i) => (
-                <div key={i} className="bg-[#435334B2] backdrop-blur-2xl text-white rounded-[2.5rem] p-8 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 cursor-pointer border border-white/10 group text-left">
+                <div key={i} className="bg-[#231915B2] backdrop-blur-2xl text-white rounded-[2.5rem] p-8 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 cursor-pointer border border-white/10 group text-left">
                   <div className="text-5xl mb-6 group-hover:scale-110 transition-transform">{cat.icon}</div>
                   <h3 className="text-2xl font-bold mb-2">{cat.title}</h3>
                   <p className="text-white/70 text-sm font-medium">{cat.desc}</p>
@@ -139,7 +139,7 @@ function ExploreRecipes() {
           </section>
 
           {/* --- Cuisine Carousel (Marquee) --- */}
-          <section className="py-16 bg-[#435334] w-full overflow-hidden border-y border-white/10 mt-12">
+          <section className="py-16 bg-[#231915] w-full overflow-hidden border-y border-white/10 mt-12">
             <div className="max-w-6xl mx-auto px-6 mb-12 text-center text-white">
               <h2 className="text-3xl font-black mb-2 uppercase tracking-wide">Master Your Cuisines</h2>
               <p className="text-brand-light/60 font-medium italic">Specific culinary paths curated for you</p>
@@ -209,7 +209,7 @@ function ExploreRecipes() {
           </section>
 
           {/* --- Lifestyle Choices --- */}
-          <section className="py-24 bg-[#2a3a24] text-white w-full overflow-hidden relative mt-12">
+          <section className="py-24 bg-[#231915] text-white w-full overflow-hidden relative mt-12">
             <div className="max-w-7xl mx-auto px-6 relative z-10">
               <div className="text-center mb-20">
                 <h2 className="text-4xl md:text-6xl font-black mb-6 tracking-tighter">Built for Your Life</h2>

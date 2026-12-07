@@ -125,65 +125,65 @@ const AdminDashboard = () => {
         <div className="max-w-7xl mx-auto space-y-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {/* Stats Widgets */}
-            <div className="bg-[#CEDEBDB2] backdrop-blur-xl border border-white/30 rounded-3xl p-6 shadow-xl shadow-black/5">
+            <div className="bg-[#FFF0E5B2] backdrop-blur-xl border border-white/30 rounded-3xl p-6 shadow-xl shadow-black/5">
               <div className="flex items-center justify-between mb-4">
                 <div className="p-3 bg-white/40 rounded-2xl text-brand-dark">
                   <Clock size={24} />
                 </div>
-                <span className="text-xs font-bold text-[#3e5035]/60 uppercase tracking-widest">Pending</span>
+                <span className="text-xs font-bold text-[#231915]/60 uppercase tracking-widest">Pending</span>
               </div>
-              <h3 className="text-3xl font-bold text-[#3e5035]">{posts.filter(p => p.status === 'pending').length}</h3>
-              <p className="text-[#5e7054] text-sm mt-1">Awaiting approval</p>
+              <h3 className="text-3xl font-bold text-[#231915]">{posts.filter(p => p.status === 'pending').length}</h3>
+              <p className="text-[#6B5344] text-sm mt-1">Awaiting approval</p>
             </div>
-            <div className="bg-[#CEDEBDB2] backdrop-blur-xl border border-white/30 rounded-3xl p-6 shadow-xl shadow-black/5">
+            <div className="bg-[#FFF0E5B2] backdrop-blur-xl border border-white/30 rounded-3xl p-6 shadow-xl shadow-black/5">
               <div className="flex items-center justify-between mb-4">
-                <div className="p-3 bg-white/40 rounded-2xl text-[#3e5035]">
+                <div className="p-3 bg-white/40 rounded-2xl text-[#231915]">
                   <CheckCircle size={24} />
                 </div>
-                <span className="text-xs font-bold text-[#3e5035]/60 uppercase tracking-widest">Approved</span>
+                <span className="text-xs font-bold text-[#231915]/60 uppercase tracking-widest">Approved</span>
               </div>
-              <h3 className="text-3xl font-bold text-[#3e5035]">{posts.filter(p => p.status === 'approved').length}</h3>
-              <p className="text-[#5e7054] text-sm mt-1">Successfully published</p>
+              <h3 className="text-3xl font-bold text-[#231915]">{posts.filter(p => p.status === 'approved').length}</h3>
+              <p className="text-[#6B5344] text-sm mt-1">Successfully published</p>
             </div>
-            <div className="bg-[#CEDEBDB2] backdrop-blur-xl border border-white/30 rounded-3xl p-6 shadow-xl shadow-black/5">
+            <div className="bg-[#FFF0E5B2] backdrop-blur-xl border border-white/30 rounded-3xl p-6 shadow-xl shadow-black/5">
               <div className="flex items-center justify-between mb-4">
-                <div className="p-3 bg-white/40 rounded-2xl text-[#3e5035]">
+                <div className="p-3 bg-white/40 rounded-2xl text-[#231915]">
                   <XCircle size={24} />
                 </div>
-                <span className="text-xs font-bold text-[#3e5035]/60 uppercase tracking-widest">Rejected</span>
+                <span className="text-xs font-bold text-[#231915]/60 uppercase tracking-widest">Rejected</span>
               </div>
-              <h3 className="text-3xl font-bold text-[#3e5035]">{posts.filter(p => p.status === 'rejected').length}</h3>
-              <p className="text-[#5e7054] text-sm mt-1">Moderated out</p>
+              <h3 className="text-3xl font-bold text-[#231915]">{posts.filter(p => p.status === 'rejected').length}</h3>
+              <p className="text-[#6B5344] text-sm mt-1">Moderated out</p>
             </div>
-            <div className="bg-[#CEDEBDB2] backdrop-blur-xl border border-white/30 rounded-3xl p-6 shadow-xl shadow-black/5">
+            <div className="bg-[#FFF0E5B2] backdrop-blur-xl border border-white/30 rounded-3xl p-6 shadow-xl shadow-black/5">
               <div className="flex items-center justify-between mb-4">
-                <div className="p-3 bg-white/40 rounded-2xl text-[#3e5035]">
+                <div className="p-3 bg-white/40 rounded-2xl text-[#231915]">
                   <Users size={24} />
                 </div>
-                <span className="text-xs font-bold text-[#3e5035]/60 uppercase tracking-widest">Authors</span>
+                <span className="text-xs font-bold text-[#231915]/60 uppercase tracking-widest">Authors</span>
               </div>
-              <h3 className="text-3xl font-bold text-[#3e5035]">{new Set(posts.map(p => p.shared_by)).size}</h3>
-              <p className="text-[#5e7054] text-sm mt-1">Contributors</p>
+              <h3 className="text-3xl font-bold text-[#231915]">{new Set(posts.map(p => p.shared_by)).size}</h3>
+              <p className="text-[#6B5344] text-sm mt-1">Contributors</p>
             </div>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-6 items-center justify-between">
-            <div className="flex bg-[#CEDEBDB2] backdrop-blur-md p-1.5 rounded-2xl border border-white/30 w-full sm:w-auto">
+            <div className="flex bg-[#FFF0E5B2] backdrop-blur-md p-1.5 rounded-2xl border border-white/30 w-full sm:w-auto">
               <button
                 onClick={() => setActiveTab('pending')}
-                className={`flex-1 sm:flex-none px-6 py-2.5 rounded-xl text-sm font-bold transition-all ${activeTab === 'pending' ? 'bg-brand-accent text-white shadow-lg shadow-brand-accent/20' : 'text-[#3e5035]/40 hover:text-[#3e5035]'}`}
+                className={`flex-1 sm:flex-none px-6 py-2.5 rounded-xl text-sm font-bold transition-all ${activeTab === 'pending' ? 'bg-brand-accent text-white shadow-lg shadow-brand-accent/20' : 'text-[#231915]/40 hover:text-[#231915]'}`}
               >
                 Pending
               </button>
               <button
                 onClick={() => setActiveTab('approved')}
-                className={`flex-1 sm:flex-none px-6 py-2.5 rounded-xl text-sm font-bold transition-all ${activeTab === 'approved' ? 'bg-brand-accent text-white shadow-lg shadow-brand-accent/20' : 'text-[#3e5035]/40 hover:text-[#3e5035]'}`}
+                className={`flex-1 sm:flex-none px-6 py-2.5 rounded-xl text-sm font-bold transition-all ${activeTab === 'approved' ? 'bg-brand-accent text-white shadow-lg shadow-brand-accent/20' : 'text-[#231915]/40 hover:text-[#231915]'}`}
               >
                 Approved
               </button>
               <button
                 onClick={() => setActiveTab('rejected')}
-                className={`flex-1 sm:flex-none px-6 py-2.5 rounded-xl text-sm font-bold transition-all ${activeTab === 'rejected' ? 'bg-brand-accent text-white shadow-lg shadow-brand-accent/20' : 'text-[#3e5035]/40 hover:text-[#3e5035]'}`}
+                className={`flex-1 sm:flex-none px-6 py-2.5 rounded-xl text-sm font-bold transition-all ${activeTab === 'rejected' ? 'bg-brand-accent text-white shadow-lg shadow-brand-accent/20' : 'text-[#231915]/40 hover:text-[#231915]'}`}
               >
                 Rejected
               </button>
@@ -209,7 +209,7 @@ const AdminDashboard = () => {
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.95 }}
-                    className="group relative flex flex-col p-4 rounded-4xl cursor-pointer transition-all duration-500 bg-[#CEDEBDB2] backdrop-blur-xl border border-white/30 hover:shadow-xl hover:scale-[1.01]"
+                    className="group relative flex flex-col p-4 rounded-4xl cursor-pointer transition-all duration-500 bg-[#FFF0E5B2] backdrop-blur-xl border border-white/30 hover:shadow-xl hover:scale-[1.01]"
                   >
                     <div className="h-40 w-full mb-5 overflow-hidden rounded-2xl relative">
                       <img
@@ -226,16 +226,16 @@ const AdminDashboard = () => {
 
                     <div className="flex flex-col grow">
                       <div className="mb-2">
-                        <h4 className="text-xl font-bold mb-1 text-[#3e5035] line-clamp-1">{post.menu_name}</h4>
-                        <div className="flex items-center gap-2 text-[#5e7054] text-xs font-medium">
+                        <h4 className="text-xl font-bold mb-1 text-[#231915] line-clamp-1">{post.menu_name}</h4>
+                        <div className="flex items-center gap-2 text-[#6B5344] text-xs font-medium">
                           <Users size={14} className="text-brand-accent" />
-                          <span>By <span className="text-[#3e5035] font-bold">{post.shared_by}</span></span>
+                          <span>By <span className="text-[#231915] font-bold">{post.shared_by}</span></span>
                           <span className="w-1 h-1 rounded-full bg-brand-dark/10" />
                           <span>{new Date(post.created_at).toLocaleDateString()}</span>
                         </div>
                       </div>
 
-                      <p className="text-sm leading-relaxed text-[#5e7054] mb-6 line-clamp-3 italic">"{post.comment}"</p>
+                      <p className="text-sm leading-relaxed text-[#6B5344] mb-6 line-clamp-3 italic">"{post.comment}"</p>
 
                       <div className="mt-auto pt-6 border-t border-brand-dark/5 flex items-center justify-between gap-3">
                         {post.status === 'pending' ? (

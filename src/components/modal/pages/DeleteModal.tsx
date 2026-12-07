@@ -40,15 +40,15 @@ const DeleteModal: React.FC<DeleteModalProps> = ({
       {/* Modal Content */}
       <div
         className={`
-                    relative w-full max-w-md bg-[#FBF6E9] rounded-3xl shadow-2xl 
+                    relative w-full max-w-md bg-[#FFFBF5] rounded-3xl shadow-2xl 
                     transform transition-all duration-300 overflow-hidden
-                    border border-[#4A5D3B]/10
+                    border border-[#C2410C]/10
                     ${isOpen ? 'scale-100 translate-y-0' : 'scale-95 translate-y-4'}
                 `}
       >
         {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b border-[#4A5D3B]/10">
-          <div className="flex items-center gap-3 text-[#4A5D3B]">
+        <div className="flex items-center justify-between p-6 border-b border-[#C2410C]/10">
+          <div className="flex items-center gap-3 text-[#C2410C]">
             <div className="p-2 bg-brand-beige rounded-full">
               <AlertTriangle className="w-5 h-5 text-brand-accent" />
             </div>
@@ -57,7 +57,7 @@ const DeleteModal: React.FC<DeleteModalProps> = ({
           <button
             onClick={onClose}
             disabled={isLoading}
-            className="p-2 text-[#7A8F63] hover:text-[#4A5D3B] hover:bg-[#4A5D3B]/5 rounded-full transition-colors disabled:opacity-50"
+            className="p-2 text-[#9C6644] hover:text-[#C2410C] hover:bg-[#C2410C]/5 rounded-full transition-colors disabled:opacity-50"
           >
             <X size={20} />
           </button>
@@ -65,11 +65,11 @@ const DeleteModal: React.FC<DeleteModalProps> = ({
 
         {/* Body */}
         <div className="p-6">
-          <p className="text-lg font-medium text-[#4A5D3B] mb-2">
+          <p className="text-lg font-medium text-[#C2410C] mb-2">
             {message}
           </p>
           {description && (
-            <p className="text-sm text-[#7A8F63] leading-relaxed">
+            <p className="text-sm text-[#9C6644] leading-relaxed">
               {description}
             </p>
           )}
@@ -80,7 +80,7 @@ const DeleteModal: React.FC<DeleteModalProps> = ({
           <button
             onClick={onClose}
             disabled={isLoading}
-            className="flex-1 px-4 py-3 rounded-xl font-bold text-[#4A5D3B] bg-[#4A5D3B]/5 hover:bg-[#4A5D3B]/10 transition-colors disabled:opacity-50 cursor-pointer"
+            className="flex-1 px-4 py-3 rounded-xl font-bold text-[#C2410C] bg-[#C2410C]/5 hover:bg-[#C2410C]/10 transition-colors disabled:opacity-50 cursor-pointer"
           >
             Cancel
           </button>
