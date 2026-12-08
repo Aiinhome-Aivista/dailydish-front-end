@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { pantryService } from "../api/saveMenuService";
 import type { SavedMenuItem } from "../types/saveMenu";
 import defaultRecipeImage from '../../../assets/Recipe_default_image.webp';
+import { BASE_URL } from '../../../config/endpoints';
 import { useToast } from "../../../shared/context/ToastContext";
 import DeleteModal from "../../../components/modal/pages/DeleteModal";
 import DailyDishLoader from "../../../components/feedback/DailyDishLoader";
@@ -20,6 +21,12 @@ const SavedRecipes = () => {
     const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
     const [selectedRecipe, setSelectedRecipe] = useState<string | null>(null);
     const [isDeleting, setIsDeleting] = useState(false);
+
+    const resolveRecipeImage = (url?: string) => {
+        if (!url) return defaultRecipeImage;
+        if (url.startsWith('http')) return url;
+        return `${BASE_URL.replace(/\/$/, '')}/${url.replace(/^\/+/, '')}`;
+    };
 
     const confirmDelete = (e: React.MouseEvent, menu_name: string) => {
         e.stopPropagation();
@@ -106,8 +113,9 @@ const SavedRecipes = () => {
                                     menu_name: recipe.menu_name,
                                     cooking_time: recipe.cooking_time,
                                     description: recipe.description,
-                                    image_url: defaultRecipeImage,
-                                    recipeId: recipe.menu_name
+                                    image_url: resolveRecipeImage(recipe.image_url),
+                                    recipeId: recipe.menu_name,
+                                    from_saved: true
                                 }
                             })}
                             className="group relative flex flex-col p-4 rounded-4xl cursor-pointer transition-all duration-500 bg-[#FFF0E5B2] backdrop-blur-xl border border-white/30 hover:shadow-xl hover:scale-[1.01]"
@@ -130,7 +138,7 @@ const SavedRecipes = () => {
                             >
                                 <motion.img
                                     layoutId={`image-${recipe.menu_name}`}
-                                    src={defaultRecipeImage}
+                                    src={resolveRecipeImage(recipe.image_url)}
                                     loading="lazy"
                                     alt={recipe.menu_name}
                                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"

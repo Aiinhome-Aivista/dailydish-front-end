@@ -4,6 +4,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { Check, ArrowLeft, Loader2, Heart } from 'lucide-react';
 import { motion } from 'framer-motion';
 import defaultRecipeImage from '../../../assets/Recipe_default_image.webp';
+import { BASE_URL } from '../../../config/endpoints';
 import { pantryService } from '../api/saveMenuService';
 import { getRecipeDetails } from '../api/recipeDetailsService';
 import { useToast } from '../../../shared/context/ToastContext';
@@ -18,7 +19,7 @@ export default function RecipeDetails() {
   const [servings, setServings] = useState(4);
   const location = useLocation();
   const navigate = useNavigate();
-  const { menu_name, cooking_time, details, image_url } = location.state || {};
+  const { menu_name, cooking_time, details, image_url, from_saved } = location.state || {};
   const [recipeData, setRecipeData] = useState<RecipeDetailData | null>(details || null);
   const [loading, setLoading] = useState(!details);
   const [saving, setSaving] = useState(false);
@@ -30,6 +31,12 @@ export default function RecipeDetails() {
   const [isSuitabilityModalOpen, setIsSuitabilityModalOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<'adult' | 'child' | 'senior' | null>(null);
 
+  const resolveImageUrl = (url?: string) => {
+    if (!url) return defaultRecipeImage;
+    if (url.startsWith('http') || url.startsWith('data:') || url.startsWith('/assets/')) return url;
+    return `${BASE_URL.replace(/\/$/, '')}/${url.replace(/^\/+/, '')}`;
+  };
+
   useEffect(() => {
     const fetchRecipeDetails = async () => {
       if (!menu_name || dataFetchedRef.current) return;
@@ -40,13 +47,14 @@ export default function RecipeDetails() {
         const response = await getRecipeDetails({
           menu_name,
           cooking_time: cooking_time || "10 minutes",
-          image_url: image_url || defaultRecipeImage
+          image_url: image_url || defaultRecipeImage,
+          from_saved: Boolean(from_saved)
         });
 
         if (response && response.status === 'success') {
           setRecipeData({
             ...response.details,
-            image_url: response.details.image_url || image_url || defaultRecipeImage,
+            image_url: resolveImageUrl(response.details.image_url || image_url),
           });
           setServings(response.details.servings);
         }
@@ -212,7 +220,7 @@ export default function RecipeDetails() {
               <div className="absolute inset-0 bg-slate-800 ">
                 <motion.img
                   layoutId={`image-${menu_name}`}
-                  src={recipeData.image_url || image_url || defaultRecipeImage}
+                  src={resolveImageUrl(recipeData.image_url || image_url)}
                   alt={recipeData.menu_name}
                   className="w-full h-full object-cover opacity-60"
                   transition={{ duration: 0.5, ease: "easeInOut" }}

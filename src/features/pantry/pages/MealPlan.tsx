@@ -5,6 +5,7 @@ import type { SavedMealItem } from '../types/saveMeal';
 import DailyDishLoader from '../../../components/feedback/DailyDishLoader';
 import { Check, ArrowLeft, ArrowRight, Share2 } from 'lucide-react';
 import defaultRecipeImage from "../../../assets/Recipe_default_image.webp";
+import { BASE_URL } from "../../../config/endpoints";
 
 import { useToast } from '../../../shared/context/ToastContext';
 import DeleteModal from '../../../components/modal/pages/DeleteModal';
@@ -27,6 +28,13 @@ const MealPlan = () => {
     const [isDeleting, setIsDeleting] = useState(false);
     const [activeMeal, setActiveMeal] = useState<SavedMealItem | null>(null);
     const [selectedCardId, setSelectedCardId] = useState<number | null>(null);
+
+    const resolveMealImage = (mealItem: SavedMealItem) => {
+        const url = (mealItem as any).image_url || (mealItem.details as any)?.image_url;
+        if (!url) return defaultRecipeImage;
+        if (url.startsWith('http')) return url;
+        return `${BASE_URL.replace(/\/$/, '')}/${url.replace(/^\/+/, '')}`;
+    };
 
     const confirmDelete = (menu_name: string) => {
         setSelectedMeal(menu_name);
@@ -207,7 +215,7 @@ const MealPlan = () => {
                                     <div className="relative h-60 md:h-80 rounded-4xl overflow-hidden group">
                                         <div className="absolute inset-0 bg-slate-800 ">
                                             <img
-                                                src={defaultRecipeImage}
+                                                src={resolveMealImage(mealItem)}
                                                 alt={meal.menu_name}
                                                 className="w-full h-full object-cover opacity-70"
                                                 onError={(e) => {
@@ -379,9 +387,12 @@ const MealPlan = () => {
                                                             title={mealItem.details.menu_name}
                                                         >
                                                             <img
-                                                                src={defaultRecipeImage}
+                                                                src={resolveMealImage(mealItem)}
                                                                 alt={mealItem.details.menu_name}
                                                                 className="w-full h-full object-cover"
+                                                                onError={(e) => {
+                                                                    e.currentTarget.src = defaultRecipeImage;
+                                                                }}
                                                             />
                                                         </div>
                                                     ))}
@@ -411,9 +422,12 @@ const MealPlan = () => {
                                                         <div className="flex items-start gap-3 mb-2">
                                                             <div className="w-10 h-10 rounded-full overflow-hidden shrink-0 mt-1">
                                                                 <img
-                                                                    src={defaultRecipeImage}
+                                                                    src={resolveMealImage(mealItem)}
                                                                     alt={meal.menu_name}
                                                                     className="w-full h-full object-cover"
+                                                                    onError={(e) => {
+                                                                        e.currentTarget.src = defaultRecipeImage;
+                                                                    }}
                                                                 />
                                                             </div>
                                                             <div className="min-w-0">
@@ -448,7 +462,7 @@ const MealPlan = () => {
                                                                             state: {
                                                                                 menu_name: meal.menu_name,
                                                                                 cooking_time: meal.time_breakdown?.cook_time,
-                                                                                image_url: defaultRecipeImage,
+                                                                                image_url: resolveMealImage(mealItem),
                                                                                 details: meal
                                                                             }
                                                                         });

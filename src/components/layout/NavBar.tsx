@@ -51,7 +51,7 @@ const NavBar = ({ onLoginClick, onSignUpClick }: NavBarProps) => {
         setTimeout(() => {
             navigate("/", { state: { skipSplash: true } });
             setIsTransitioning(false);
-        }, 2500);
+        }, 450);
     };
 
     const handleNavigation = (path: string, direction: 'top' | 'bottom' = 'bottom') => {
@@ -60,7 +60,7 @@ const NavBar = ({ onLoginClick, onSignUpClick }: NavBarProps) => {
         setTimeout(() => {
             navigate(path);
             setIsTransitioning(false);
-        }, 2500);
+        }, 450);
     };
 
     return (

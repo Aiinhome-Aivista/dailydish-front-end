@@ -14,7 +14,7 @@ const AdminLayout = ({ onSearch, searchPlaceholder = "Search...", title = "Commu
     const navigate = useNavigate();
     const { showToast } = useToast();
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-    const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+    const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(true);
     const [searchQuery, setSearchQuery] = useState('');
 
     useEffect(() => {
