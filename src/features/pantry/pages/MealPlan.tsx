@@ -337,7 +337,7 @@ const MealPlan = () => {
                 <div className="w-full">
                     {/* Days Header */}
                     <div className="grid grid-cols-7 mb-4">
-                        {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((day) => (
+                        {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day) => (
                             <div key={day} className="text-center">
                                 <span className="text-brand-dark font-normal uppercase tracking-widest text-sm">{day}</span>
                             </div>

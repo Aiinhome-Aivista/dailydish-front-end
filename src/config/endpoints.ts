@@ -30,6 +30,7 @@ export const API_ENDPOINTS = {
   ADMIN_GET_POSTS: `${BASE_URL}/admin/community/all`,
   USER_ALL_POSTS: `${BASE_URL}/community/my-posts`,
   USER_EDIT_POST: `${BASE_URL}/community/edit-post`,
-
+  ADMIN_LLM_CONFIG: `${BASE_URL}/admin/llm-config`,
+  ADMIN_LLM_SCENARIOS: `${BASE_URL}/admin/llm-scenarios`,
 
 } as const;

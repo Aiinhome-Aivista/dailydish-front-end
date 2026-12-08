@@ -112,6 +112,17 @@ const SavedRecipes = () => {
                             })}
                             className="group relative flex flex-col p-4 rounded-4xl cursor-pointer transition-all duration-500 bg-[#FFF0E5B2] backdrop-blur-xl border border-white/30 hover:shadow-xl hover:scale-[1.01]"
                         >
+                            {/* Delete Button (Top-Right Corner) */}
+                            <button
+                                onClick={(e) => confirmDelete(e, recipe.menu_name)}
+                                className="absolute top-6 right-6 z-10 w-8 h-8 rounded-full bg-white/90 hover:bg-red-50 text-brand-accent hover:text-red-600 shadow-md backdrop-blur-sm flex items-center justify-center transition-all cursor-pointer"
+                                title="Delete Recipe"
+                            >
+                                <span className="material-symbols-outlined text-[18px]">
+                                    delete
+                                </span>
+                            </button>
+
                             {/* Image Container */}
                             <motion.div
                                 layoutId={`image-container-${recipe.menu_name}`}
@@ -150,20 +161,9 @@ const SavedRecipes = () => {
                                         </span>
                                     </div>
 
-                                    <div className="flex flex-col items-end">
-                                        <button
-                                            onClick={(e) => confirmDelete(e, recipe.menu_name)}
-                                            className=" rounded-full pr-8 cursor-pointer "
-                                            title="Delete Recipe"
-                                        >
-                                            <span className="material-symbols-outlined text-sm text-brand-accent">
-                                                delete
-                                            </span>
-                                        </button>
-                                        <div className="flex flex-row items-center gap-1 text-xs font-bold text-[#F48C06] group-hover:text-[#7a9d63] transition-colors">
-                                            <span>View Recipe</span>
-                                            <ChevronRight size={16} />
-                                        </div>
+                                    <div className="flex flex-row items-center gap-1 text-xs font-bold text-[#F48C06] group-hover:text-[#7a9d63] transition-colors">
+                                        <span>View Recipe</span>
+                                        <ChevronRight size={16} />
                                     </div>
                                 </div>
                             </div>

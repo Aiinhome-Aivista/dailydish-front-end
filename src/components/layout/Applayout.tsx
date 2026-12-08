@@ -21,6 +21,7 @@ const AppLayout = () => {
     if (viewMode === 'week') {
       newDate.setDate(newDate.getDate() - 7);
     } else {
+      newDate.setDate(1);
       newDate.setMonth(newDate.getMonth() - 1);
     }
     setCurrentDate(newDate);
@@ -31,6 +32,7 @@ const AppLayout = () => {
     if (viewMode === 'week') {
       newDate.setDate(newDate.getDate() + 7);
     } else {
+      newDate.setDate(1);
       newDate.setMonth(newDate.getMonth() + 1);
     }
     setCurrentDate(newDate);

@@ -95,8 +95,8 @@ const NavBar = ({ onLoginClick, onSignUpClick }: NavBarProps) => {
                         onClick={() => handleNavigation("/How-it-Works", 'top')}
                         className={`px-4 py-1.5 rounded-full transition-colors cursor-pointer ${
                             location.pathname === '/How-it-Works'
-                                ? 'bg-[#E85D04] text-white shadow-sm'
-                                : 'text-[#E85D04] hover:bg-[#FFE4D1]'
+                                ? 'bg-[#FF5400] text-white shadow-sm'
+                                : 'text-[#FF5400] hover:bg-[#FFE8DC]'
                         }`}
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
@@ -108,8 +108,8 @@ const NavBar = ({ onLoginClick, onSignUpClick }: NavBarProps) => {
                         onClick={() => handleNavigation("/explore-recipes", 'top')}
                         className={`px-4 py-1.5 rounded-full transition-colors cursor-pointer ${
                             location.pathname === '/explore-recipes'
-                                ? 'bg-[#F48C06] text-white shadow-sm'
-                                : 'text-[#F48C06] hover:bg-[#FFE9C2]'
+                                ? 'bg-[#FDE047] text-[#422006] shadow-sm'
+                                : 'text-[#FACC15] hover:bg-[#FEF9C3]'
                         }`}
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
@@ -121,8 +121,8 @@ const NavBar = ({ onLoginClick, onSignUpClick }: NavBarProps) => {
                         onClick={() => handleNavigation("/blog", 'top')}
                         className={`px-4 py-1.5 rounded-full transition-colors cursor-pointer ${
                             location.pathname === '/blog' || location.pathname.startsWith('/blog/')
-                                ? 'bg-[#B23A48] text-white shadow-sm'
-                                : 'text-[#B23A48] hover:bg-[#FAD6DA]'
+                                ? 'bg-[#E11D48] text-white shadow-sm'
+                                : 'text-[#E11D48] hover:bg-[#FFE4E6]'
                         }`}
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
@@ -190,10 +190,10 @@ const NavBar = ({ onLoginClick, onSignUpClick }: NavBarProps) => {
                 {/* Mobile Menu Overlay */}
                 {isOpen && (
                     <div className="absolute top-16 left-0 w-full bg-brand-light shadow-lg flex flex-col items-center py-6 gap-6 md:hidden">
-                        <button className={`text-[#E85D04] font-semibold cursor-pointer ${location.pathname === '/How-it-Works' ? 'font-bold underline' : ''}`} onClick={() => { setIsOpen(false); handleNavigation("/How-it-Works", 'top'); }}>How it Works</button>
+                        <button className={`text-[#FF5400] font-semibold cursor-pointer ${location.pathname === '/How-it-Works' ? 'font-bold underline' : ''}`} onClick={() => { setIsOpen(false); handleNavigation("/How-it-Works", 'top'); }}>How it Works</button>
                         <a href="#" className="text-brand-dark font-medium cursor-pointer" onClick={() => setIsOpen(false)}>Pricing</a>
-                        <button className={`text-[#F48C06] font-semibold cursor-pointer ${location.pathname === '/explore-recipes' ? 'font-bold underline' : ''}`} onClick={() => { setIsOpen(false); handleNavigation("/explore-recipes", 'top'); }}>Explore Recipes</button>
-                        <button className={`text-[#B23A48] font-semibold cursor-pointer ${location.pathname === '/blog' || location.pathname.startsWith('/community') ? 'font-bold underline' : ''}`} onClick={() => { setIsOpen(false); handleNavigation("/blog", 'top'); }}>Community</button>
+                        <button className={`text-[#FACC15] font-semibold cursor-pointer ${location.pathname === '/explore-recipes' ? 'font-bold underline' : ''}`} onClick={() => { setIsOpen(false); handleNavigation("/explore-recipes", 'top'); }}>Explore Recipes</button>
+                        <button className={`text-[#E11D48] font-semibold cursor-pointer ${location.pathname === '/blog' || location.pathname.startsWith('/community') ? 'font-bold underline' : ''}`} onClick={() => { setIsOpen(false); handleNavigation("/blog", 'top'); }}>Community</button>
                         <hr className="w-1/2 border-brand-dark opacity-20" />
 
                         {isLoggedIn ? (

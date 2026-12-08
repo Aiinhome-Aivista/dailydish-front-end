@@ -1,4 +1,4 @@
-import { LayoutDashboard, FileText, ChevronRight, ChevronLeft, LogOut } from 'lucide-react';
+import { LayoutDashboard, FileText, Cpu, ChevronRight, ChevronLeft, LogOut } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 interface AdminSidebarProps {
@@ -15,6 +15,7 @@ const AdminSidebar = ({ isSidebarOpen, isSidebarCollapsed, setIsSidebarCollapsed
     const menuItems = [
         { icon: LayoutDashboard, label: 'Dashboard', path: '/admin/dashboard' },
         { icon: FileText, label: 'Blog Posts', path: '/admin/all-blog-posts' },
+        { icon: Cpu, label: 'LLM Config', path: '/admin/llm-config' },
     ];
 
     return (

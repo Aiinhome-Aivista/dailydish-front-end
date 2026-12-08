@@ -30,6 +30,7 @@ const AdminLogin = lazy(() => import("../features/admin/pages/AdminLogin"));
 const AdminDashboard = lazy(() => import("../features/admin/pages/AdminDashboard"));
 const AllBlogPost = lazy(() => import("../features/admin/pages/AllBlogPost"));
 const ViewPost = lazy(() => import("../features/admin/pages/ViewPost"));
+const LlmConfigManager = lazy(() => import("../features/admin/pages/LlmConfigManager"));
 const ManageBlogPost = lazy(() => import("../features/community/pages/ManageBlogPost"));
 const AdminLayout = lazy(() => import("../features/admin/components/layout/AdminLayout"));
 
@@ -158,6 +159,7 @@ function AppRoutes() {
             <Route path="/admin/dashboard" element={<AdminDashboard />} />
             <Route path="/admin/all-blog-posts" element={<AllBlogPost />} />
             <Route path="/admin/view-post/:postId" element={<ViewPost />} />
+            <Route path="/admin/llm-config" element={<LlmConfigManager />} />
           </Route>
         </Route>
 
