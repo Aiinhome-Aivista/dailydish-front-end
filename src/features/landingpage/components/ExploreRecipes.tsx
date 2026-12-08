@@ -1,13 +1,17 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom';
 import NavBar from '../../../components/layout/NavBar'
 import Footer from '../../../components/layout/Footer';
 import { motion } from 'framer-motion';
 import LoginModal from '../../auth/pages/LoginModal';
 import SignUpModal from '../../auth/pages/SignUpModal';
+import { useAuth } from '../../auth/hooks/useAuth';
 import AnimatedChef from '../../../assets/animated_chef-removebg-preview.png';
 import { Utensils, Globe, Leaf, ChefHat, Sparkles, Flame, Timer, Package } from 'lucide-react';
 
 function ExploreRecipes() {
+  const navigate = useNavigate();
+  const { isLoggedIn } = useAuth();
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [showSignUpModal, setShowSignUpModal] = useState(false);
 
@@ -75,7 +79,7 @@ function ExploreRecipes() {
   ];
 
   return (
-    <div className="min-h-screen bg-brand-beige relative overflow-hidden">
+    <div className="min-h-screen bg-brand-beige relative overflow-x-clip">
 
       <NavBar
 
@@ -114,7 +118,7 @@ function ExploreRecipes() {
               </p>
               <button
                 className="bg-brand-dark text-white px-12 py-5 rounded-full text-xl font-bold hover:bg-brand-accent transition-all duration-300 shadow-xl hover:shadow-2xl transform hover:scale-105 cursor-pointer flex items-center gap-3 mx-auto"
-                onClick={openLoginModal}
+                onClick={() => isLoggedIn ? navigate('/recipe-configuration-chat') : openLoginModal()}
               >
                 Start Exploring <span className="text-2xl">→</span>
               </button>
@@ -183,7 +187,11 @@ function ExploreRecipes() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {collections.map((col, i) => (
-                <div key={i} className={`group ${col.color} p-10 rounded-[3rem] border border-brand-dark/5 hover:border-brand-accent/30 transition-all duration-500 cursor-pointer overflow-hidden relative shadow-sm`}>
+                <div
+                  key={i}
+                  onClick={() => isLoggedIn ? navigate('/recipe-configuration-chat') : openLoginModal()}
+                  className={`group ${col.color} p-10 rounded-[3rem] border border-brand-dark/5 hover:border-brand-accent/30 transition-all duration-500 cursor-pointer overflow-hidden relative shadow-sm`}
+                >
                   <div className="absolute top-0 right-0 p-8 transform group-hover:rotate-12 group-hover:scale-110 transition-transform duration-500 opacity-20 md:opacity-100">
                     <div className="w-16 h-16 bg-white rounded-2xl shadow-sm flex items-center justify-center relative">
                       <div className={`absolute inset-0 blur-lg ${col.glow} rounded-full transform scale-75`} />
@@ -258,9 +266,9 @@ function ExploreRecipes() {
 
                 <button
                   className="bg-brand-accent text-white px-14 py-6 rounded-full text-2xl font-black hover:scale-105 transition-all shadow-xl shadow-brand-accent/30 cursor-pointer active:scale-95"
-                  onClick={openSignUpModal}
+                  onClick={() => isLoggedIn ? navigate('/recipe-configuration-chat') : openSignUpModal()}
                 >
-                  Join DailyDish For Free
+                  {isLoggedIn ? 'Go to Your Kitchen' : 'Join DailyDish For Free'}
                 </button>
 
 

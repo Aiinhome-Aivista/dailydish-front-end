@@ -18,7 +18,7 @@ export default function RecipeDetails() {
   const [servings, setServings] = useState(4);
   const location = useLocation();
   const navigate = useNavigate();
-  const { menu_name, cooking_time, details } = location.state || {};
+  const { menu_name, cooking_time, details, image_url } = location.state || {};
   const [recipeData, setRecipeData] = useState<RecipeDetailData | null>(details || null);
   const [loading, setLoading] = useState(!details);
   const [saving, setSaving] = useState(false);
@@ -40,15 +40,19 @@ export default function RecipeDetails() {
         const response = await getRecipeDetails({
           menu_name,
           cooking_time: cooking_time || "10 minutes",
-          image_url: defaultRecipeImage
+          image_url: image_url || defaultRecipeImage
         });
 
         if (response && response.status === 'success') {
-          setRecipeData(response.details);
+          setRecipeData({
+            ...response.details,
+            image_url: response.details.image_url || image_url || defaultRecipeImage,
+          });
           setServings(response.details.servings);
         }
-      } catch (error) {
+      } catch (error: any) {
         console.error("Failed to fetch recipe details", error);
+        showToast("error", "Error", error?.message || "Failed to load recipe details.");
       } finally {
         setLoading(false);
       }
@@ -66,6 +70,7 @@ export default function RecipeDetails() {
       const payload = {
         details: {
           ...recipeData,
+          image_url: recipeData.image_url || image_url || defaultRecipeImage,
           ingredients_analysis: recipeData.ingredients_analysis,
         }
       };
@@ -207,7 +212,7 @@ export default function RecipeDetails() {
               <div className="absolute inset-0 bg-slate-800 ">
                 <motion.img
                   layoutId={`image-${menu_name}`}
-                  src={defaultRecipeImage}
+                  src={recipeData.image_url || image_url || defaultRecipeImage}
                   alt={recipeData.menu_name}
                   className="w-full h-full object-cover opacity-60"
                   transition={{ duration: 0.5, ease: "easeInOut" }}

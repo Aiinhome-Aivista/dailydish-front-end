@@ -58,8 +58,9 @@ const SavedRecipes = () => {
                 if (response && response.status === 'success') {
                     setRecipes(response.data || []);
                 }
-            } catch (error) {
+            } catch (error: any) {
                 console.error("Failed to fetch saved recipes", error);
+                showToast("error", "Error", error?.message || "Failed to load saved recipes.");
             } finally {
                 setLoading(false);
             }

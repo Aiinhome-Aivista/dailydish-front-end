@@ -99,10 +99,17 @@ const AiMenuDashboard: React.FC = () => {
               title: rec.menu_name,
               description: rec.description,
               time: rec.cooking_time,
-              image: defaultRecipeImage,
+              image: rec.image_url || defaultRecipeImage,
             }));
             setRecipes(mappedRecipes);
             setSelectedId(0);
+
+            try {
+              sessionStorage.setItem('last_ai_menu', JSON.stringify({
+                recipes: generatedRecipes,
+                context: generationContext
+              }));
+            } catch {}
 
             // SAVE STATE TO HISTORY SO IT PERSISTS ON BACK NAVIGATION
             navigate(location.pathname, {
@@ -137,12 +144,37 @@ const AiMenuDashboard: React.FC = () => {
             title: rec.menu_name,
             description: rec.description,
             time: rec.cooking_time,
-            image: defaultRecipeImage,
+            image: rec.image_url || defaultRecipeImage,
           };
         });
         setRecipes(mappedRecipes);
         setSelectedId(0);
+        try {
+          sessionStorage.setItem('last_ai_menu', JSON.stringify({
+            recipes: generatedRecipes,
+            context: generationContext
+          }));
+        } catch {}
       } else {
+        try {
+          const cached = sessionStorage.getItem('last_ai_menu');
+          if (cached) {
+            const parsed = JSON.parse(cached);
+            if (Array.isArray(parsed.recipes) && parsed.recipes.length > 0) {
+              const mappedRecipes: Recipe[] = parsed.recipes.map((rec: GeneratedRecipe, index: number) => ({
+                id: index + 1,
+                title: rec.menu_name,
+                description: rec.description,
+                time: rec.cooking_time,
+                image: rec.image_url || defaultRecipeImage,
+              }));
+              setRecipes(mappedRecipes);
+              if (parsed.context) setGenerationContext(parsed.context);
+              setSelectedId(0);
+              return;
+            }
+          }
+        } catch {}
         setRecipes([]);
       }
     };

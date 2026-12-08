@@ -5,6 +5,8 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import LogoLoop from '../../animations/pages/LogoLoop';
 import PageTransitionOverlay from '../../animations/pages/PageTransitionOverlay';
+import { useAuth } from '../../features/auth/hooks/useAuth';
+import LogOutModal from '../modal/pages/LogOutModal';
 
 interface NavBarProps {
     onLoginClick?: () => void;
@@ -17,8 +19,16 @@ const NavBar = ({ onLoginClick, onSignUpClick }: NavBarProps) => {
     const [isOpen, setIsOpen] = useState(false);
     const [isTransitioning, setIsTransitioning] = useState(false);
     const [transitionDirection, setTransitionDirection] = useState<'top' | 'bottom'>('bottom');
+    const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
     const navigate = useNavigate();
     const location = useLocation();
+    const { isLoggedIn, user, logout } = useAuth();
+
+    const handleConfirmLogout = () => {
+        setIsLogoutModalOpen(false);
+        logout();
+        navigate('/');
+    };
 
     const handleLoginClick = () => {
         if (onLoginClick) {
@@ -83,7 +93,11 @@ const NavBar = ({ onLoginClick, onSignUpClick }: NavBarProps) => {
                 <div className="hidden md:flex gap-4 font-bold text-sm items-center">
                     <motion.button
                         onClick={() => handleNavigation("/How-it-Works", 'top')}
-                        className={`px-3 py-1.5 rounded-lg text-[#E85D04] hover:bg-[#FFF0E5] transition-colors cursor-pointer ${location.pathname === '/How-it-Works' ? 'bg-[#FFF0E5] font-bold' : ''}`}
+                        className={`px-4 py-1.5 rounded-full transition-colors cursor-pointer ${
+                            location.pathname === '/How-it-Works'
+                                ? 'bg-[#E85D04] text-white shadow-sm'
+                                : 'text-[#E85D04] hover:bg-[#FFE4D1]'
+                        }`}
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
                         transition={{ type: "spring", stiffness: 400, damping: 10 }}
@@ -92,7 +106,11 @@ const NavBar = ({ onLoginClick, onSignUpClick }: NavBarProps) => {
                     </motion.button>
                     <motion.button
                         onClick={() => handleNavigation("/explore-recipes", 'top')}
-                        className={`px-3 py-1.5 rounded-lg text-[#F48C06] hover:bg-[#FFF4E0] transition-colors cursor-pointer ${location.pathname === '/explore-recipes' ? 'bg-[#FFF4E0] font-bold' : ''}`}
+                        className={`px-4 py-1.5 rounded-full transition-colors cursor-pointer ${
+                            location.pathname === '/explore-recipes'
+                                ? 'bg-[#F48C06] text-white shadow-sm'
+                                : 'text-[#F48C06] hover:bg-[#FFE9C2]'
+                        }`}
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
                         transition={{ type: "spring", stiffness: 400, damping: 10 }}
@@ -101,7 +119,11 @@ const NavBar = ({ onLoginClick, onSignUpClick }: NavBarProps) => {
                     </motion.button>
                     <motion.button
                         onClick={() => handleNavigation("/blog", 'top')}
-                        className={`px-3 py-1.5 rounded-lg text-[#B23A48] hover:bg-[#FDF0F1] transition-colors cursor-pointer ${location.pathname === '/blog' ? 'bg-[#FDF0F1] font-bold' : ''}`}
+                        className={`px-4 py-1.5 rounded-full transition-colors cursor-pointer ${
+                            location.pathname === '/blog' || location.pathname.startsWith('/blog/')
+                                ? 'bg-[#B23A48] text-white shadow-sm'
+                                : 'text-[#B23A48] hover:bg-[#FAD6DA]'
+                        }`}
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
                         transition={{ type: "spring", stiffness: 400, damping: 10 }}
@@ -111,29 +133,50 @@ const NavBar = ({ onLoginClick, onSignUpClick }: NavBarProps) => {
                 </div>
 
                 {/* Actions */}
-                <div className="hidden md:flex items-center gap-4">
-
-                    <>
-                        <motion.button
-                            className="px-5 py-2 text-brand-dark font-semibold hover:opacity-80 transition-opacity cursor-pointer"
-                            onClick={handleLoginClick}
-                            whileHover={{ scale: 1.1 }}
-                            whileTap={{ scale: 0.95 }}
-                            transition={{ type: "spring", stiffness: 400, damping: 10 }}
-                        >
-                            Log In
-                        </motion.button>
-                        <motion.button
-                            className="px-5 py-2 bg-gradient-to-r from-[#E85D04] to-[#F48C06] text-white font-semibold rounded-lg shadow-sm hover:shadow-md transition-all cursor-pointer"
-                            onClick={handleSignUpClick}
-                            whileHover={{ scale: 1.1 }}
-                            whileTap={{ scale: 0.95 }}
-                            transition={{ type: "spring", stiffness: 400, damping: 10 }}
-                        >
-                            Sign Up Free
-                        </motion.button>
-                    </>
-
+                <div className="hidden md:flex items-center gap-3">
+                    {isLoggedIn ? (
+                        <>
+                            <button
+                                onClick={() => navigate('/recipe-configuration-chat')}
+                                title="Go to Dr. Foodie Kitchen"
+                                className="flex items-center gap-2.5 px-3.5 py-1.5 bg-[#FFF0E5] hover:bg-[#FFE3CE] border border-[#F3DFCE] rounded-full text-[#231915] font-semibold text-sm transition-all cursor-pointer shadow-sm"
+                            >
+                                <span className="w-7 h-7 rounded-full bg-gradient-to-r from-[#E85D04] to-[#F48C06] text-white flex items-center justify-center">
+                                    <span className="material-symbols-outlined text-[18px]">face</span>
+                                </span>
+                                <span>{user?.username || 'User'}</span>
+                            </button>
+                            <button
+                                onClick={() => setIsLogoutModalOpen(true)}
+                                title="Logout"
+                                className="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#231915]/5 hover:bg-[#E85D04] text-[#231915] hover:text-white font-semibold text-sm transition-all cursor-pointer"
+                            >
+                                <span className="material-symbols-outlined text-[18px]">logout</span>
+                                <span>Logout</span>
+                            </button>
+                        </>
+                    ) : (
+                        <>
+                            <motion.button
+                                className="px-5 py-2 text-brand-dark font-semibold hover:opacity-80 transition-opacity cursor-pointer"
+                                onClick={handleLoginClick}
+                                whileHover={{ scale: 1.1 }}
+                                whileTap={{ scale: 0.95 }}
+                                transition={{ type: "spring", stiffness: 400, damping: 10 }}
+                            >
+                                Log In
+                            </motion.button>
+                            <motion.button
+                                className="px-5 py-2 bg-gradient-to-r from-[#E85D04] to-[#F48C06] text-white font-semibold rounded-lg shadow-sm hover:shadow-md transition-all cursor-pointer"
+                                onClick={handleSignUpClick}
+                                whileHover={{ scale: 1.1 }}
+                                whileTap={{ scale: 0.95 }}
+                                transition={{ type: "spring", stiffness: 400, damping: 10 }}
+                            >
+                                Sign Up Free
+                            </motion.button>
+                        </>
+                    )}
                 </div>
 
                 {/* Mobile Menu Button */}
@@ -153,26 +196,50 @@ const NavBar = ({ onLoginClick, onSignUpClick }: NavBarProps) => {
                         <button className={`text-[#B23A48] font-semibold cursor-pointer ${location.pathname === '/blog' || location.pathname.startsWith('/community') ? 'font-bold underline' : ''}`} onClick={() => { setIsOpen(false); handleNavigation("/blog", 'top'); }}>Community</button>
                         <hr className="w-1/2 border-brand-dark opacity-20" />
 
-                        <>
-                            <motion.button
-                                className="text-brand-dark font-semibold cursor-pointer"
-                                onClick={() => { setIsOpen(false); handleLoginClick(); }}
-                                whileTap={{ scale: 0.95 }}
-                            >
-                                Log In
-                            </motion.button>
-                            <motion.button
-                                className="px-5 py-2 bg-gradient-to-r from-[#E85D04] to-[#F48C06] text-white font-semibold rounded-lg shadow-sm cursor-pointer"
-                                onClick={() => { setIsOpen(false); handleSignUpClick(); }}
-                                whileTap={{ scale: 0.95 }}
-                            >
-                                Sign Up Free
-                            </motion.button>
-                        </>
+                        {isLoggedIn ? (
+                            <>
+                                <button
+                                    onClick={() => { setIsOpen(false); navigate('/recipe-configuration-chat'); }}
+                                    className="flex items-center gap-2 px-4 py-2 bg-[#FFF0E5] border border-[#F3DFCE] rounded-full text-[#231915] font-semibold cursor-pointer"
+                                >
+                                    <span className="material-symbols-outlined text-[20px] text-[#E85D04]">face</span>
+                                    <span>{user?.username || 'User'}</span>
+                                </button>
+                                <button
+                                    onClick={() => { setIsOpen(false); setIsLogoutModalOpen(true); }}
+                                    className="px-5 py-2 bg-[#231915] text-white font-semibold rounded-lg cursor-pointer"
+                                >
+                                    Logout
+                                </button>
+                            </>
+                        ) : (
+                            <>
+                                <motion.button
+                                    className="text-brand-dark font-semibold cursor-pointer"
+                                    onClick={() => { setIsOpen(false); handleLoginClick(); }}
+                                    whileTap={{ scale: 0.95 }}
+                                >
+                                    Log In
+                                </motion.button>
+                                <motion.button
+                                    className="px-5 py-2 bg-gradient-to-r from-[#E85D04] to-[#F48C06] text-white font-semibold rounded-lg shadow-sm cursor-pointer"
+                                    onClick={() => { setIsOpen(false); handleSignUpClick(); }}
+                                    whileTap={{ scale: 0.95 }}
+                                >
+                                    Sign Up Free
+                                </motion.button>
+                            </>
+                        )}
 
                     </div>
                 )}
             </nav>
+
+            <LogOutModal
+                isOpen={isLogoutModalOpen}
+                onClose={() => setIsLogoutModalOpen(false)}
+                onConfirm={handleConfirmLogout}
+            />
         </>
     );
 };

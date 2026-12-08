@@ -40,7 +40,11 @@ const ShareMasterpiece = () => {
 
     const handleShare = async () => {
         if (!imageFile && !selectedImage) {
-            alert('Please select an image first.');
+            showToast("error", "Missing Image", "Please select an image first.");
+            return;
+        }
+        if (!meal.post_id && !mealId) {
+            showToast("error", "Invalid Meal", "No meal selected to share.");
             return;
         }
 

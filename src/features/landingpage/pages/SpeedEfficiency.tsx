@@ -42,29 +42,29 @@ const SpeedEfficiency = () => {
 
           {/* Lightning Fast Discovery */}
           <section className="mb-16">
-            <div className="bg-gradient-to-r from-brand-primary to-brand-light rounded-lg p-8 text-brand-accent">
+            <div className="bg-gradient-to-r from-[#E85D04] to-[#F48C06] rounded-2xl p-8 text-white shadow-lg">
               <div className="text-center mb-8">
-                <div className="inline-flex items-center justify-center w-20 h-20 bg-white rounded-full mb-4">
+                <div className="inline-flex items-center justify-center w-20 h-20 bg-white rounded-full mb-4 shadow-md">
                   <span className="text-3xl ">⚡</span>
                 </div>
-                <h2 className="text-3xl font-bold mb-4">Lightning-Fast Recipe Discovery</h2>
-                <p className="text-lg opacity-90 max-w-2xl mx-auto">
+                <h2 className="text-3xl font-bold mb-4 text-white">Lightning-Fast Recipe Discovery</h2>
+                <p className="text-lg text-white/95 max-w-2xl mx-auto">
                   No more endless scrolling or decision paralysis. Get personalized meal suggestions
                   instantly based on your available time, ingredients, and preferences.
                 </p>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="bg-white/10 backdrop-blur-sm rounded-lg p-6 text-center">
+                <div className="bg-white/15 backdrop-blur-sm border border-white/25 rounded-xl p-6 text-center text-white">
                   <div className="text-4xl font-bold mb-2">5</div>
-                  <div className="text-sm opacity-90">Seconds to find recipes</div>
+                  <div className="text-sm text-white/90">Seconds to find recipes</div>
                 </div>
-                <div className="bg-white/10 backdrop-blur-sm rounded-lg p-6 text-center">
+                <div className="bg-white/15 backdrop-blur-sm border border-white/25 rounded-xl p-6 text-center text-white">
                   <div className="text-4xl font-bold mb-2">15-60</div>
-                  <div className="text-sm opacity-90">Minutes total cooking time</div>
+                  <div className="text-sm text-white/90">Minutes total cooking time</div>
                 </div>
-                <div className="bg-white/10 backdrop-blur-sm rounded-lg p-6 text-center">
+                <div className="bg-white/15 backdrop-blur-sm border border-white/25 rounded-xl p-6 text-center text-white">
                   <div className="text-4xl font-bold mb-2">80%</div>
-                  <div className="text-sm opacity-90">Less time spent planning</div>
+                  <div className="text-sm text-white/90">Less time spent planning</div>
                 </div>
               </div>
             </div>
@@ -254,62 +254,62 @@ const SpeedEfficiency = () => {
 
           {/* Time Comparison Section */}
           <section className="mb-16">
-            <div className="bg-gradient-to-r from-brand-primary to-brand-secondary rounded-lg p-8 text-brand-dark">
+            <div className="bg-[#FFF0E5] border border-[#F3DFCE] rounded-2xl p-8 text-[#231915] shadow-sm">
               <h2 className="text-3xl font-bold mb-8 text-center">Time Savings Comparison</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div>
-                  <h3 className="text-xl font-semibold mb-4 text-brand-accent">Traditional Cooking</h3>
+                  <h3 className="text-xl font-semibold mb-4 text-[#B23A48]">Traditional Cooking</h3>
                   <div className="space-y-3">
-                    <div className="flex justify-between items-center bg-white/10 rounded-lg p-3">
+                    <div className="flex justify-between items-center bg-white/80 rounded-lg p-3">
                       <span>Recipe Research</span>
                       <span className="font-bold">30-60 min</span>
                     </div>
-                    <div className="flex justify-between items-center bg-white/10 rounded-lg p-3">
+                    <div className="flex justify-between items-center bg-white/80 rounded-lg p-3">
                       <span>Shopping</span>
                       <span className="font-bold">45-90 min</span>
                     </div>
-                    <div className="flex justify-between items-center bg-white/10 rounded-lg p-3">
+                    <div className="flex justify-between items-center bg-white/80 rounded-lg p-3">
                       <span>Meal Prep</span>
                       <span className="font-bold">20-40 min</span>
                     </div>
-                    <div className="flex justify-between items-center bg-white/10 rounded-lg p-3">
+                    <div className="flex justify-between items-center bg-white/80 rounded-lg p-3">
                       <span>Cooking</span>
                       <span className="font-bold">30-60 min</span>
                     </div>
-                    <div className="flex justify-between items-center bg-white/20 rounded-lg p-3 border-2 border-brand-accent">
+                    <div className="flex justify-between items-center bg-white rounded-lg p-3 border-2 border-[#B23A48]/40">
                       <span className="font-semibold">Total Time</span>
-                      <span className="font-bold text-brand-accent">2.5-4 hours</span>
+                      <span className="font-bold text-[#B23A48]">2.5-4 hours</span>
                     </div>
                   </div>
                 </div>
                 <div>
-                  <h3 className="text-xl font-semibold mb-4 text-brand-accent">With DailyDish</h3>
+                  <h3 className="text-xl font-semibold mb-4 text-[#E85D04]">With DailyDish</h3>
                   <div className="space-y-3">
-                    <div className="flex justify-between items-center bg-white/10 rounded-lg p-3">
+                    <div className="flex justify-between items-center bg-white/80 rounded-lg p-3">
                       <span>Recipe Discovery</span>
                       <span className="font-bold">5-10 sec</span>
                     </div>
-                    <div className="flex justify-between items-center bg-white/10 rounded-lg p-3">
+                    <div className="flex justify-between items-center bg-white/80 rounded-lg p-3">
                       <span>Smart Shopping</span>
                       <span className="font-bold">10-15 min</span>
                     </div>
-                    <div className="flex justify-between items-center bg-white/10 rounded-lg p-3">
+                    <div className="flex justify-between items-center bg-white/80 rounded-lg p-3">
                       <span>Guided Prep</span>
                       <span className="font-bold">10-20 min</span>
                     </div>
-                    <div className="flex justify-between items-center bg-white/10 rounded-lg p-3">
+                    <div className="flex justify-between items-center bg-white/80 rounded-lg p-3">
                       <span>Efficient Cooking</span>
                       <span className="font-bold">15-45 min</span>
                     </div>
-                    <div className="flex justify-between items-center bg-white/20 rounded-lg p-3 border-2 border-brand-primary">
+                    <div className="flex justify-between items-center bg-white rounded-lg p-3 border-2 border-[#E85D04]">
                       <span className="font-semibold">Total Time</span>
-                      <span className="font-bold text-brand-dark">35-90 min</span>
+                      <span className="font-bold text-[#E85D04]">35-90 min</span>
                     </div>
                   </div>
                 </div>
               </div>
               <div className="text-center mt-8">
-                <div className="inline-block text-brand-primary px-6 py-3 rounded-lg font-bold">
+                <div className="inline-block bg-[#E85D04] text-white px-6 py-2.5 rounded-full font-bold shadow-sm">
                   Save 2+ Hours Per Meal
                 </div>
               </div>
@@ -318,13 +318,16 @@ const SpeedEfficiency = () => {
 
           {/* Call to Action */}
           <section className="text-center">
-            <div className="bg-brand-primary rounded-lg p-8 text-brand-dark">
+            <div className="bg-gradient-to-r from-[#E85D04] to-[#F48C06] rounded-2xl p-8 text-white shadow-lg">
               <h2 className="text-2xl font-bold mb-4">Reclaim Your Time</h2>
-              <p className="mb-6">
+              <p className="mb-6 text-white/95">
                 Stop wasting hours on meal planning and cooking. With DailyDish, you can have
                 delicious, healthy meals ready faster than ever before.
               </p>
-              <button className=" text-brand-primary px-8 py-3 rounded-lg font-semibold cursor-pointer transition-colors" onClick={() => navigate('/login')}>
+              <button
+                className="bg-white text-[#E85D04] hover:bg-[#FFFBF5] px-8 py-3 rounded-xl font-bold shadow-md cursor-pointer transition-all"
+                onClick={() => navigate('/recipe-configuration-chat')}
+              >
                 Start Cooking Efficiently
               </button>
             </div>

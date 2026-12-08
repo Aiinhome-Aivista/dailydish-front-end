@@ -156,7 +156,7 @@ const NutritionalScoring = () => {
 
           {/* How It Helps Section */}
           <section className="mb-16">
-            <div className="bg-gradient-to-r from-brand-primary to-brand-secondary rounded-lg p-8 text-brand-dark">
+            <div className="bg-[#FFF0E5] border border-[#F3DFCE] rounded-2xl p-8 text-[#231915] shadow-sm">
               <h2 className="text-3xl font-bold mb-6 text-center">How Nutritional Scoring Helps You</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div>

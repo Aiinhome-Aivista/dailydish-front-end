@@ -23,7 +23,7 @@ const ParsedText = ({ text }: { text: string }) => {
         <p key={lineIdx} className="leading-relaxed">
           {line.split(/(\*\*.*?\*\*)/g).map((part, partIdx) => {
             if (part.startsWith('**') && part.endsWith('**')) {
-              return <strong key={partIdx} className="font-bold text-[#231915]">{part.slice(2, -2)}</strong>;
+              return <strong key={partIdx} className="font-bold text-[#FDBA74]">{part.slice(2, -2)}</strong>;
             }
             return <span key={partIdx}>{part}</span>;
           })}
@@ -435,12 +435,12 @@ export default function RecipeConfigurationChat() {
       : defaultCuisines;
 
     return (
-      <div className="flex gap-2 overflow-x-auto pb-2 mt-2 hide-scrollbar snap-x">
+      <div className="flex flex-wrap gap-2.5 mt-3">
         {cuisines.map((c) => (
           <button
             key={c.name}
             onClick={() => handleCuisineSelect(c.name)}
-            className="flex flex-col items-center justify-center min-w-22.5 p-3 bg-[#FFF4EC] border-2 border-[#F3DFCE] rounded-xl hover:bg-[#D4DFCC] hover:border-[#E85D04] transition-colors text-[#E85D04] snap-start"
+            className="flex flex-col items-center justify-center min-w-[96px] p-3 bg-[#FFF4EC] border-2 border-[#F3DFCE] rounded-xl hover:bg-[#FFE4D1] hover:border-[#E85D04] transition-colors text-[#E85D04] cursor-pointer"
           >
             <div className="mb-1 text-[#E85D04]">{c.icon}</div>
             <span className="text-[10px] font-bold uppercase tracking-wide">{c.name}</span>

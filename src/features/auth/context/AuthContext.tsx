@@ -68,12 +68,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [isLoggedIn]);
 
   const login = async (credentials: LoginPayload) => {
-    setIsLoading(true);
     setError(null);
     try {
-      // Add artificial delay to ensure loader is visible
-      await new Promise((resolve) => setTimeout(resolve, 4000));
-
       const response = await authService.login(credentials);
       if (response && response.status === 'success') {
         const timestamp = Date.now();
@@ -86,13 +82,38 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setUser({ username: response.username });
         setIsLoggedIn(true);
       } else {
-        setError(response?.message || 'Login failed');
+        const msg = response?.message || 'Login failed';
+        setError(msg);
+        throw new Error(msg);
       }
     } catch (err: any) {
       setError(err.message || 'An error occurred during login');
       throw err;
-    } finally {
-      setIsLoading(false);
+    }
+  };
+
+  const googleLogin = async (googleToken: string) => {
+    setError(null);
+    try {
+      const response = await authService.googleAuth(googleToken);
+      if (response && response.status === 'success') {
+        const timestamp = Date.now();
+        localStorage.setItem('token', response.token);
+        localStorage.setItem('token_timestamp', timestamp.toString());
+        localStorage.setItem('user_id', response.user_id);
+        localStorage.setItem('username', response.username);
+        setUserToken(response.token);
+        setUserId(response.user_id);
+        setUser({ username: response.username });
+        setIsLoggedIn(true);
+      } else {
+        const msg = response?.message || 'Google login failed';
+        setError(msg);
+        throw new Error(msg);
+      }
+    } catch (err: any) {
+      setError(err.message || 'An error occurred during Google login');
+      throw err;
     }
   };
 
@@ -118,6 +139,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         userToken,
         userId,
         login,
+        googleLogin,
         logout,
         isLoading,
         error,

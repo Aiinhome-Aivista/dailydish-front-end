@@ -292,13 +292,13 @@ const ChefPersonalization = () => {
 
         {/* Call to Action */}
         <section className="text-center">
-          <div className="bg-brand-primary rounded-lg p-8 text-brand-dark">
+          <div className="bg-gradient-to-r from-[#E85D04] to-[#F48C06] rounded-2xl p-8 text-white shadow-lg">
             <h2 className="text-2xl font-bold mb-4">Experience Personalized Cooking</h2>
-            <p className="mb-6">
+            <p className="mb-6 text-white/95">
               Join DailyDish and let our Dr. Foodie transform your cooking experience.
               Start with a few recipes and watch as recommendations become perfectly tailored to you.
             </p>
-            <button className=" text-brand-primary px-8 py-3 rounded-lg font-semibold cursor-pointer transition-colors" onClick={() => navigate('/login')}>
+            <button className="bg-white text-[#E85D04] hover:bg-[#FFFBF5] px-8 py-3 rounded-xl font-bold shadow-md cursor-pointer transition-all" onClick={() => navigate('/recipe-configuration-chat')}>
               Start Your Culinary Journey
             </button>
           </div>

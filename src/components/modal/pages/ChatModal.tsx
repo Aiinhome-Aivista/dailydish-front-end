@@ -221,8 +221,14 @@ export default function ChatModal({ isOpen, onClose, onGenerateRecipe }: ChatMod
                 updateCollectedData(response.collected_data);
                 addHistory(text, botResponse);
             }
-        } catch (err) {
+        } catch (err: any) {
             console.error(err);
+            addMessage({
+                id: Date.now().toString() + '_err',
+                sender: 'bot',
+                content: err?.message || 'Sorry, I could not connect to the chef server right now. Please try again.',
+                type: 'text'
+            });
         } finally {
             setIsTyping(false);
         }
@@ -252,7 +258,7 @@ export default function ChatModal({ isOpen, onClose, onGenerateRecipe }: ChatMod
             : defaultCuisines;
 
         return (
-            <div className="flex gap-2 overflow-x-auto pb-2 mt-2 hide-scrollbar snap-x">
+            <div className="flex flex-wrap gap-2.5 mt-3">
                 {cuisines.map((c) => {
                     const isSelected = recipeState.cuisine === c.name;
                     return (
@@ -263,7 +269,7 @@ export default function ChatModal({ isOpen, onClose, onGenerateRecipe }: ChatMod
                             className={`flex flex-col items-center justify-center min-w-22.5 p-3 border-2 rounded-xl transition-colors snap-start
                                 ${isSelected
                                     ? 'bg-[#FFF4EC] border-[#E85D04] text-[#231915]'
-                                    : 'bg-[#FFF4EC] border-[#F3DFCE] text-[#E85D04] hover:bg-[#D4DFCC] hover:border-[#E85D04]'
+                                    : 'bg-[#FFF4EC] border-[#F3DFCE] text-[#E85D04] hover:bg-[#FFE4D1] hover:border-[#E85D04]'
                                 }
                             `}
                         >
@@ -299,7 +305,7 @@ export default function ChatModal({ isOpen, onClose, onGenerateRecipe }: ChatMod
                             className={`flex items-center gap-3 p-2 border rounded-lg transition-colors text-left flex-1
                                 ${isSelected
                                     ? 'bg-[#FFF4EC] border-[#E85D04] text-[#231915]'
-                                    : 'bg-[#FFF4EC]/50 border-[#F3DFCE] text-[#E85D04] hover:bg-[#D4DFCC]'
+                                    : 'bg-[#FFF4EC]/70 border-[#F3DFCE] text-[#E85D04] hover:bg-[#FFE4D1]'
                                 }
                             `}
                         >
@@ -326,7 +332,7 @@ export default function ChatModal({ isOpen, onClose, onGenerateRecipe }: ChatMod
                     <p key={lineIdx} className="leading-relaxed">
                         {line.split(/(\*\*.*?\*\*)/g).map((part, partIdx) => {
                             if (part.startsWith('**') && part.endsWith('**')) {
-                                return <strong key={partIdx} className="font-bold text-[#231915]">{part.slice(2, -2)}</strong>;
+                                return <strong key={partIdx} className="font-bold text-[#FDBA74]">{part.slice(2, -2)}</strong>;
                             }
                             return <span key={partIdx}>{part}</span>;
                         })}

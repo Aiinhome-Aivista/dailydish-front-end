@@ -10,6 +10,7 @@ export interface AuthContextType {
   userToken: string | null;
   userId: string | null;
   login: (credentials: LoginPayload) => Promise<void>;
+  googleLogin: (token: string) => Promise<void>;
   logout: () => void;
   isLoading: boolean;
   error: string | null;

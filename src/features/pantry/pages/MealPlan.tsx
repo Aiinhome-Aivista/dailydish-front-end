@@ -66,8 +66,9 @@ const MealPlan = () => {
                 if (response && response.status === 'success' && Array.isArray(response.data)) {
                     setMeals(response.data);
                 }
-            } catch (error) {
+            } catch (error: any) {
                 console.error("Failed to fetch saved meal", error);
+                showToast("error", "Error", error?.message || "Failed to load your meal plan.");
             } finally {
                 setLoading(false);
             }

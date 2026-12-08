@@ -259,7 +259,7 @@ const CommunityPostDetails = () => {
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
                                 {prevPost ? (
                                     <div
-                                        onClick={() => navigate(`/community/${createSlug(prevPost.menu_name)}`, { state: { post: prevPost } })}
+                                        onClick={() => navigate(`/blog/${createSlug(prevPost.menu_name)}`, { state: { post: prevPost } })}
                                         className="cursor-pointer group p-6 rounded-2xl border border-[#9C6644]/10 hover:bg-[#FFF0E5B2] transition-all text-left"
                                     >
                                         <p className="text-[10px] uppercase tracking-widest text-[#9C6644] mb-2 group-hover:translate-x-1 transition-transform font-black">Previous Creation</p>
@@ -268,7 +268,7 @@ const CommunityPostDetails = () => {
                                 ) : <div />}
                                 {nextPost ? (
                                     <div
-                                        onClick={() => navigate(`/community/${createSlug(nextPost.menu_name)}`, { state: { post: nextPost } })}
+                                        onClick={() => navigate(`/blog/${createSlug(nextPost.menu_name)}`, { state: { post: nextPost } })}
                                         className="cursor-pointer group p-6 rounded-2xl border border-[#9C6644]/10 hover:bg-[#FFF0E5B2] transition-all text-right"
                                     >
                                         <p className="text-[10px] uppercase tracking-widest text-[#9C6644] mb-2 group-hover:-translate-x-1 transition-transform font-black">Next Creation</p>

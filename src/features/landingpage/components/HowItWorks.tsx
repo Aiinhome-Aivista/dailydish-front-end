@@ -7,9 +7,11 @@ import { motion } from 'framer-motion';
 import { ChefHat, CalendarDays, Users } from 'lucide-react';
 import LoginModal from '../../auth/pages/LoginModal';
 import SignUpModal from '../../auth/pages/SignUpModal';
+import { useAuth } from '../../auth/hooks/useAuth';
 
 function HowItWorks() {
   const navigate = useNavigate();
+  const { isLoggedIn } = useAuth();
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [isLeaving, setIsLeaving] = useState(false);
   const [showLoginModal, setShowLoginModal] = useState(false);
@@ -33,7 +35,7 @@ function HowItWorks() {
 
 
   return (
-    <div className="min-h-screen bg-brand-beige relative overflow-hidden">
+    <div className="min-h-screen bg-brand-beige relative overflow-x-clip">
       <PageTransitionOverlay isTransitioning={isTransitioning} />
 
       <NavBar
@@ -255,9 +257,9 @@ function HowItWorks() {
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <button
                   className="bg-brand-dark text-white px-8 py-4 rounded-full text-lg font-bold hover:bg-[#231915] transition-colors duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 cursor-pointer"
-                  onClick={openSignUpModal}
+                  onClick={() => isLoggedIn ? navigate('/recipe-configuration-chat') : openSignUpModal()}
                 >
-                  Get Started Free
+                  {isLoggedIn ? 'Start Cooking Now' : 'Get Started Free'}
                 </button>
                 <button
                   className="border-2 border-brand-dark text-brand-dark px-8 py-4 rounded-full text-lg font-bold hover:bg-brand-dark hover:text-white transition-all duration-300 cursor-pointer"

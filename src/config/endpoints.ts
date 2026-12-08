@@ -1,13 +1,13 @@
-// export const BASE_URL = import.meta.env.VITE_API_BASE_URL;
-// export const BASE_URL = 'http://122.163.121.176:3021';
-// export const BASE_URL = 'http://122.163.121.176:3029';
-// export const BASE_URL = "http://157.173.221.226:3019";
-export const BASE_URL = ' http://127.0.0.1:5000';
+export const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:5000';
 
 
 export const API_ENDPOINTS = {
   LOGIN: `${BASE_URL}/login`,
   REGISTER: `${BASE_URL}/register`,
+  CHECK_EMAIL: `${BASE_URL}/check-email`,
+  GOOGLE_AUTH: `${BASE_URL}/google-auth`,
+  FORGOT_PASSWORD_SEND_OTP: `${BASE_URL}/forgot-password/send-otp`,
+  FORGOT_PASSWORD_RESET: `${BASE_URL}/forgot-password/reset`,
   GENERATERECIPE: `${BASE_URL}/generate-recipe`,
   RECIPEDETAILS: `${BASE_URL}/generate-recipe-details`,
   SAVEMENU: `${BASE_URL}/save-menu`,
