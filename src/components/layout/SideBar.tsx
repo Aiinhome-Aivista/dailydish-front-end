@@ -44,8 +44,8 @@ const SideBar = ({ isOpen, onClose }: SideBarProps) => {
   const currentPath = location.pathname;
   const [isCollapsed, setIsCollapsed] = React.useState(true);
 
-  // Default to My Pantry being active if path is / or /pantry
-  const isPantryActive = ['/recipe-configuration-chat', '/ai-menu', '/recipe-details'].includes(currentPath) || currentPath === '/';
+  const isChatActive = currentPath === '/recipe-configuration-chat' || currentPath === '/';
+  const isMyDishActive = currentPath === '/ai-menu' || currentPath === '/recipe-details';
 
   return (
     <>
@@ -91,10 +91,17 @@ const SideBar = ({ isOpen, onClose }: SideBarProps) => {
           {/* Top Section - scrollable nav */}
           <div className={`flex-1 space-y-1 ${isCollapsed ? 'overflow-visible' : 'overflow-y-auto'}`}>
             <NavItem
+              icon="soup_kitchen"
+              label="Dr. Foodie"
+              to="/recipe-configuration-chat"
+              isActive={isChatActive}
+              isCollapsed={isCollapsed}
+            />
+            <NavItem
               icon="award_meal"
               label="My Dish"
-              to="/recipe-configuration-chat"
-              isActive={isPantryActive}
+              to="/ai-menu"
+              isActive={isMyDishActive}
               isCollapsed={isCollapsed}
             />
             <NavItem

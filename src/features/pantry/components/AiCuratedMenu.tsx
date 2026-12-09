@@ -9,7 +9,7 @@ import { useToast } from "../../../shared/context/ToastContext";
 import { fetchAiRecipes } from "../api/aicuratedMenuService";
 import type { Recipe, GeneratedRecipe } from "../types/aiCuratedMenu";
 import { AxiosError } from "axios";
-import DailyDishLoader from "../../../components/feedback/DailyDishLoader";
+import { CookingLoader } from "../../chat/components/CookingLoader";
 import { useAuth } from "../../auth/context/AuthContext";
 import { motion } from "framer-motion";
 
@@ -222,7 +222,7 @@ const AiMenuDashboard: React.FC = () => {
       <div className="max-w-full mb-8">
         <div className="flex items-center gap-2">
           <button
-            onClick={() => navigate("/recipe-configuration")}
+            onClick={() => navigate("/recipe-configuration-chat")}
             className=" rounded-xl font-bold cursor-pointer"
           >
             <span className="material-symbols-outlined text-brand-dark">
@@ -242,9 +242,8 @@ const AiMenuDashboard: React.FC = () => {
       {/* Grid Section */}
       {
         isLoading ? (
-          <div className="flex flex-col items-center justify-center h-64">
-            {/* <Loader2 size={48} className="animate-spin text-brand-accent mb-4" /> */}
-            <DailyDishLoader />
+          <div className="flex flex-col items-center justify-center py-6">
+            <CookingLoader subtitle={generationContext || "Crafting your personalized recipes"} />
           </div>
         ) : (
           <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -344,8 +343,16 @@ const AiMenuDashboard: React.FC = () => {
                 </motion.div>
               ))
             ) : (
-              <div className="col-span-full flex justify-center items-center py-36 opacity-100">
-                <p className="text-xl text-brand-dark font-bold">No recipe found</p>
+              <div className="col-span-full flex flex-col justify-center items-center py-28 gap-4 text-center">
+                <p className="text-xl text-brand-dark font-bold">No dishes generated yet</p>
+                <p className="text-sm text-[#6B5344]">Start a quick chat with Dr. Foodie to craft your personalized menu.</p>
+                <button
+                  type="button"
+                  onClick={() => navigate("/recipe-configuration-chat")}
+                  className="px-5 py-2.5 rounded-xl bg-[#E85D04] hover:bg-[#58783D] text-white font-bold text-sm shadow-md transition-colors cursor-pointer"
+                >
+                  Ask Dr. Foodie
+                </button>
               </div>
             )}
           </div>

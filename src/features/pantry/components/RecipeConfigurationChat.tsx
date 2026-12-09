@@ -1,7 +1,8 @@
 import { useState, useRef, useEffect } from 'react';
 import { Send, ChefHat, Utensils, Globe, Leaf, ArrowRight, Check, RefreshCw } from 'lucide-react';
 import CookerIcon from '../../../assets/cooker.svg';
-import AnimatedChef from '../../../assets/animated_chef-removebg-preview.png';
+import { ChefStageAnimation, type ChefStage } from '../../chat/components/ChefStageAnimation';
+import { ChatProgressStepper } from '../../chat/components/ChatProgressStepper';
 import { useAuth } from '../../auth/context/AuthContext';
 import { useChat } from '../../chat/context/ChatContext';
 import { sendChatMessage } from '../../../components/modal/api/chatService';
@@ -480,6 +481,18 @@ export default function RecipeConfigurationChat() {
         </button>
       </div>
 
+      {/* 5-Step Progress Bar */}
+      {(() => {
+        const lastBot = [...messages].reverse().find(m => m.sender === 'bot');
+        const currentStage: ChefStage =
+          lastBot?.type === 'ingredient-qty-selector' ? 'quantity'
+          : lastBot?.type === 'cuisine-selector' ? 'cuisine'
+          : lastBot?.type === 'meal-type-selector' || lastBot?.type === 'details-selector' ? 'preferences'
+          : lastBot?.type === 'final-action' ? 'cooking'
+          : 'ingredients';
+        return <ChatProgressStepper currentStage={currentStage} />;
+      })()}
+
 
 
 
@@ -492,21 +505,23 @@ export default function RecipeConfigurationChat() {
             }
           `}
         </style>
-        {messages.map((msg) => (
-          <div key={msg.id} className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'} animate-fade-in-up items-center gap-2`}>
+        {messages.map((msg) => {
+          const msgStage: ChefStage =
+            msg.type === 'ingredient-qty-selector' ? 'quantity'
+            : msg.type === 'cuisine-selector' ? 'cuisine'
+            : msg.type === 'meal-type-selector' || msg.type === 'details-selector' ? 'preferences'
+            : msg.type === 'final-action' ? 'cooking'
+            : 'ingredients';
+
+          return (
+          <div key={msg.id} className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'} animate-fade-in-up items-start gap-3`}>
             {msg.sender === 'bot' && (
-              <div className="rounded-full  flex items-center justify-center relative overflow-hidden bg-[#231915B2] shadow-lg w-15 h-15 sticky top-0" >
-                <img
-                  src={AnimatedChef}
-                  alt="Dr. Foodie"
-                  className="w-20 h-20 object-contain translate-y-2"
-                />
-              </div>
+              <ChefStageAnimation stage={msgStage} size="sm" />
             )}
             <div
-              className={`max-w-[75%] wrap-break-word whitespace-pre-wrap ${msg.sender === 'user'
-                ? 'bg-[#FFF0E5B2] backdrop-blur-[36px] text-[#231915] rounded-2xl shadow-md z-70'
-                : 'bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-sm border border-white/10'
+              className={`max-w-[78%] wrap-break-word whitespace-pre-wrap ${msg.sender === 'user'
+                ? 'bg-gradient-to-r from-[#E85D04] to-[#F48C06] text-white rounded-2xl rounded-tr-sm shadow-md font-medium z-70'
+                : 'bg-white/95 backdrop-blur-md text-[#231915] rounded-2xl rounded-tl-sm shadow-md border border-[#E85D04]/15'
                 } p-4 text-sm leading-relaxed`}
             >
               {/* Text Content - Always show for user messages, or when type is text */}
@@ -542,15 +557,17 @@ export default function RecipeConfigurationChat() {
               )}
             </div>
           </div>
-        ))}
+          );
+        })}
 
         {/* Typing Indicator */}
         {isTyping && (
-          <div className="flex justify-start items-center ">
-            <div className="p-3 bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-sm border border-white/10 flex gap-1">
-              <span className="w-1.5 h-1.5 bg-[#FDBA74] rounded-full animate-bounce"></span>
-              <span className="w-1.5 h-1.5 bg-[#FDBA74] rounded-full animate-bounce delay-100"></span>
-              <span className="w-1.5 h-1.5 bg-[#FDBA74] rounded-full animate-bounce delay-200"></span>
+          <div className="flex justify-start items-center gap-3">
+            <ChefStageAnimation stage="typing" size="sm" />
+            <div className="px-4 py-3 bg-white/95 backdrop-blur-md text-[#231915] rounded-2xl shadow-md border border-[#E85D04]/15 flex items-center gap-1.5">
+              <span className="w-2 h-2 bg-[#E85D04] rounded-full animate-bounce"></span>
+              <span className="w-2 h-2 bg-[#F48C06] rounded-full animate-bounce delay-100"></span>
+              <span className="w-2 h-2 bg-[#FACC15] rounded-full animate-bounce delay-200"></span>
             </div>
           </div>
         )}
