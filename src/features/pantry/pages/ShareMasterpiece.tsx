@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { Check, Loader2 } from 'lucide-react';
+import { Check, Loader2, ArrowLeft } from 'lucide-react';
 import { pantryService } from '../api/saveMenuService';
 import { BASE_URL } from '../../../config/endpoints';
 import { useToast } from '../../../shared/context/ToastContext';
@@ -9,6 +9,7 @@ const ShareMasterpiece = () => {
     const navigate = useNavigate();
     const location = useLocation();
     const meal = location.state?.meal || { details: { menu_name: "Masterpiece" } };
+    const dishName = meal.details?.menu_name || meal.menu_name || "Masterpiece";
     const mealId = meal.id;
     const { showToast } = useToast();
 
@@ -97,30 +98,55 @@ const ShareMasterpiece = () => {
 
     return (
         <div className="h-full text-brand-dark overflow-y-auto animate-in fade-in duration-500">
-
+            {/* Header with Back Button and Dish Name */}
+            <div className="w-full flex items-start gap-2 mb-5">
+                <button
+                    type="button"
+                    onClick={() => navigate(-1)}
+                    className="mt-1 -ml-1 p-1 hover:bg-black/5 rounded-full text-brand-dark transition-colors cursor-pointer"
+                    title="Go Back"
+                >
+                    <ArrowLeft size={24} />
+                </button>
+                <div>
+                    <h1 className="text-2xl font-bold text-brand-dark leading-tight">
+                        {dishName}
+                    </h1>
+                    <p className="text-sm text-brand-accent font-medium mt-0.5">
+                        Share your culinary creation with the community
+                    </p>
+                </div>
+            </div>
 
             {/* Upload Area */}
-            <div
-                className={`relative w-full aspect-[33/9] rounded-[2.5rem] border-2 border-dashed border-[#9C6644]/30 bg-[#FFF6EB] flex flex-col items-center justify-center gap-6`}
-                onClick={() => {
-                    if (!selectedImage) return;
-                    setSelectedImage(null);
-                    setImageFile(null);
-                }}
-            >
+            <div className="relative w-full aspect-[33/9] rounded-[2.5rem] border-2 border-dashed border-[#9C6644]/30 bg-[#FFF6EB] flex flex-col items-center justify-center gap-6 overflow-hidden">
                 {selectedImage ? (
                     <>
-                        <img src={selectedImage} alt="Preview" className="w-full h-full object-cover rounded-[2.5rem]" />
+                        <label className="w-full h-full cursor-pointer group relative block">
+                            <img src={selectedImage} alt="Preview" className="w-full h-full object-cover rounded-[2.5rem]" />
+                            <div className="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-colors rounded-[2.5rem]" />
+                            <input type="file" className="hidden" accept="image/*" onChange={handleImageChange} />
+                        </label>
                         <button
+                            type="button"
                             onClick={(e) => {
                                 e.stopPropagation();
                                 setSelectedImage(null);
                                 setImageFile(null);
                             }}
-                            className="absolute top-6 right-6 bg-black/50 text-white p-2 rounded-full hover:bg-black/70 transition-colors shadow-lg cursor-pointer"
+                            title="Remove photo"
+                            className="absolute top-6 right-6 bg-black/55 text-white p-2 rounded-full hover:bg-black/75 transition-colors shadow-lg cursor-pointer"
                         >
-                            <span className="material-symbols-outlined text-sm">close</span>
+                            <span className="material-symbols-outlined text-sm block">close</span>
                         </button>
+                        <label
+                            onClick={(e) => e.stopPropagation()}
+                            className="absolute bottom-5 right-6 inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#FFFBF5]/95 hover:bg-[#FFF0E5] text-[#231915] border border-[#E85D04]/30 font-bold text-xs shadow-lg cursor-pointer transition-all active:scale-95"
+                        >
+                            <span className="material-symbols-outlined text-base text-[#E85D04]">add_a_photo</span>
+                            <span>{imageFile ? 'Change Photo' : 'Upload Your Photo'}</span>
+                            <input type="file" className="hidden" accept="image/*" onChange={handleImageChange} />
+                        </label>
                     </>
                 ) : (
                     <>

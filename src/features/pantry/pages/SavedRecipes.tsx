@@ -9,6 +9,7 @@ import { BASE_URL } from '../../../config/endpoints';
 import { useToast } from "../../../shared/context/ToastContext";
 import DeleteModal from "../../../components/modal/pages/DeleteModal";
 import DailyDishLoader from "../../../components/feedback/DailyDishLoader";
+import Pagination from "../../../shared/components/Pagination";
 
 
 const SavedRecipes = () => {
@@ -21,10 +22,12 @@ const SavedRecipes = () => {
     const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
     const [selectedRecipe, setSelectedRecipe] = useState<string | null>(null);
     const [isDeleting, setIsDeleting] = useState(false);
+    const [currentPage, setCurrentPage] = useState(1);
+    const ITEMS_PER_PAGE = 12;
 
     const resolveRecipeImage = (url?: string) => {
         if (!url) return defaultRecipeImage;
-        if (url.startsWith('http')) return url;
+        if (url.startsWith('http') || url.startsWith('data:') || url.startsWith('/assets/')) return url;
         return `${BASE_URL.replace(/\/$/, '')}/${url.replace(/^\/+/, '')}`;
     };
 
@@ -80,6 +83,13 @@ const SavedRecipes = () => {
         return <DailyDishLoader />;
     }
 
+    const totalPages = Math.max(1, Math.ceil(recipes.length / ITEMS_PER_PAGE));
+    const safePage = Math.min(currentPage, totalPages);
+    const paginatedRecipes = recipes.slice(
+        (safePage - 1) * ITEMS_PER_PAGE,
+        safePage * ITEMS_PER_PAGE
+    );
+
     return (
         <div className="h-full">
             {/* Header Section */}
@@ -103,8 +113,8 @@ const SavedRecipes = () => {
 
             {/* Grid Section */}
             <div className="max-w-7xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                {recipes.length > 0 ? (
-                    recipes.map((recipe) => (
+                {paginatedRecipes.length > 0 ? (
+                    paginatedRecipes.map((recipe) => (
                         <motion.div
                             key={recipe.id}
                             layoutId={`card-${recipe.menu_name}`}
@@ -114,6 +124,7 @@ const SavedRecipes = () => {
                                     cooking_time: recipe.cooking_time,
                                     description: recipe.description,
                                     image_url: resolveRecipeImage(recipe.image_url),
+                                    details: (recipe as any).full_details || undefined,
                                     recipeId: recipe.menu_name,
                                     from_saved: true
                                 }
@@ -186,6 +197,13 @@ const SavedRecipes = () => {
 
                 )}
             </div>
+
+            <Pagination
+                currentPage={safePage}
+                totalItems={recipes.length}
+                itemsPerPage={ITEMS_PER_PAGE}
+                onPageChange={setCurrentPage}
+            />
 
             <DeleteModal
                 isOpen={isDeleteModalOpen}

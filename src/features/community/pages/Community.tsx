@@ -10,10 +10,20 @@ import LandingFooter from '../../../components/layout/Footer';
 import DailyDishLoader from '../../../components/feedback/DailyDishLoader';
 import PageTransitionOverlay from '../../../animations/pages/PageTransitionOverlay';
 import Navbar from '../../../components/layout/NavBar';
+import { usePageSEO } from '../../../shared/hooks/usePageSEO';
 
 import foodVideo from '../../../assets/videos/foodvideo.mp4';
 
 const Community = () => {
+    usePageSEO({
+        title: 'Community Kitchen Stories & Homemade Recipes | DailyDish',
+        description:
+            'Explore real homemade dishes, taste ratings, and cooking stories shared by home cooks in the DailyDish community.',
+        keywords:
+            'home cook recipe community, share homemade dish stories, cooking reviews and kitchen stories, real user dish photos',
+        canonicalPath: '/blog',
+    });
+
     const navigate = useNavigate();
     const [posts, setPosts] = useState<CommunityPost[]>([]);
     const [loading, setLoading] = useState(true);
@@ -97,7 +107,7 @@ const Community = () => {
     } as any;
 
     return (
-        <div className="min-h-screen bg-brand-beige text-brand-dark selection:bg-brand-accent/30 overflow-x-hidden relative">
+        <div className="min-h-screen bg-brand-beige text-brand-dark selection:bg-brand-accent/30 overflow-x-clip relative">
             <PageTransitionOverlay isTransitioning={isTransitioning} />
             <motion.div
                 initial={{ y: -50, opacity: 0 }}

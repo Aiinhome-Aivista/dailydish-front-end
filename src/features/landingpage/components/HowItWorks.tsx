@@ -8,8 +8,18 @@ import { ChefHat, CalendarDays, Users } from 'lucide-react';
 import LoginModal from '../../auth/pages/LoginModal';
 import SignUpModal from '../../auth/pages/SignUpModal';
 import { useAuth } from '../../auth/hooks/useAuth';
+import { usePageSEO } from '../../../shared/hooks/usePageSEO';
 
 function HowItWorks() {
+  usePageSEO({
+    title: 'How It Works — Step-by-Step Ingredient Recipe Generator | DailyDish',
+    description:
+      'Learn how DailyDish turns your available pantry ingredients, spices, and cooking time into custom step-by-step recipes and weekly meal plans.',
+    keywords:
+      'how ingredient recipe generator works, step by step meal planning tool, smart pantry cooking guide, cook with leftover ingredients',
+    canonicalPath: '/How-it-Works',
+  });
+
   const navigate = useNavigate();
   const { isLoggedIn } = useAuth();
   const [isTransitioning, setIsTransitioning] = useState(false);

@@ -22,10 +22,9 @@ const LandingFooter = () => {
           {/* Product */}
           <div>
             <h4 className="font-bold text-brand-dark mb-4">Product</h4>
-            <ul className="space-y-2 text-sm text-brand-dark cursor-pointer">
-              <li><a onClick={() => navigate("/How-it-Works")} className="hover:text-brand-dark transition-colors">How it works</a></li>
-              {/* <li><a href="#" className="hover:text-brand-dark transition-colors">Pricing</a></li> */}
-              <li><a href="/" className="hover:text-brand-dark transition-colors">Integrations</a></li>
+            <ul className="space-y-2 text-sm text-brand-dark">
+              <li><button type="button" onClick={() => { navigate("/How-it-Works"); window.scrollTo(0, 0); }} className="hover:text-[#E85D04] transition-colors cursor-pointer">How it works</button></li>
+              <li><button type="button" onClick={() => { navigate("/ai-personalization"); window.scrollTo(0, 0); }} className="hover:text-[#E85D04] transition-colors cursor-pointer">Integrations</button></li>
             </ul>
           </div>
 
@@ -33,10 +32,10 @@ const LandingFooter = () => {
           <div>
             <h4 className="font-bold text-brand-dark mb-4">Support</h4>
             <ul className="space-y-2 text-sm text-brand-dark">
-              <li><a href="/help-center" className="hover:text-brand-dark transition-colors">Help Center</a></li>
-              <li><a href="/community" className="hover:text-brand-dark transition-colors">Community</a></li>
-              <li><a href="/contact-us" className="hover:text-brand-dark transition-colors">Contact Us</a></li>
-              <li><a href="/privacy-policy" className="hover:text-brand-dark transition-colors">Privacy Policy</a></li>
+              <li><button type="button" onClick={() => { navigate("/help-center"); window.scrollTo(0, 0); }} className="hover:text-[#E85D04] transition-colors cursor-pointer">Help Center</button></li>
+              <li><button type="button" onClick={() => { navigate("/blog"); window.scrollTo(0, 0); }} className="hover:text-[#E85D04] transition-colors cursor-pointer">Community</button></li>
+              <li><button type="button" onClick={() => { navigate("/contact-us"); window.scrollTo(0, 0); }} className="hover:text-[#E85D04] transition-colors cursor-pointer">Contact Us</button></li>
+              <li><button type="button" onClick={() => { navigate("/privacy-policy"); window.scrollTo(0, 0); }} className="hover:text-[#E85D04] transition-colors cursor-pointer">Privacy Policy</button></li>
             </ul>
           </div>
 

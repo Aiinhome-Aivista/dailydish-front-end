@@ -11,12 +11,14 @@ import DailyDishLoader from '../../../components/feedback/DailyDishLoader';
 import SocialShare from '../../../helper/SocialShare';
 import NavBar from '../../../components/layout/NavBar';
 import SuitabilityModal from '../../../components/modal/pages/SuitabilityModal';
+import { usePageSEO } from '../../../shared/hooks/usePageSEO';
 
 const CommunityPostDetails = () => {
     const { slug } = useParams();
     const navigate = useNavigate();
     const location = useLocation();
-    const [post, setPost] = useState<CommunityPost | null>(location.state?.post || null);
+    const statePost = location.state?.post as CommunityPost | undefined;
+    const [post, setPost] = useState<CommunityPost | null>(statePost || null);
     const [allPosts, setAllPosts] = useState<CommunityPost[]>([]);
     const [loading, setLoading] = useState(!post);
     const [error, setError] = useState<string | null>(null);
@@ -39,6 +41,7 @@ const CommunityPostDetails = () => {
                     const foundPost = response.data.find((p: CommunityPost) => createSlug(p.menu_name) === slug);
                     if (foundPost) {
                         setPost(foundPost);
+                        setError(null);
                         // SEO Updates
                         document.title = `${foundPost.menu_name} - Community Creations | DailyDish`;
                         const metaDesc = document.querySelector('meta[name="description"]');
@@ -46,12 +49,20 @@ const CommunityPostDetails = () => {
                             metaDesc.setAttribute('data-original-content', metaDesc.getAttribute('content') || '');
                             metaDesc.setAttribute('content', foundPost.comment || `Discover how to make ${foundPost.menu_name} on DailyDish.`);
                         }
+                    } else if (statePost) {
+                        setPost(statePost);
+                        setError(null);
+                        document.title = `${statePost.menu_name} - Preview | DailyDish`;
                     } else {
                         setError('Post not found.');
                     }
+                } else if (!statePost) {
+                    setError('Post not found.');
                 }
             } catch (err) {
-                setError('Failed to load post details.');
+                if (!statePost) {
+                    setError('Failed to load post details.');
+                }
             } finally {
                 setLoading(false);
             }
@@ -84,6 +95,30 @@ const CommunityPostDetails = () => {
         return `${BASE_URL.replace(/\/$/, '')}/${cleanUrl}`;
     };
 
+    const isPreviewOnly = Boolean((post as any)?.status && (post as any)?.status !== 'approved');
+    usePageSEO({
+        title: post ? `${post.menu_name} — Community Recipe & Story | DailyDish` : 'Recipe Story | DailyDish',
+        description: post?.comment || (post ? `Discover how to make ${post.menu_name} with ratings and nutrition insights on DailyDish.` : 'Community recipe story on DailyDish.'),
+        keywords: post ? `${post.menu_name} recipe story, ${post.menu_name} review, how to make ${post.menu_name} at home` : 'DailyDish recipe story',
+        canonicalPath: `/blog/${slug || ''}`,
+        ogImage: post?.image_url ? getImageUrl(post.image_url) : undefined,
+        noIndex: isPreviewOnly,
+        jsonLd: post && !isPreviewOnly ? {
+            '@context': 'https://schema.org',
+            '@type': 'Recipe',
+            name: post.menu_name,
+            author: { '@type': 'Person', name: post.shared_by || 'DailyDish Cook' },
+            description: post.comment || `Homemade ${post.menu_name} shared on DailyDish`,
+            image: post.image_url ? getImageUrl(post.image_url) : undefined,
+            aggregateRating: post.rating ? {
+                '@type': 'AggregateRating',
+                ratingValue: (Number(post.rating) / 2).toFixed(1),
+                bestRating: '5',
+                ratingCount: '1',
+            } : undefined,
+        } : null,
+    });
+
     const currentIndex = allPosts.findIndex(p => createSlug(p.menu_name) === slug);
     const prevPost = currentIndex > 0 ? allPosts[currentIndex - 1] : null;
     const nextPost = currentIndex !== -1 && currentIndex < allPosts.length - 1 ? allPosts[currentIndex + 1] : null;
@@ -97,7 +132,7 @@ const CommunityPostDetails = () => {
     );
 
     return (
-        <div className="bg-[#FFFBF5] text-brand-dark selection:bg-brand-accent/30 w-full overflow-x-hidden">
+        <div className="bg-[#FFFBF5] text-brand-dark selection:bg-brand-accent/30 w-full overflow-x-clip">
             {/* Header */}
             <NavBar />
 
@@ -109,6 +144,16 @@ const CommunityPostDetails = () => {
                         <button onClick={() => navigate('/blog')} className="hover:text-brand-dark transition-colors">Recipes</button>
                         <span className="opacity-40">&gt;</span>
                         <span className="font-bold text-brand-dark truncate max-w-full">{post.menu_name}</span>
+                        {(post as any).status === 'pending' && (
+                            <span className="ml-2 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-300">
+                                Under Review
+                            </span>
+                        )}
+                        {(post as any).status === 'rejected' && (
+                            <span className="ml-2 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-100 text-red-700 border border-red-300">
+                                Rejected
+                            </span>
+                        )}
                     </nav>
 
                     <div className="flex items-center gap-3">

@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles, Utensils } from 'lucide-react';
+import { Utensils } from 'lucide-react';
 import { ChefStepLoader } from './ChefStepLoader';
 
-const COOKING_STATUSES = [
-  'Washing & prepping your fresh ingredients...',
-  'Heating the pan & tempering aromatic spices...',
-  'Balancing flavors for your chosen cuisine...',
-  'Plating your personalized AI recipe menu...',
+const MENU_STATUSES = [
+  'Reviewing your selected ingredients & quantities...',
+  'Matching dishes to your cuisine & spice profile...',
+  'Adjusting portions, prep steps & cooking time...',
+  'Putting together your personalized dish menu...',
 ];
 
 export const CookingLoader: React.FC<{ subtitle?: string }> = ({ subtitle }) => {
@@ -15,7 +15,7 @@ export const CookingLoader: React.FC<{ subtitle?: string }> = ({ subtitle }) => 
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setStatusIdx((prev) => (prev + 1) % COOKING_STATUSES.length);
+      setStatusIdx((prev) => (prev + 1) % MENU_STATUSES.length);
     }, 2600);
     return () => clearInterval(timer);
   }, []);
@@ -61,10 +61,10 @@ export const CookingLoader: React.FC<{ subtitle?: string }> = ({ subtitle }) => 
       <div className="space-y-1.5">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF0E5] text-[#E85D04] text-xs font-bold">
           <Utensils className="w-3.5 h-3.5" />
-          Dr. Foodie&apos;s Kitchen is Live
+          Dr. Foodie&apos;s Recipe Desk
         </div>
         <h3 className="text-xl font-bold text-[#231915]">
-          Cooking up your custom menu
+          Curating your custom menu
         </h3>
         {subtitle && (
           <p className="text-xs text-[#9C6644] font-medium">{subtitle}</p>
@@ -80,10 +80,9 @@ export const CookingLoader: React.FC<{ subtitle?: string }> = ({ subtitle }) => 
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.3 }}
-            className="text-sm font-semibold text-[#6B5344] flex items-center gap-1.5"
+            className="text-sm font-semibold text-[#6B5344]"
           >
-            <Sparkles className="w-4 h-4 text-[#F48C06] shrink-0" />
-            {COOKING_STATUSES[statusIdx]}
+            {MENU_STATUSES[statusIdx]}
           </motion.p>
         </AnimatePresence>
       </div>

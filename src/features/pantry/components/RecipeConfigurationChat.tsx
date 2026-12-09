@@ -24,9 +24,9 @@ const ParsedText = ({ text }: { text: string }) => {
         <p key={lineIdx} className="leading-relaxed">
           {line.split(/(\*\*.*?\*\*)/g).map((part, partIdx) => {
             if (part.startsWith('**') && part.endsWith('**')) {
-              return <strong key={partIdx} className="font-bold text-[#FDBA74]">{part.slice(2, -2)}</strong>;
+              return <strong key={partIdx} className="font-bold text-[#E85D04]">{part.slice(2, -2)}</strong>;
             }
-            return <span key={partIdx}>{part}</span>;
+            return <span key={partIdx}>{part.replace(/\*\*/g, '')}</span>;
           })}
         </p>
       ))}
@@ -192,13 +192,117 @@ const QuantitySelector = ({ initialIngredients, onConfirm }: { initialIngredient
                   setIsSubmitted(true);
                   onConfirm(ingredients);
                 }}
-                className="p-2 bg-[#E85D04] hover:bg-[#58783D] text-white rounded-lg transition-colors shadow-sm flex items-center justify-center"
+                className="p-2 bg-[#E85D04] hover:bg-[#C2410C] text-white rounded-lg transition-colors shadow-sm flex items-center justify-center cursor-pointer"
               >
                 <ArrowRight size={16} />
               </button>
             )}
           </div>
         </div>
+      ))}
+    </div>
+  );
+};
+
+const inferBotMessageStage = (msg?: Message): ChefStage => {
+  if (!msg) return 'ingredients';
+  if (msg.type === 'ingredient-qty-selector') return 'quantity';
+  if (msg.type === 'cuisine-selector') return 'cuisine';
+  if (msg.type === 'meal-type-selector' || msg.type === 'details-selector') return 'preferences';
+  if (msg.type === 'final-action') return 'cooking';
+
+  const text = typeof msg.content === 'string' ? msg.content.toLowerCase() : '';
+  if (/spice|cuisine|flavor|masala|herbs?/.test(text)) return 'cuisine';
+  if (/quantit|portion|how much|weight|grams?/.test(text)) return 'quantity';
+  if (/serving|cooking time|how many people|meal type|preference|diet/.test(text)) return 'preferences';
+  if (/confirm|generate recipe|ready to cook/.test(text)) return 'cooking';
+  return 'ingredients';
+};
+
+const MealTypeSelector = ({
+  currentSelection,
+  disabled,
+  onSelect,
+}: {
+  currentSelection: string | null | undefined;
+  disabled: boolean;
+  onSelect: (name: string) => void;
+}) => {
+  const mealTypes = [
+    { name: 'Daily Meal' },
+    { name: 'Special Occasion' },
+  ];
+
+  return (
+    <div className="flex flex-row gap-2 mt-2 w-full">
+      {mealTypes.map((type) => {
+        const isSelected = currentSelection === type.name;
+        return (
+          <button
+            key={type.name}
+            type="button"
+            disabled={disabled}
+            onClick={() => onSelect(type.name)}
+            className={`flex items-center gap-3 p-2 border rounded-lg transition-colors text-left flex-1 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed
+              ${isSelected
+                ? 'bg-[#FFF4EC] border-[#E85D04] text-[#231915]'
+                : 'bg-[#FFF4EC]/70 border-[#F3DFCE] text-[#E85D04] hover:bg-[#FFE4D1]'
+              }
+            `}
+          >
+            <div className={`w-4 h-4 rounded-sm border-2 flex items-center justify-center
+              ${isSelected ? 'bg-[#E85D04] border-[#E85D04]' : 'border-[#E85D04]'}
+            `}>
+              {isSelected && <Check size={10} strokeWidth={4} className="text-white" />}
+            </div>
+            <span className="text-xs font-bold uppercase tracking-wide whitespace-nowrap">{type.name}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+};
+
+const CuisineSelector = ({
+  options,
+  disabled,
+  onSelect,
+}: {
+  options?: string[];
+  disabled: boolean;
+  onSelect: (name: string) => void;
+}) => {
+  const defaultCuisines = [
+    { name: 'Oriental', icon: <Utensils className="w-5 h-5" /> },
+    { name: 'Indian-Sub', icon: <Globe className="w-5 h-5" /> },
+    { name: 'Central Asian', icon: <Leaf className="w-5 h-5" /> },
+    { name: 'European', icon: <ChefHat className="w-5 h-5" /> },
+    { name: 'Inter-Continental', icon: <ChefHat className="w-5 h-5" /> },
+  ];
+
+  const cuisines = (options && options.length > 0)
+    ? options.map((name) => {
+      const defaultMatch = defaultCuisines.find(c => c.name === name);
+      return {
+        name,
+        icon: defaultMatch ? defaultMatch.icon : <Globe className="w-5 h-5" />
+      };
+    })
+    : defaultCuisines;
+
+  return (
+    <div className="flex flex-wrap gap-2.5 mt-3">
+      {cuisines.map((c) => (
+        <button
+          key={c.name}
+          type="button"
+          disabled={disabled}
+          onClick={() => onSelect(c.name)}
+          className="flex flex-col items-center justify-center min-w-[96px] p-3 bg-[#FFF4EC] border-2 border-[#F3DFCE] rounded-xl hover:bg-[#FFE4D1] hover:border-[#E85D04] transition-colors text-[#E85D04] cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+        >
+          <div className="mb-1 text-[#E85D04]">{c.icon}</div>
+          <span className="text-[10px] font-bold uppercase tracking-wide">{c.name}</span>
+        </button>
       ))}
     </div>
   );
@@ -373,83 +477,7 @@ export default function RecipeConfigurationChat() {
   };
 
 
-  const MealTypeSelector = () => {
-    const mealTypes = [
-      { name: 'Daily Meal' },
-      { name: 'Special Occasion' },
-    ];
-
-    // logic adapted from ChatModal
-    // Prioritize local state effectively for instant feedback, fallback to collectedData
-    const currentSelection = localMealType || collectedData?.meal_type || collectedData?.mealType;
-
-    return (
-      <div className="flex flex-row gap-2 mt-2 w-full">
-        {mealTypes.map((type) => {
-          const isSelected = currentSelection === type.name;
-          return (
-            <button
-              key={type.name}
-              // disabled={isCompleted} // Allow re-selection
-              // disabled={isCompleted} // Allow re-selection
-              onClick={() => {
-                handleSendMessage(type.name);
-                setLocalMealType(type.name); // Immediate UI update
-              }}
-              className={`flex items-center gap-3 p-2 border rounded-lg transition-colors text-left flex-1
-                ${isSelected
-                  ? 'bg-[#FFF4EC] border-[#E85D04] text-[#231915]'
-                  : 'bg-[#FFF4EC]/50 border-[#F3DFCE] text-[#E85D04] hover:bg-[#D4DFCC]'
-                }
-              `}
-            >
-              <div className={`w-4 h-4 rounded-sm border-2 flex items-center justify-center
-                ${isSelected ? 'bg-[#E85D04] border-[#E85D04]' : 'border-[#E85D04]'}
-              `}>
-                {isSelected && <Check size={10} strokeWidth={4} className="text-white" />}
-              </div>
-              <span className="text-xs font-bold uppercase tracking-wide whitespace-nowrap">{type.name}</span>
-            </button>
-          );
-        })}
-      </div>
-    );
-  };
-
-  const CuisineSelector = ({ options }: { options?: string[] }) => {
-    const defaultCuisines = [
-      { name: 'Oriental', icon: <Utensils className="w-5 h-5" /> },
-      { name: 'Indian-Sub', icon: <Globe className="w-5 h-5" /> },
-      { name: 'Central Asian', icon: <Leaf className="w-5 h-5" /> }, // Placeholder icon
-      { name: 'European', icon: <ChefHat className="w-5 h-5" /> },
-      { name: 'Inter-Continental', icon: <ChefHat className="w-5 h-5" /> },
-    ];
-
-    const cuisines = (options && options.length > 0)
-      ? options.map((name) => {
-        const defaultMatch = defaultCuisines.find(c => c.name === name);
-        return {
-          name,
-          icon: defaultMatch ? defaultMatch.icon : <Globe className="w-5 h-5" />
-        };
-      })
-      : defaultCuisines;
-
-    return (
-      <div className="flex flex-wrap gap-2.5 mt-3">
-        {cuisines.map((c) => (
-          <button
-            key={c.name}
-            onClick={() => handleCuisineSelect(c.name)}
-            className="flex flex-col items-center justify-center min-w-[96px] p-3 bg-[#FFF4EC] border-2 border-[#F3DFCE] rounded-xl hover:bg-[#FFE4D1] hover:border-[#E85D04] transition-colors text-[#E85D04] cursor-pointer"
-          >
-            <div className="mb-1 text-[#E85D04]">{c.icon}</div>
-            <span className="text-[10px] font-bold uppercase tracking-wide">{c.name}</span>
-          </button>
-        ))}
-      </div>
-    );
-  };
+  // Inline MealTypeSelector and CuisineSelector moved outside component to avoid remount flicker
 
 
 
@@ -484,12 +512,7 @@ export default function RecipeConfigurationChat() {
       {/* 5-Step Progress Bar */}
       {(() => {
         const lastBot = [...messages].reverse().find(m => m.sender === 'bot');
-        const currentStage: ChefStage =
-          lastBot?.type === 'ingredient-qty-selector' ? 'quantity'
-          : lastBot?.type === 'cuisine-selector' ? 'cuisine'
-          : lastBot?.type === 'meal-type-selector' || lastBot?.type === 'details-selector' ? 'preferences'
-          : lastBot?.type === 'final-action' ? 'cooking'
-          : 'ingredients';
+        const currentStage = inferBotMessageStage(lastBot);
         return <ChatProgressStepper currentStage={currentStage} />;
       })()}
 
@@ -506,34 +529,46 @@ export default function RecipeConfigurationChat() {
           `}
         </style>
         {messages.map((msg) => {
-          const msgStage: ChefStage =
-            msg.type === 'ingredient-qty-selector' ? 'quantity'
-            : msg.type === 'cuisine-selector' ? 'cuisine'
-            : msg.type === 'meal-type-selector' || msg.type === 'details-selector' ? 'preferences'
-            : msg.type === 'final-action' ? 'cooking'
-            : 'ingredients';
+          const msgStage = inferBotMessageStage(msg);
 
           return (
-          <div key={msg.id} className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'} animate-fade-in-up items-start gap-3`}>
+          <div key={msg.id} className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'} items-start gap-3`}>
             {msg.sender === 'bot' && (
               <ChefStageAnimation stage={msgStage} size="sm" />
             )}
             <div
               className={`max-w-[78%] wrap-break-word whitespace-pre-wrap ${msg.sender === 'user'
-                ? 'bg-gradient-to-r from-[#E85D04] to-[#F48C06] text-white rounded-2xl rounded-tr-sm shadow-md font-medium z-70'
-                : 'bg-white/95 backdrop-blur-md text-[#231915] rounded-2xl rounded-tl-sm shadow-md border border-[#E85D04]/15'
+                ? 'bg-gradient-to-r from-[#E85D04] to-[#F48C06] text-white rounded-2xl rounded-tr-sm shadow-md font-medium'
+                : 'bg-white/95 text-[#231915] rounded-2xl rounded-tl-sm shadow-md border border-[#E85D04]/15'
                 } p-4 text-sm leading-relaxed`}
             >
               {/* Text Content - Always show for user messages, or when type is text */}
-              {msg.sender === 'user' || msg.type === 'text' || msg.type === 'cuisine-selector' || msg.type === 'details-selector' || msg.type === 'meal-type-selector' || msg.type === 'ingredient-qty-selector' ? (
+              {msg.sender === 'user' ? (
                 <p>{msg.content}</p>
               ) : msg.type === 'final-action' ? (
                 <CookingPlanTable content={msg.content as string} />
-              ) : null}
+              ) : (
+                <ParsedText text={String(msg.content || '')} />
+              )}
 
               {/* Render Widgets inside the bubble flow */}
-              {msg.type === 'cuisine-selector' && <CuisineSelector options={(msg as any).cuisineOptions} />}
-              {msg.type === 'meal-type-selector' && <MealTypeSelector />}
+              {msg.type === 'cuisine-selector' && (
+                <CuisineSelector
+                  options={(msg as any).cuisineOptions}
+                  disabled={isTyping}
+                  onSelect={handleCuisineSelect}
+                />
+              )}
+              {msg.type === 'meal-type-selector' && (
+                <MealTypeSelector
+                  currentSelection={localMealType || collectedData?.meal_type || collectedData?.mealType}
+                  disabled={isTyping}
+                  onSelect={(name) => {
+                    handleSendMessage(name);
+                    setLocalMealType(name);
+                  }}
+                />
+              )}
               {msg.type === 'ingredient-qty-selector' && (
                 <QuantitySelector
                   initialIngredients={collectedData.ingredients?.filter(i => i.unclear) || []}
@@ -548,7 +583,7 @@ export default function RecipeConfigurationChat() {
               {/* Final Action Button */}
               {msg.type === 'final-action' && (
                 <div className="mt-4 pt-4 border-t border-[#E8E0D0]/20">
-                  <button className="w-full py-3 bg-[#E85D04] hover:bg-[#58783D] text-white font-bold rounded-xl shadow-lg transition-transform active:scale-95 flex items-center justify-center gap-2"
+                  <button className="w-full py-3 bg-[#E85D04] hover:bg-[#C2410C] text-white font-bold rounded-xl shadow-lg transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
                     onClick={handleGenerateRecipe}
                   >
                     Generate Recipe <Send size={16} />

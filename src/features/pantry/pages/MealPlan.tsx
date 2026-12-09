@@ -198,11 +198,12 @@ const MealPlan = () => {
                                     <p className="text-sm text-[#9C6644] font-medium">Saved for: {new Date(mealItem.saved_at).toLocaleDateString()}</p>
                                 </div>
                                 <button
+                                    type="button"
                                     onClick={() => confirmDelete(meal.menu_name)}
-                                    className="p-2 hover:bg-red-100 rounded-full transition-colors group/delete cursor-pointer"
+                                    className="w-8 h-8 rounded-full bg-white/90 hover:bg-red-50 text-brand-accent hover:text-red-600 shadow-md flex items-center justify-center transition-all cursor-pointer"
                                     title="Delete Meal"
                                 >
-                                    <span className="material-symbols-outlined text-red-400 group-hover/delete:text-red-600">
+                                    <span className="material-symbols-outlined text-[18px]">
                                         delete
                                     </span>
                                 </button>

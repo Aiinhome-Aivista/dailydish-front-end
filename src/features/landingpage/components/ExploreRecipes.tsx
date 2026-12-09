@@ -8,8 +8,18 @@ import SignUpModal from '../../auth/pages/SignUpModal';
 import { useAuth } from '../../auth/hooks/useAuth';
 import AnimatedChef from '../../../assets/animated_chef-removebg-preview.png';
 import { Utensils, Globe, Leaf, ChefHat, Sparkles, Flame, Timer, Package } from 'lucide-react';
+import { usePageSEO } from '../../../shared/hooks/usePageSEO';
 
 function ExploreRecipes() {
+  usePageSEO({
+    title: 'Explore Recipes — Easy Homemade Dishes & Quick Dinner Ideas | DailyDish',
+    description:
+      'Discover easy homemade recipes across Indian-Sub, Oriental, European, and Mediterranean cuisines crafted from everyday kitchen ingredients.',
+    keywords:
+      'easy homemade recipes, quick dinner ideas by ingredients, healthy Indian and European recipes, 30 minute meals, DailyDish explore recipes',
+    canonicalPath: '/explore-recipes',
+  });
+
   const navigate = useNavigate();
   const { isLoggedIn } = useAuth();
   const [showLoginModal, setShowLoginModal] = useState(false);

@@ -5,8 +5,17 @@ import { Shield, Eye, Lock, Share2, Cookie, HardDrive, RefreshCw } from 'lucide-
 import NavBar from '../components/layout/NavBar';
 import Footer from '../components/layout/Footer';
 import PageTransitionOverlay from '../animations/pages/PageTransitionOverlay';
+import { usePageSEO } from '../shared/hooks/usePageSEO';
 
 const PrivacyPolicy = () => {
+    usePageSEO({
+        title: 'Privacy Policy — Data & Security | DailyDish',
+        description:
+            'Read how DailyDish collects, uses, and protects your personal information, saved recipes, and meal planning data.',
+        keywords: 'DailyDish privacy policy, recipe app data security',
+        canonicalPath: '/privacy-policy',
+    });
+
     const navigate = useNavigate();
     const [isTransitioning, setIsTransitioning] = useState(false);
     const [isLeaving, setIsLeaving] = useState(false);
@@ -53,7 +62,7 @@ const PrivacyPolicy = () => {
     ];
 
     return (
-        <div className="min-h-screen bg-brand-beige relative overflow-hidden font-['Montserrat_Alternates']">
+        <div className="min-h-screen bg-brand-beige relative overflow-x-clip font-['Montserrat_Alternates']">
             <PageTransitionOverlay isTransitioning={isTransitioning} />
             <NavBar showBackButton={true} onBackClick={handleBack} />
 

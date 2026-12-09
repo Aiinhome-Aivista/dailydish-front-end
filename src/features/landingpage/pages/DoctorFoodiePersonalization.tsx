@@ -4,8 +4,18 @@ import NavBar from '../../../components/layout/NavBar';
 import LandingFooter from '../../../components/layout/Footer';
 import PageTransitionOverlay from '../../../animations/pages/PageTransitionOverlay';
 import { motion } from 'framer-motion';
+import { usePageSEO } from '../../../shared/hooks/usePageSEO';
 
 const ChefPersonalization = () => {
+  usePageSEO({
+    title: 'Dr. Foodie Assistant — Personalized Cuisine & Spice Recipes | DailyDish',
+    description:
+      'Chat with Dr. Foodie to match your exact ingredients, spice rack, servings, and cuisine preferences into tailor-made dishes.',
+    keywords:
+      'personalized recipe assistant, custom spice and cuisine recipe maker, smart cooking assistant Dr. Foodie, kitchen integrations',
+    canonicalPath: '/ai-personalization',
+  });
+
   const navigate = useNavigate();
    const [isTransitioning, setIsTransitioning] = useState(false);
     const [isLeaving, setIsLeaving] = useState(false);

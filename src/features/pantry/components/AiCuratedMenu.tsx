@@ -4,9 +4,12 @@ import { Heart, ChevronRight, Loader2 } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 import type { SaveRecipeRequest } from "../types/saveMenu";
 import defaultRecipeImage from "../../../assets/Recipe_default_image.webp";
+import { BASE_URL } from "../../../config/endpoints";
 import { pantryService } from "../api/saveMenuService";
 import { useToast } from "../../../shared/context/ToastContext";
-import { fetchAiRecipes } from "../api/aicuratedMenuService";
+import { fetchAiRecipes, getLatestGeneratedRecipes, generateDishImage, deleteGeneratedRecipe } from "../api/aicuratedMenuService";
+import DeleteModal from "../../../components/modal/pages/DeleteModal";
+import Pagination from "../../../shared/components/Pagination";
 import type { Recipe, GeneratedRecipe } from "../types/aiCuratedMenu";
 import { AxiosError } from "axios";
 import { CookingLoader } from "../../chat/components/CookingLoader";
@@ -16,6 +19,20 @@ import { motion } from "framer-motion";
 
 
 
+const resolveImageUrl = (url?: string) => {
+  if (!url) return defaultRecipeImage;
+  if (url.startsWith('http') || url.startsWith('data:') || url.startsWith('/assets/')) return url;
+  return `${BASE_URL.replace(/\/$/, '')}/${url.replace(/^\/+/, '')}`;
+};
+
+const toRelativeImagePath = (url?: string) => {
+  if (!url) return '';
+  if (url.startsWith('/assets/') || url.startsWith('/src/assets/')) return '';
+  const idx = url.indexOf('/uploads/');
+  if (idx !== -1) return url.slice(idx + 1);
+  return url;
+};
+
 const AiMenuDashboard: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
@@ -24,10 +41,47 @@ const AiMenuDashboard: React.FC = () => {
   const [selectedId, setSelectedId] = useState<number>(0);
   const [savingId, setSavingId] = useState<number | null>(null);
   const [savedRecipeIds, setSavedRecipeIds] = useState<Set<number>>(new Set());
+  const [generatingImageIds, setGeneratingImageIds] = useState<Set<number>>(new Set());
   const [recipes, setRecipes] = useState<Recipe[]>([]);
+  const [deleteTarget, setDeleteTarget] = useState<{ id: number; generated_id?: number; title: string } | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const ITEMS_PER_PAGE = 12;
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [generationContext, setGenerationContext] = useState<string>("");
   const dataFetchedRef = useRef(false);
+  const isMountedRef = useRef(true);
+
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+    };
+  }, []);
+
+  const runSequentialImageQueue = async (items: Array<Recipe & { generated_id?: number }>) => {
+    for (let i = 0; i < items.length; i++) {
+      if (!isMountedRef.current) break;
+      const item = items[i];
+      if (!item || item.image !== defaultRecipeImage) continue;
+
+      setGeneratingImageIds((prev) => new Set(prev).add(item.id));
+      const newUrl = await generateDishImage(item.title, item.generated_id);
+      if (!isMountedRef.current) break;
+
+      if (newUrl) {
+        const resolved = resolveImageUrl(newUrl);
+        setRecipes((prev) =>
+          prev.map((r) => (r.id === item.id ? { ...r, image: resolved } : r))
+        );
+      }
+      setGeneratingImageIds((prev) => {
+        const next = new Set(prev);
+        next.delete(item.id);
+        return next;
+      });
+    }
+  };
 
   useEffect(() => {
     const init = async () => {
@@ -94,15 +148,19 @@ const AiMenuDashboard: React.FC = () => {
           const generatedRecipes = await fetchAiRecipes(chatContext);
 
           if (generatedRecipes.length > 0) {
-            const mappedRecipes: Recipe[] = generatedRecipes.map((rec, index) => ({
+            const mappedRecipes: Array<Recipe & { generated_id?: number; batch_context?: string; cuisine?: string }> = generatedRecipes.map((rec: any, index) => ({
               id: index + 1,
               title: rec.menu_name,
               description: rec.description,
               time: rec.cooking_time,
-              image: rec.image_url || defaultRecipeImage,
+              image: resolveImageUrl(rec.image_url),
+              generated_id: rec.generated_id,
+              batch_context: rec.batch_context,
+              cuisine: rec.cuisine,
             }));
             setRecipes(mappedRecipes);
             setSelectedId(0);
+            runSequentialImageQueue(mappedRecipes);
 
             try {
               sessionStorage.setItem('last_ai_menu', JSON.stringify({
@@ -138,17 +196,21 @@ const AiMenuDashboard: React.FC = () => {
       } else if (hasRecipes) {
         const generatedRecipes: GeneratedRecipe[] = location.state.recipes;
 
-        const mappedRecipes: Recipe[] = generatedRecipes.map((rec, index) => {
+        const mappedRecipes: Array<Recipe & { generated_id?: number; batch_context?: string; cuisine?: string }> = generatedRecipes.map((rec: any, index) => {
           return {
             id: index + 1,
             title: rec.menu_name,
             description: rec.description,
             time: rec.cooking_time,
-            image: rec.image_url || defaultRecipeImage,
+            image: resolveImageUrl(rec.image_url),
+            generated_id: rec.generated_id,
+            batch_context: rec.batch_context,
+            cuisine: rec.cuisine,
           };
         });
         setRecipes(mappedRecipes);
         setSelectedId(0);
+        runSequentialImageQueue(mappedRecipes);
         try {
           sessionStorage.setItem('last_ai_menu', JSON.stringify({
             recipes: generatedRecipes,
@@ -156,6 +218,47 @@ const AiMenuDashboard: React.FC = () => {
           }));
         } catch {}
       } else {
+        setIsLoading(true);
+        try {
+          const latest = await getLatestGeneratedRecipes();
+          if (latest.recipes.length > 0) {
+            const savedIds = new Set<number>();
+            const mappedRecipes: Array<Recipe & { generated_id?: number; batch_context?: string; cuisine?: string; is_saved?: boolean; is_in_meal_plan?: boolean; full_details?: any }> = latest.recipes.map((rec: any, index: number) => {
+              const id = index + 1;
+              if (rec.is_saved) savedIds.add(id);
+              return {
+                id,
+                title: rec.menu_name,
+                description: rec.description,
+                time: rec.cooking_time,
+                image: resolveImageUrl(rec.image_url),
+                generated_id: rec.generated_id,
+                batch_context: rec.batch_context,
+                cuisine: rec.cuisine,
+                is_saved: Boolean(rec.is_saved),
+                is_in_meal_plan: Boolean(rec.is_in_meal_plan),
+                full_details: rec.full_details,
+              };
+            });
+            setRecipes(mappedRecipes);
+            setSavedRecipeIds(savedIds);
+            if (latest.context) setGenerationContext(latest.context);
+            setSelectedId(0);
+            runSequentialImageQueue(mappedRecipes);
+            try {
+              sessionStorage.setItem('last_ai_menu', JSON.stringify({
+                recipes: latest.recipes,
+                context: latest.context,
+              }));
+            } catch {}
+            return;
+          }
+        } catch (err) {
+          console.error("Failed to fetch latest generated recipes", err);
+        } finally {
+          setIsLoading(false);
+        }
+
         try {
           const cached = sessionStorage.getItem('last_ai_menu');
           if (cached) {
@@ -166,7 +269,7 @@ const AiMenuDashboard: React.FC = () => {
                 title: rec.menu_name,
                 description: rec.description,
                 time: rec.cooking_time,
-                image: rec.image_url || defaultRecipeImage,
+                image: resolveImageUrl(rec.image_url),
               }));
               setRecipes(mappedRecipes);
               if (parsed.context) setGenerationContext(parsed.context);
@@ -187,11 +290,12 @@ const AiMenuDashboard: React.FC = () => {
 
     try {
       setSavingId(recipe.id);
+      const cleanImg = toRelativeImagePath(recipe.image);
       const payload: SaveRecipeRequest = {
         menu_name: recipe.title,
         cooking_time: recipe.time,
         description: recipe.description,
-        image_url: recipe.image
+        image_url: cleanImg
       };
 
       const response = await pantryService.saveMenu(payload);
@@ -216,6 +320,47 @@ const AiMenuDashboard: React.FC = () => {
     }
   };
 
+  const handleConfirmDelete = async () => {
+    if (!deleteTarget) return;
+    try {
+      setIsDeleting(true);
+      if (deleteTarget.generated_id) {
+        const ok = await deleteGeneratedRecipe(deleteTarget.generated_id, deleteTarget.title);
+        if (!ok) {
+          showToast("error", "Error", "Failed to remove dish.");
+          return;
+        }
+      }
+      setRecipes((prev) => prev.filter((r) => r.id !== deleteTarget.id));
+      showToast("success", "Removed", `"${deleteTarget.title}" removed from My Dish.`);
+      setDeleteTarget(null);
+    } catch (err: any) {
+      showToast("error", "Error", err?.message || "Failed to remove dish.");
+    } finally {
+      setIsDeleting(false);
+    }
+  };
+
+  const totalPages = Math.max(1, Math.ceil(recipes.length / ITEMS_PER_PAGE));
+  const safePage = Math.min(currentPage, totalPages);
+  const paginatedRecipes = recipes.slice(
+    (safePage - 1) * ITEMS_PER_PAGE,
+    safePage * ITEMS_PER_PAGE
+  );
+
+  // Group paginated recipes by batch (preserving newest-first order)
+  const groupedBatches: Array<{ key: string; context: string; items: any[] }> = [];
+  paginatedRecipes.forEach((rec: any) => {
+    const key = String(rec.generated_id || rec.batch_context || 'latest');
+    const context = rec.batch_context || generationContext || 'Your preferences';
+    let existing = groupedBatches.find((b) => b.key === key);
+    if (!existing) {
+      existing = { key, context, items: [] };
+      groupedBatches.push(existing);
+    }
+    existing.items.push(rec);
+  });
+
   return (
     <div className="h-full">
       {/* Header Section */}
@@ -233,9 +378,8 @@ const AiMenuDashboard: React.FC = () => {
             Welcome to Your kitchen
           </h1>
         </div>
-        <p className="text-xl text-brand-accent font-medium ml-9">
-          Based on:{" "}
-          <span className="text-lg text-brand-accent font-medium ">{generationContext || "Your preferences"}</span>
+        <p className="text-base text-brand-accent font-medium ml-9">
+          Your generated dishes grouped by each session
         </p>
       </div >
 
@@ -245,16 +389,33 @@ const AiMenuDashboard: React.FC = () => {
           <div className="flex flex-col items-center justify-center py-6">
             <CookingLoader subtitle={generationContext || "Crafting your personalized recipes"} />
           </div>
-        ) : (
-          <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {recipes.length > 0 ? (
-              recipes.map((recipe) => (
+        ) : groupedBatches.length > 0 ? (
+          <div className="max-w-7xl space-y-10 pb-8">
+            {groupedBatches.map((batch, batchIdx) => (
+              <div key={batch.key} className="space-y-4">
+                <div className="flex flex-wrap items-center gap-2.5 px-1">
+                  <span
+                    className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${
+                      batchIdx === 0
+                        ? 'bg-[#E85D04] text-white'
+                        : 'bg-[#FFF0E5] text-[#9C6644] border border-[#E85D04]/25'
+                    }`}
+                  >
+                    {batchIdx === 0 && safePage === 1 ? 'Latest' : 'Previous'}
+                  </span>
+                  <span className="text-sm font-semibold text-[#6B5344]">
+                    Based on: <span className="text-[#3B281E]">{batch.context}</span>
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                  {batch.items.map((recipe) => (
                 <motion.div
                   key={recipe.id}
                   layoutId={`card-${recipe.title}`}
                   onClick={() => setSelectedId(recipe.id)}
                   className={`
-                group relative flex flex-col p-4 rounded-4xl cursor-pointer transition-all duration-500 bg-[#FFF0E5B2] backdrop-blur-xl border border-white/30
+                group relative flex flex-col p-4 rounded-4xl cursor-pointer transition-all duration-500 bg-[#FFF0E5B2] border border-white/30
                 ${selectedId === recipe.id
                       ? "ring-[3px] ring-brand-accent shadow-lg scale-[1.02]"
                       : "hover:shadow-xl hover:scale-[1.01]"
@@ -262,10 +423,29 @@ const AiMenuDashboard: React.FC = () => {
 
                 `}
                 >
+                  {/* Top-Right Delete Button (Matching SavedRecipes) */}
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setDeleteTarget({
+                        id: recipe.id,
+                        generated_id: recipe.generated_id,
+                        title: recipe.title,
+                      });
+                    }}
+                    title="Remove dish"
+                    className="absolute top-6 right-6 z-10 w-8 h-8 rounded-full bg-white/90 hover:bg-red-50 text-brand-accent hover:text-red-600 shadow-md flex items-center justify-center transition-all cursor-pointer"
+                  >
+                    <span className="material-symbols-outlined text-[18px]">
+                      delete
+                    </span>
+                  </button>
+
                   {/* Image Container */}
                   <motion.div
                     layoutId={`image-container-${recipe.title}`}
-                    className="h-40 w-full mb-5 overflow-hidden rounded-2xl"
+                    className="relative h-40 w-full mb-5 overflow-hidden rounded-2xl"
                   >
                     <motion.img
                       layoutId={`image-${recipe.title}`}
@@ -276,6 +456,12 @@ const AiMenuDashboard: React.FC = () => {
                         e.currentTarget.src = defaultRecipeImage;
                       }}
                     />
+                    {generatingImageIds.has(recipe.id) && (
+                      <div className="absolute bottom-2 right-2 px-2.5 py-1 rounded-full bg-black/65 text-white text-[10px] font-semibold flex items-center gap-1.5">
+                        <Loader2 size={11} className="animate-spin" />
+                        <span>Generating photo...</span>
+                      </div>
+                    )}
                   </motion.div>
 
                   {/* Content */}
@@ -297,26 +483,25 @@ const AiMenuDashboard: React.FC = () => {
                         <span className="text-xs font-bold text-[#231915]">
                           {recipe.time}
                         </span>
-                        {/* Heart Icon */}
+                        {/* Save / Heart Button */}
                         <button
+                          type="button"
                           onClick={(e) => handleSaveRecipe(e, recipe)}
                           disabled={savingId === recipe.id || savedRecipeIds.has(recipe.id)}
-                          className="text-[#B07D62] hover:text-[#231915] transition-colors disabled:opacity-50"
+                          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold transition-colors cursor-pointer disabled:cursor-default ${
+                            savedRecipeIds.has(recipe.id)
+                              ? 'bg-[#FFF0E5] text-[#E85D04] border border-[#E85D04]/30'
+                              : 'bg-white/80 text-[#9C6644] border border-[#E85D04]/20 hover:bg-[#FFF0E5] hover:text-[#E85D04]'
+                          }`}
                         >
                           {savingId === recipe.id ? (
-                            <Loader2 size={18} className="animate-spin" />
+                            <Loader2 size={14} className="animate-spin" />
                           ) : savedRecipeIds.has(recipe.id) ? (
-                            <Heart
-                              size={18}
-                              fill="#231915"
-                              className="text-[#231915]"
-                            />
+                            <Heart size={14} fill="#E85D04" className="text-[#E85D04]" />
                           ) : (
-                            <Heart
-                              size={18}
-                              className="opacity-60 hover:opacity-100"
-                            />
+                            <Heart size={14} />
                           )}
+                          <span>{savedRecipeIds.has(recipe.id) ? 'Saved' : 'Save'}</span>
                         </button>
                       </div>
 
@@ -330,6 +515,9 @@ const AiMenuDashboard: React.FC = () => {
                               cooking_time: recipe.time,
                               description: recipe.description,
                               image_url: recipe.image,
+                              is_saved: savedRecipeIds.has(recipe.id),
+                              is_in_meal_plan: Boolean((recipe as any).is_in_meal_plan),
+                              details: (recipe as any).full_details || undefined,
                               recipeId: recipe.title // Using title as unique key for animation
                             }
                           });
@@ -341,24 +529,42 @@ const AiMenuDashboard: React.FC = () => {
                     </div>
                   </div>
                 </motion.div>
-              ))
+              ))}
+                </div>
+              </div>
+            ))}
+            <Pagination
+              currentPage={safePage}
+              totalItems={recipes.length}
+              itemsPerPage={ITEMS_PER_PAGE}
+              onPageChange={setCurrentPage}
+            />
+          </div>
             ) : (
-              <div className="col-span-full flex flex-col justify-center items-center py-28 gap-4 text-center">
+              <div className="max-w-7xl flex flex-col justify-center items-center py-28 gap-4 text-center">
                 <p className="text-xl text-brand-dark font-bold">No dishes generated yet</p>
                 <p className="text-sm text-[#6B5344]">Start a quick chat with Dr. Foodie to craft your personalized menu.</p>
                 <button
                   type="button"
                   onClick={() => navigate("/recipe-configuration-chat")}
-                  className="px-5 py-2.5 rounded-xl bg-[#E85D04] hover:bg-[#58783D] text-white font-bold text-sm shadow-md transition-colors cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-[#E85D04] hover:bg-[#C2410C] text-white font-bold text-sm shadow-md transition-colors cursor-pointer"
                 >
                   Ask Dr. Foodie
                 </button>
               </div>
-            )}
-          </div>
-        )
+            )
       }
-    </div >
+
+      <DeleteModal
+        isOpen={Boolean(deleteTarget)}
+        onClose={() => setDeleteTarget(null)}
+        onConfirm={handleConfirmDelete}
+        title="Remove Generated Dish"
+        message={deleteTarget ? `Remove "${deleteTarget.title}" from My Dish?` : ''}
+        description="This only removes it from your generated list. Your Saved Recipes and Meal Plan won't be affected."
+        isLoading={isDeleting}
+      />
+    </div>
 
   );
 };

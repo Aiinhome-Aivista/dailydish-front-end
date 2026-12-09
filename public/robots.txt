@@ -1,0 +1,23 @@
+User-agent: *
+Allow: /
+Allow: /explore-recipes
+Allow: /How-it-Works
+Allow: /nutritional-scoring
+Allow: /ai-personalization
+Allow: /speed-efficiency
+Allow: /blog
+Allow: /help-center
+Allow: /contact-us
+Allow: /privacy-policy
+
+Disallow: /admin
+Disallow: /recipe-configuration-chat
+Disallow: /ai-menu
+Disallow: /saved-recipes
+Disallow: /meal-plan
+Disallow: /share-masterpiece
+Disallow: /manage-blog-post
+Disallow: /recipe-details
+
+Sitemap: https://example.com/sitemap.xml
+Sitemap: https://example.com/sitemap-blog.xml

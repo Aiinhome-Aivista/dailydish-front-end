@@ -363,9 +363,9 @@ export default function ChatModal({ isOpen, onClose, onGenerateRecipe }: ChatMod
                     <p key={lineIdx} className="leading-relaxed">
                         {line.split(/(\*\*.*?\*\*)/g).map((part, partIdx) => {
                             if (part.startsWith('**') && part.endsWith('**')) {
-                                return <strong key={partIdx} className="font-bold text-[#FDBA74]">{part.slice(2, -2)}</strong>;
+                                return <strong key={partIdx} className="font-bold text-[#E85D04]">{part.slice(2, -2)}</strong>;
                             }
-                            return <span key={partIdx}>{part}</span>;
+                            return <span key={partIdx}>{part.replace(/\*\*/g, '')}</span>;
                         })}
                     </p>
                 ))}
@@ -530,11 +530,13 @@ export default function ChatModal({ isOpen, onClose, onGenerateRecipe }: ChatMod
                                         } p-4 text-sm leading-relaxed`}
                                 >
                                     {/* Text Content - Always show for user messages, or when type is text */}
-                                    {msg.sender === 'user' || msg.type === 'text' || msg.type === 'cuisine-selector' || msg.type === 'details-selector' || msg.type === 'meal-type-selector' || msg.type === 'ingredient-qty-selector' ? (
+                                    {msg.sender === 'user' ? (
                                         <p>{msg.content}</p>
                                     ) : msg.type === 'final-action' ? (
                                         <CookingPlanTable content={msg.content as string} />
-                                    ) : null}
+                                    ) : (
+                                        <ParsedText text={String(msg.content || '')} />
+                                    )}
 
                                     {/* Render Widgets inside the bubble flow */}
                                     {msg.type === 'cuisine-selector' && (
@@ -589,7 +591,7 @@ export default function ChatModal({ isOpen, onClose, onGenerateRecipe }: ChatMod
                                                         if (onGenerateRecipe) onGenerateRecipe(context);
                                                     }
                                                 }}
-                                                className="w-full py-3 bg-[#E85D04] hover:bg-[#58783D] text-white font-bold rounded-xl shadow-lg transition-transform active:scale-95 flex items-center justify-center gap-2">
+                                                className="w-full py-3 bg-[#E85D04] hover:bg-[#C2410C] text-white font-bold rounded-xl shadow-lg transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer">
                                                 Generate Recipe <Send size={16} />
                                             </button>
                                         </div>

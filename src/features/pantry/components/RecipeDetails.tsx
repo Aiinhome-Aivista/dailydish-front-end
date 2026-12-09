@@ -19,12 +19,14 @@ export default function RecipeDetails() {
   const [servings, setServings] = useState(4);
   const location = useLocation();
   const navigate = useNavigate();
-  const { menu_name, cooking_time, details, image_url, from_saved } = location.state || {};
+  const { menu_name, cooking_time, description, details, image_url, from_saved, is_saved: stateIsSaved, is_in_meal_plan: stateIsInMealPlan } = location.state || {};
   const [recipeData, setRecipeData] = useState<RecipeDetailData | null>(details || null);
   const [loading, setLoading] = useState(!details);
   const [saving, setSaving] = useState(false);
+  const [savingFavorite, setSavingFavorite] = useState(false);
   const [updatingServings, setUpdatingServings] = useState(false);
-  const [isSaved, setIsSaved] = useState(false);
+  const [isSaved, setIsSaved] = useState(Boolean(stateIsInMealPlan));
+  const [isFavoriteSaved, setIsFavoriteSaved] = useState(Boolean(from_saved || stateIsSaved));
   const dataFetchedRef = useRef(!!details);
 
   // Suitability Modal State
@@ -54,9 +56,15 @@ export default function RecipeDetails() {
         if (response && response.status === 'success') {
           setRecipeData({
             ...response.details,
-            image_url: resolveImageUrl(response.details.image_url || image_url),
+            image_url: resolveImageUrl((image_url && image_url !== defaultRecipeImage ? image_url : undefined) || response.details.image_url),
           });
           setServings(response.details.servings);
+          if ((response as any).is_saved !== undefined) {
+            setIsFavoriteSaved(Boolean((response as any).is_saved));
+          }
+          if ((response as any).is_in_meal_plan !== undefined) {
+            setIsSaved(Boolean((response as any).is_in_meal_plan));
+          }
         }
       } catch (error: any) {
         console.error("Failed to fetch recipe details", error);
@@ -69,16 +77,78 @@ export default function RecipeDetails() {
     fetchRecipeDetails();
   }, [menu_name, cooking_time, details]);
 
+  const handleSaveToFavorites = async () => {
+    if (!recipeData && !menu_name) return;
+    if (savingFavorite || isFavoriteSaved) return;
+
+    const resolvedName = menu_name || recipeData?.menu_name;
+    if (!resolvedName) return;
+
+    const resolvedTime =
+      cooking_time ||
+      recipeData?.time_breakdown?.cook_time ||
+      recipeData?.time_breakdown?.prep_time ||
+      '30 mins';
+    const resolvedDesc =
+      description ||
+      `Prepared with ${recipeData?.servings || servings} servings`;
+    const toRelativeImagePath = (url?: string) => {
+      if (!url || url === defaultRecipeImage) return '';
+      if (url.startsWith('/assets/') || url.startsWith('/src/assets/')) return '';
+      const idx = url.indexOf('/uploads/');
+      if (idx !== -1) return url.slice(idx + 1);
+      return url;
+    };
+
+    const resolvedImg = toRelativeImagePath(
+      (image_url && image_url !== defaultRecipeImage ? image_url : undefined) ||
+      recipeData?.image_url
+    );
+
+    try {
+      setSavingFavorite(true);
+      const response = await pantryService.saveMenu({
+        menu_name: resolvedName,
+        cooking_time: resolvedTime,
+        description: resolvedDesc,
+        image_url: resolvedImg,
+      });
+
+      if (response && response.status === 'success') {
+        showToast("success", "Success", "Recipe saved successfully!");
+        setIsFavoriteSaved(true);
+      } else {
+        showToast("error", "Error", "Failed to save recipe.");
+      }
+    } catch (error) {
+      if (error instanceof AxiosError && error.response?.status === 409) {
+        showToast("info", "Info", "This recipe is already in your saved list.");
+        setIsFavoriteSaved(true);
+      } else {
+        console.error("Failed to save recipe", error);
+        const errorMessage = (error as any).response?.data?.message || (error as any).message || "An error occurred while saving the recipe.";
+        showToast("error", "Error", errorMessage);
+      }
+    } finally {
+      setSavingFavorite(false);
+    }
+  };
+
   const handleSaveRecipe = async () => {
     if (!recipeData || !menu_name) return;
 
     try {
       setSaving(true);
 
+      const rawImg = recipeData.image_url || image_url || '';
+      const cleanImg = rawImg.includes('/uploads/')
+        ? rawImg.slice(rawImg.indexOf('/uploads/') + 1)
+        : (rawImg === defaultRecipeImage || rawImg.startsWith('/assets/') || rawImg.startsWith('/src/assets/') ? '' : rawImg);
+
       const payload = {
         details: {
           ...recipeData,
-          image_url: recipeData.image_url || image_url || defaultRecipeImage,
+          image_url: cleanImg,
           ingredients_analysis: recipeData.ingredients_analysis,
         }
       };
@@ -186,8 +256,31 @@ export default function RecipeDetails() {
           <ArrowLeft size={20} />
           Back to Menu
         </button>
-        <h1 className="text-2xl md:text-2xl font-bold">Recipe | {menu_name || recipeData?.menu_name}</h1>
-        <p className="text-brand-accent font-medium text-sm">Delicious & Healthy Choice</p>
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <h1 className="text-2xl md:text-2xl font-bold">Recipe | {menu_name || recipeData?.menu_name}</h1>
+            <p className="text-brand-accent font-medium text-sm">Delicious & Healthy Choice</p>
+          </div>
+          {recipeData && (
+            <button
+              type="button"
+              onClick={handleSaveToFavorites}
+              disabled={savingFavorite || isFavoriteSaved}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-sm shadow-sm transition-colors cursor-pointer disabled:cursor-default ${
+                isFavoriteSaved
+                  ? 'bg-[#FFF0E5] text-[#E85D04] border border-[#E85D04]/40'
+                  : 'bg-[#E85D04] hover:bg-[#C2410C] text-white'
+              }`}
+            >
+              {savingFavorite ? (
+                <Loader2 size={16} className="animate-spin" />
+              ) : (
+                <Heart size={16} fill={isFavoriteSaved ? 'currentColor' : 'none'} />
+              )}
+              <span>{isFavoriteSaved ? 'Saved' : 'Save Recipe'}</span>
+            </button>
+          )}
+        </div>
       </motion.div>
 
       {/* Main Content Area */}
@@ -220,7 +313,7 @@ export default function RecipeDetails() {
               <div className="absolute inset-0 bg-slate-800 ">
                 <motion.img
                   layoutId={`image-${menu_name}`}
-                  src={resolveImageUrl(recipeData.image_url || image_url)}
+                  src={resolveImageUrl((image_url && image_url !== defaultRecipeImage ? image_url : undefined) || recipeData.image_url)}
                   alt={recipeData.menu_name}
                   className="w-full h-full object-cover opacity-60"
                   transition={{ duration: 0.5, ease: "easeInOut" }}
@@ -252,12 +345,12 @@ export default function RecipeDetails() {
 
             {/* Ingredients */}
             <motion.div
-              initial={{ opacity: 0, y: 50, rotate: 3, scale: 0.9 }}
-              animate={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
-              transition={{ delay: 0.3, duration: 0.6, type: "spring" }}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.15, duration: 0.35 }}
               className="h-fit"
             >
-              <div className="bg-[#FFF0E536] border border-[#23191514] rounded-3xl p-8 h-fit backdrop-blur-xl">
+              <div className="bg-[#FFF9F4]/95 border border-[#23191514] rounded-3xl p-8 h-fit shadow-sm">
                 <div className="flex items-center justify-between mb-8 pb-4 border-b border-[#23191514]">
                   <h3 className="text-xl font-bold">Ingredients <span className="text-sm font-medium text-brand-accent ml-2">(Suggested for {servings} {servings > 1 ? 'People' : 'Person'})</span></h3>
                   <div className="flex items-center bg-brand-light rounded-lg p-1">
@@ -315,8 +408,8 @@ export default function RecipeDetails() {
                   <Loader2 className="animate-spin" size={20} />
                 ) : isSaved ? (
                   <>
-                    <Heart size={20} fill="currentColor" />
-                    Saved
+                    <Check size={20} strokeWidth={2.5} />
+                    Added
                   </>
                 ) : (
                   <>
@@ -334,10 +427,10 @@ export default function RecipeDetails() {
             <div className="flex flex-col gap-8">
               {/* Nutrition Dashboard */}
               <motion.div
-                initial={{ opacity: 0, x: 50, rotate: -3, scale: 0.9 }}
-                animate={{ opacity: 1, x: 0, rotate: 0, scale: 1 }}
-                transition={{ delay: 0.4, duration: 0.6, type: "spring" }}
-                className="bg-[#FFF0E536] border border-[#23191514] rounded-3xl p-8 flex flex-col justify-between backdrop-blur-xl "
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2, duration: 0.35 }}
+                className="bg-[#FFF9F4]/95 border border-[#23191514] rounded-3xl p-8 flex flex-col justify-between shadow-sm"
               >
                 <h3 className="text-xl font-bold mb-4">Nutrition Dashboard</h3>
 
@@ -388,10 +481,10 @@ export default function RecipeDetails() {
               {/* Suitability */}
               {recipeData.suitability && recipeData.suitability.length > 0 && (
                 <motion.div
-                  initial={{ opacity: 0, x: 50, rotate: 3, scale: 0.9 }}
-                  animate={{ opacity: 1, x: 0, rotate: 0, scale: 1 }}
-                  transition={{ delay: 0.5, duration: 0.6, type: "spring" }}
-                  className="bg-[#FFF0E536] border border-[#23191514] rounded-3xl p-6 backdrop-blur-xl"
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.25, duration: 0.35 }}
+                  className="bg-[#FFF9F4]/95 border border-[#23191514] rounded-3xl p-6 shadow-sm"
                 >
                   <h3 className="text-lg font-bold mb-3">Suitability</h3>
                   <div className="flex flex-wrap gap-2">
@@ -421,10 +514,10 @@ export default function RecipeDetails() {
               {/* Preparation Steps */}
               {prepSteps.length > 0 && (
                 <motion.div
-                  initial={{ opacity: 0, y: 50, rotate: -2, scale: 0.95 }}
-                  animate={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
-                  transition={{ delay: 0.6, duration: 0.6, type: "spring" }}
-                  className="bg-[#FFF0E536] border border-[#23191514] rounded-3xl p-8 h-fit backdrop-blur-xl"
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.3, duration: 0.35 }}
+                  className="bg-[#FFF9F4]/95 border border-[#23191514] rounded-3xl p-8 h-fit shadow-sm"
                 >
                   <h3 className="text-xl font-bold pb-4">Preparation Steps</h3>
                   <div className="space-y-4">
@@ -444,10 +537,10 @@ export default function RecipeDetails() {
 
               {/* Cooking Steps */}
               <motion.div
-                initial={{ opacity: 0, y: 50, rotate: 2, scale: 0.95 }}
-                animate={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
-                transition={{ delay: 0.7, duration: 0.6, type: "spring" }}
-                className="bg-[#FFF0E536] border border-[#23191514] rounded-3xl p-8 h-fit backdrop-blur-xl"
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.35, duration: 0.35 }}
+                className="bg-[#FFF9F4]/95 border border-[#23191514] rounded-3xl p-8 h-fit shadow-sm"
               >
                 <h3 className="text-xl font-bold pb-4">Cooking Steps</h3>
                 <div className="space-y-4">

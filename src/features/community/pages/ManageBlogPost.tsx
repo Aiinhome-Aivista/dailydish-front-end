@@ -9,6 +9,7 @@ import defaultRecipeImage from '../../../assets/Recipe_default_image.webp';
 import { useToast } from "../../../shared/context/ToastContext";
 import DailyDishLoader from "../../../components/feedback/DailyDishLoader";
 import ViewRejectedReasonModal from "../../../components/modal/pages/ViewRejectedReasonModal";
+import Pagination from "../../../shared/components/Pagination";
 
 const ManageBlogPost = () => {
   const navigate = useNavigate();
@@ -18,6 +19,8 @@ const ManageBlogPost = () => {
   const [activeTab, setActiveTab] = useState<'published' | 'pending' | 'rejected'>('published');
   const [selectedPost, setSelectedPost] = useState<CommunityPost | null>(null);
   const [isReasonModalOpen, setIsReasonModalOpen] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const ITEMS_PER_PAGE = 12;
 
   const getImageUrl = (url: string) => {
     if (!url) return defaultRecipeImage;
@@ -83,7 +86,7 @@ const ManageBlogPost = () => {
         <motion.div layout className="flex bg-[#FFF6EB] rounded-full p-1.5 w-fit">
           <motion.button
             layout
-            onClick={() => setActiveTab('published')}
+            onClick={() => { setActiveTab('published'); setCurrentPage(1); }}
             className={`px-6 py-2 rounded-full text-sm font-bold transition-all cursor-pointer ${activeTab === 'published'
               ? 'bg-[#9C6644] text-white shadow-md'
               : 'text-[#231915] hover:bg-black/5'
@@ -93,7 +96,7 @@ const ManageBlogPost = () => {
           </motion.button>
           <motion.button
             layout
-            onClick={() => setActiveTab('pending')}
+            onClick={() => { setActiveTab('pending'); setCurrentPage(1); }}
             className={`px-6 py-2 rounded-full text-sm font-bold transition-all cursor-pointer ${activeTab === 'pending'
               ? 'bg-[#9C6644] text-white shadow-md'
               : 'text-[#231915] hover:bg-black/5'
@@ -103,7 +106,7 @@ const ManageBlogPost = () => {
           </motion.button>
           <motion.button
             layout
-            onClick={() => setActiveTab('rejected')}
+            onClick={() => { setActiveTab('rejected'); setCurrentPage(1); }}
             className={`px-6 py-2 rounded-full text-sm font-bold transition-all cursor-pointer ${activeTab === 'rejected'
               ? 'bg-[#9C6644] text-white shadow-md'
               : 'text-[#231915] hover:bg-black/5'
@@ -115,10 +118,19 @@ const ManageBlogPost = () => {
       </div>
 
       {/* Grid Section */}
+      {(() => {
+        const totalPages = Math.max(1, Math.ceil(filteredPosts.length / ITEMS_PER_PAGE));
+        const safePage = Math.min(currentPage, totalPages);
+        const paginatedPosts = filteredPosts.slice(
+          (safePage - 1) * ITEMS_PER_PAGE,
+          safePage * ITEMS_PER_PAGE
+        );
+        return (
+          <>
       <div className="max-w-7xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <AnimatePresence mode="popLayout">
-          {filteredPosts.length > 0 ? (
-            filteredPosts.map((post) => (
+          {paginatedPosts.length > 0 ? (
+            paginatedPosts.map((post) => (
               <motion.div
                 key={post.post_id}
                 layout
@@ -241,6 +253,15 @@ const ManageBlogPost = () => {
           )}
         </AnimatePresence>
       </div>
+      <Pagination
+        currentPage={safePage}
+        totalItems={filteredPosts.length}
+        itemsPerPage={ITEMS_PER_PAGE}
+        onPageChange={setCurrentPage}
+      />
+          </>
+        );
+      })()}
       <ViewRejectedReasonModal
         isOpen={isReasonModalOpen}
         onClose={() => setIsReasonModalOpen(false)}

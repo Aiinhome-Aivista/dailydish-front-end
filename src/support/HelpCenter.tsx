@@ -5,8 +5,17 @@ import { Search, BookOpen, Utensils, Users, Settings, MessageSquare, ChevronRigh
 import NavBar from '../components/layout/NavBar';
 import Footer from '../components/layout/Footer';
 import PageTransitionOverlay from '../animations/pages/PageTransitionOverlay';
+import { usePageSEO } from '../shared/hooks/usePageSEO';
 
 const HelpCenter = () => {
+    usePageSEO({
+        title: 'Help Center & FAQ — Getting Started | DailyDish',
+        description:
+            'Find answers to common questions about DailyDish recipe generation, Dr. Foodie assistant, meal planning, and account settings.',
+        keywords: 'DailyDish help center, recipe generator FAQ, kitchen planner support',
+        canonicalPath: '/help-center',
+    });
+
     const navigate = useNavigate();
     const [isTransitioning, setIsTransitioning] = useState(false);
     const [isLeaving, setIsLeaving] = useState(false);
@@ -56,7 +65,7 @@ const HelpCenter = () => {
     ];
 
     return (
-        <div className="min-h-screen bg-brand-beige relative overflow-hidden font-['Montserrat_Alternates']">
+        <div className="min-h-screen bg-brand-beige relative overflow-x-clip font-['Montserrat_Alternates']">
             <PageTransitionOverlay isTransitioning={isTransitioning} />
             <NavBar showBackButton={true} onBackClick={handleBack} />
 

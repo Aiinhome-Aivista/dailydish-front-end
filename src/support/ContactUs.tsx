@@ -5,8 +5,17 @@ import { Mail, Clock, Send, HelpCircle } from 'lucide-react';
 import NavBar from '../components/layout/NavBar';
 import Footer from '../components/layout/Footer';
 import PageTransitionOverlay from '../animations/pages/PageTransitionOverlay';
+import { usePageSEO } from '../shared/hooks/usePageSEO';
 
 const ContactUs = () => {
+    usePageSEO({
+        title: 'Contact Us — Support & Feedback | DailyDish',
+        description:
+            'Reach out to the DailyDish team for recipe feedback, technical support, partnerships, or feature requests.',
+        keywords: 'DailyDish contact, recipe app support, culinary feedback',
+        canonicalPath: '/contact-us',
+    });
+
     const navigate = useNavigate();
     const [isTransitioning, setIsTransitioning] = useState(false);
     const [isLeaving, setIsLeaving] = useState(false);
@@ -73,7 +82,7 @@ const ContactUs = () => {
     ];
 
     return (
-        <div className="min-h-screen bg-brand-beige relative overflow-hidden font-['Montserrat_Alternates']">
+        <div className="min-h-screen bg-brand-beige relative overflow-x-clip font-['Montserrat_Alternates']">
             <PageTransitionOverlay isTransitioning={isTransitioning} />
             <NavBar showBackButton={true} onBackClick={handleBack} />
 
