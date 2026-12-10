@@ -33,6 +33,12 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
 /* Custom Scrollbar Utility */
 .no-scrollbar::-webkit-scrollbar {
   display: none;

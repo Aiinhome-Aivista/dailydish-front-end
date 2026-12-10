@@ -83,7 +83,7 @@ const FirstSection = ({ onGetStarted }: FirstSectionProps) => {
   };
 
   return (
-    <div className="relative pt-16 pb-24 px-4 overflow-hidden">
+    <div className="relative min-h-[calc(100dvh-57px)] py-10 md:py-16 px-4 flex flex-col justify-center items-center overflow-hidden">
       {/* Background Layer */}
       <div className="absolute inset-0 z-0 flex pointer-events-none">
         <div className="flex-1 relative">
@@ -123,7 +123,7 @@ const FirstSection = ({ onGetStarted }: FirstSectionProps) => {
             )}
           />
         </div>
-        <h1 className="text-5xl md:text-7xl font-bold text-center mb-10 overflow-visible flex flex-col items-center gap-0">
+        <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold text-center mb-8 md:mb-10 overflow-visible flex flex-col items-center gap-0">
           {!isFridgeComplete ? (
             <BlurText
               text="Turn Your Fridge"
@@ -201,13 +201,13 @@ const FirstSection = ({ onGetStarted }: FirstSectionProps) => {
         w-full
         h-14
         pl-12
-        pr-32
+        pr-28 sm:pr-32
         rounded-xl
         bg-[#FFFBF5]/90
         backdrop-blur-md
         resize-none
         cursor-pointer
-        text-[15px]
+        text-[11px] sm:text-[15px]
         leading-14
         font-medium
         text-[#231915]
@@ -232,7 +232,8 @@ const FirstSection = ({ onGetStarted }: FirstSectionProps) => {
         from-[#E85D04]
         to-[#F48C06]
         text-[#FFFBF5]
-        px-4
+        px-3 sm:px-4
+        text-xs sm:text-base
         rounded-lg
         font-bold
         flex

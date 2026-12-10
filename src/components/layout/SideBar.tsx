@@ -13,18 +13,21 @@ const NavItem = ({
   label,
   to,
   isActive,
-  isCollapsed
+  isCollapsed,
+  onClick,
 }: {
   icon: string,
   label: string,
   to: string,
   isActive?: boolean,
-  isCollapsed: boolean
+  isCollapsed: boolean,
+  onClick?: () => void,
 }) => (
   <Link
     to={to}
+    onClick={onClick}
     className={`relative group flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 font-bold text-sm ${isActive
-      ? 'bg-[#FFF0E536] text-brand-accent border border-brand-light'
+      ? 'bg-[#FFF0E5] text-brand-accent border border-[#E85D04]/30 shadow-xs'
       : 'text-brand-primary hover:bg-brand-light/50 hover:text-brand-dark '
       } ${isCollapsed ? 'justify-center px-2' : ''}`}
   >
@@ -44,6 +47,8 @@ const SideBar = ({ isOpen, onClose }: SideBarProps) => {
   const location = useLocation();
   const currentPath = location.pathname;
   const [isCollapsed, setIsCollapsed] = React.useState(true);
+  // On mobile drawer (isOpen), always show labels and full width even if desktop is collapsed
+  const effectiveCollapsed = isCollapsed && !isOpen;
 
   const isChatActive = currentPath === '/recipe-configuration-chat' || currentPath === '/';
   const isMyDishActive = currentPath === '/ai-menu' || currentPath === '/recipe-details';
@@ -64,25 +69,34 @@ const SideBar = ({ isOpen, onClose }: SideBarProps) => {
           fixed top-0 left-0 z-50 h-full bg-brand-beige border-r border-brand-primary
           transition-all duration-300 ease-in-out flex flex-col
           ${isOpen ? 'translate-x-0' : '-translate-x-full'}
-          ${isCollapsed ? 'w-20' : 'w-60'}
-          md:translate-x-0 md:static md:block
+          ${effectiveCollapsed ? 'w-20' : 'w-64'}
+          md:translate-x-0 md:static md:flex
         `}
       >
         {/* Logo and Title */}
-        <div className={`flex items-center ${isCollapsed ? 'justify-center' : 'justify-between'} px-4 h-20 bg-[#FFF0E5] shrink-0 transition-all`}>
-          <div className="flex items-center gap-3">
-            <img src={Logo} alt="MyDishWizard Logo" className="w-10 h-10 object-contain" />
-            {!isCollapsed && (
-              <h1 className="text-lg font-bold whitespace-nowrap overflow-hidden">
+        <div className={`flex items-center ${effectiveCollapsed ? 'justify-center px-3' : 'justify-between px-3'} h-14 md:h-16 bg-[#FFF0E5] shrink-0 transition-all`}>
+          <div className="flex items-center gap-2 min-w-0">
+            <img src={Logo} alt="MyDishWizard Logo" className="w-8 h-8 object-contain shrink-0" />
+            {!effectiveCollapsed && (
+              <h1 className="text-base font-bold whitespace-nowrap">
                 <BrandName />
               </h1>
             )}
           </div>
 
+          {/* Mobile Close Button */}
+          <button
+            onClick={onClose}
+            className="md:hidden p-1.5 rounded-lg text-brand-dark hover:bg-black/5 cursor-pointer"
+            aria-label="Close menu"
+          >
+            <span className="material-symbols-outlined text-[20px]">close</span>
+          </button>
+
           {/* Desktop Toggle Button */}
           <button
             onClick={() => setIsCollapsed(!isCollapsed)}
-            className={`hidden md:block p-1  transition-colors text-brand-dark ${isCollapsed ? 'absolute -right-2  text-brand-dark top-8  cursor-pointer' : ''}`}
+            className={`hidden md:block p-1 transition-colors text-brand-dark ${isCollapsed ? 'absolute -right-2 text-brand-dark top-6 cursor-pointer' : ''}`}
             title={isCollapsed ? "Expand" : "Collapse"}
           >
             <span className="material-symbols-outlined text-sm block cursor-pointer text-brand-accent">
@@ -92,63 +106,68 @@ const SideBar = ({ isOpen, onClose }: SideBarProps) => {
         </div>
 
         {/* Navigation */}
-        <div className="flex-1 flex flex-col px-4 py-2">
+        <div className="flex-1 flex flex-col px-4 py-2 overflow-y-auto">
           {/* Top Section - scrollable nav */}
-          <div className={`flex-1 space-y-1 ${isCollapsed ? 'overflow-visible' : 'overflow-y-auto'}`}>
+          <div className={`flex-1 space-y-1 ${effectiveCollapsed ? 'overflow-visible' : 'overflow-y-auto'}`}>
             <NavItem
               icon="soup_kitchen"
               label="Dr. Foodie"
               to="/recipe-configuration-chat"
               isActive={isChatActive}
-              isCollapsed={isCollapsed}
+              isCollapsed={effectiveCollapsed}
+              onClick={onClose}
             />
             <NavItem
               icon="award_meal"
               label="My Dish"
               to="/ai-menu"
               isActive={isMyDishActive}
-              isCollapsed={isCollapsed}
+              isCollapsed={effectiveCollapsed}
+              onClick={onClose}
             />
             <NavItem
               icon="dine_heart"
               label="Saved Recipes"
               to="/saved-recipes"
               isActive={currentPath === '/saved-recipes'}
-              isCollapsed={isCollapsed}
+              isCollapsed={effectiveCollapsed}
+              onClick={onClose}
             />
             <NavItem
               icon="kitchen"
               label="Meal Plan"
               to="/meal-plan"
               isActive={currentPath === '/meal-plan' || currentPath === '/share-masterpiece'}
-              isCollapsed={isCollapsed}
+              isCollapsed={effectiveCollapsed}
+              onClick={onClose}
             />
             <NavItem
               icon="article_shortcut"
               label="Manage Posts"
               to="/manage-blog-post"
               isActive={currentPath === '/manage-blog-post'}
-              isCollapsed={isCollapsed}   
+              isCollapsed={effectiveCollapsed}
+              onClick={onClose}
           />
           </div>
 
           {/* Bottom Section */}
-          <div className={`mt-65 space-y-2 p-4 ${isCollapsed ? 'items-center flex flex-col' : ''}`}>
-            <Link to="/How-it-Works" className={`flex items-center gap-3 text-brand-dark rounded-xl hover:bg-brand-light/50 ${isCollapsed ? 'justify-center w-full p-2' : ''}`} title="How it works">
-              {isCollapsed && <span className="material-symbols-outlined">help</span>}
-              {!isCollapsed && <span>How it works</span>}
+          <div className={`mt-auto space-y-2 p-4 ${effectiveCollapsed ? 'items-center flex flex-col' : ''}`}>
+            <Link to="/How-it-Works" onClick={onClose} className={`flex items-center gap-3 text-brand-dark rounded-xl hover:bg-brand-light/50 ${effectiveCollapsed ? 'justify-center w-full p-2' : ''}`} title="How it works">
+              {effectiveCollapsed && <span className="material-symbols-outlined">help</span>}
+              {!effectiveCollapsed && <span>How it works</span>}
             </Link>
-            {/* <a href="/pricing" className={`flex items-center gap-3 text-brand-dark rounded-xl hover:bg-brand-light/50 ${isCollapsed ? 'justify-center w-full p-2' : ''}`} title="Pricing">
-              {isCollapsed && <span className="material-symbols-outlined">payments</span>}
-              {!isCollapsed && <span>Pricing</span>}
+            {/* <a href="/pricing" className={`flex items-center gap-3 text-brand-dark rounded-xl hover:bg-brand-light/50 ${effectiveCollapsed ? 'justify-center w-full p-2' : ''}`} title="Pricing">
+              {effectiveCollapsed && <span className="material-symbols-outlined">payments</span>}
+              {!effectiveCollapsed && <span>Pricing</span>}
             </a> */}
-            <Link to="/explore-recipes" className={`flex items-center gap-3 text-brand-dark rounded-xl hover:bg-brand-light/50 ${isCollapsed ? 'justify-center w-full p-2' : ''}`} title="Explore recipes">
-              {isCollapsed && <span className="material-symbols-outlined">explore</span>}
-              {!isCollapsed && <span>Explore recipes</span>}
+            <Link to="/explore-recipes" onClick={onClose} className={`flex items-center gap-3 text-brand-dark rounded-xl hover:bg-brand-light/50 ${effectiveCollapsed ? 'justify-center w-full p-2' : ''}`} title="Explore recipes">
+              {effectiveCollapsed && <span className="material-symbols-outlined">explore</span>}
+              {!effectiveCollapsed && <span>Explore recipes</span>}
             </Link>
-            <Link to="/blog" className={`flex items-center gap-3 text-brand-dark rounded-xl hover:bg-brand-light/50 ${isCollapsed ? 'justify-center w-full p-2' : ''}`} title="Community">
-              {isCollapsed && <span className="material-symbols-outlined">group</span>}
-              {!isCollapsed && <span>Community</span>}
+            <Link to="/blog" onClick={onClose} className={`flex items-center gap-3 text-brand-dark rounded-xl hover:bg-brand-light/50 ${effectiveCollapsed ? 'justify-center w-full p-2' : ''}`} title="Community">
+              {effectiveCollapsed && <span className="material-symbols-outlined">group</span>}
+              {!effectiveCollapsed && <span>Community</span>}
             </Link>
           </div>
         </div>

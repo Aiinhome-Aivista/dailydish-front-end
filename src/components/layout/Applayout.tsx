@@ -40,7 +40,7 @@ const AppLayout = () => {
 
   if (!isLoggedIn) {
     return (
-      <div className="flex min-h-screen flex-col">
+      <div className="flex min-h-[100dvh] flex-col overflow-x-clip">
         {/* Public Navigation */}
         <Navbar />
 
@@ -53,7 +53,7 @@ const AppLayout = () => {
   }
 
   return (
-    <div className="flex h-screen ">
+    <div className="flex h-[100dvh] overflow-hidden">
       {/* Sidebar - Controlled by state for mobile responsiveness */}
       <SideBar
         isOpen={isSidebarOpen}

@@ -485,7 +485,7 @@ export default function RecipeConfigurationChat() {
 
 
   return (
-    <div className="flex flex-col w-full text-[#231915] h-[calc(97vh-9rem)] relative overflow-hidden">
+    <div className="flex flex-col w-full text-[#231915] h-[calc(100dvh-7.5rem)] md:h-[calc(97vh-9rem)] relative overflow-hidden">
 
       {/* Header */}
       <div className="flex items-center gap-3 pb-1 border-b border-[#23191514] relative z-10">
@@ -493,10 +493,10 @@ export default function RecipeConfigurationChat() {
         <img src={CookerIcon} alt="" className='w-9 h-9' />
 
 
-        <div className="flex-1">
-          <h1 className="font-bold text-2xl text-[#3B281E] leading-tight">Dr. Foodie</h1>
+        <div className="flex-1 min-w-0">
+          <h1 className="font-bold text-xl md:text-2xl text-[#3B281E] leading-tight">Dr. Foodie</h1>
           {/* <h1 className="font-bold text-2xl text-brand-beige leading-tight">Dr. Foodie</h1> */}
-          <p className="text-sm text-[#9C6644]"> Chef Assistant</p>
+          <p className="text-xs md:text-sm text-[#9C6644]"> Chef Assistant</p>
         </div>
 
         <button
@@ -537,10 +537,10 @@ export default function RecipeConfigurationChat() {
               <ChefStageAnimation stage={msgStage} size="sm" />
             )}
             <div
-              className={`max-w-[78%] wrap-break-word whitespace-pre-wrap ${msg.sender === 'user'
+              className={`max-w-[88%] sm:max-w-[78%] wrap-break-word whitespace-pre-wrap ${msg.sender === 'user'
                 ? 'bg-gradient-to-r from-[#E85D04] to-[#F48C06] text-white rounded-2xl rounded-tr-sm shadow-md font-medium'
                 : 'bg-white/95 text-[#231915] rounded-2xl rounded-tl-sm shadow-md border border-[#E85D04]/15'
-                } p-4 text-sm leading-relaxed`}
+                } p-3 sm:p-4 text-sm leading-relaxed`}
             >
               {/* Text Content - Always show for user messages, or when type is text */}
               {msg.sender === 'user' ? (
@@ -610,7 +610,7 @@ export default function RecipeConfigurationChat() {
       </div>
 
       {/* Sticky Input Area */}
-      <div className="pl-4 pr-2 relative z-10 pb-2">
+      <div className="pl-0 sm:pl-4 pr-0 sm:pr-2 relative z-10 pb-2">
         <div className="flex items-center gap-2 bg-brand-beige p-1.5 rounded-2xl border border-brand-dark ring-1 ring-white/30 focus-within:ring-1 focus-within:ring-[#FDBA74] focus-within:border-transparent transition-all">
           <input
             type="text"

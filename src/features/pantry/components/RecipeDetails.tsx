@@ -323,10 +323,10 @@ export default function RecipeDetails() {
                 />
               </div>
 
-              <div className="absolute bottom-0 left-0 p-8 w-full bg-linear-to-t from-black/80 to-transparent text-white">
+              <div className="absolute bottom-0 left-0 p-4 sm:p-6 md:p-8 w-full bg-linear-to-t from-black/80 to-transparent text-white">
                 <motion.h2
                   layoutId={`title-${menu_name}`}
-                  className="text-3xl font-bold mb-2 text-brand-beige"
+                  className="text-xl sm:text-2xl md:text-3xl font-bold mb-2 text-brand-beige"
                   transition={{ duration: 0.5, ease: "easeInOut" }}
                 >
                   {recipeData.menu_name}
@@ -350,8 +350,8 @@ export default function RecipeDetails() {
               transition={{ delay: 0.15, duration: 0.35 }}
               className="h-fit"
             >
-              <div className="bg-[#FFF9F4]/95 border border-[#23191514] rounded-3xl p-8 h-fit shadow-sm">
-                <div className="flex items-center justify-between mb-8 pb-4 border-b border-[#23191514]">
+              <div className="bg-[#FFF9F4]/95 border border-[#23191514] rounded-3xl p-4 sm:p-6 md:p-8 h-fit shadow-sm">
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-6 sm:mb-8 pb-4 border-b border-[#23191514]">
                   <h3 className="text-xl font-bold">Ingredients <span className="text-sm font-medium text-brand-accent ml-2">(Suggested for {servings} {servings > 1 ? 'People' : 'Person'})</span></h3>
                   <div className="flex items-center bg-brand-light rounded-lg p-1">
                     <span className="text-xs font-bold px-2">Servings:</span>

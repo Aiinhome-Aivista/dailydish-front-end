@@ -182,15 +182,16 @@ const NavBar = ({ onLoginClick, onSignUpClick }: NavBarProps) => {
 
                 {/* Mobile Menu Button */}
                 <button
-                    className="md:hidden text-brand-dark"
+                    className="md:hidden text-brand-dark p-1 cursor-pointer"
                     onClick={() => setIsOpen(!isOpen)}
+                    aria-label="Toggle menu"
                 >
                     {isOpen ? <X /> : <Menu />}
                 </button>
 
                 {/* Mobile Menu Overlay */}
                 {isOpen && (
-                    <div className="absolute top-16 left-0 w-full bg-brand-light shadow-lg flex flex-col items-center py-6 gap-6 md:hidden">
+                    <div className="absolute top-full left-0 w-full bg-brand-light shadow-lg border-t border-[#E85D04]/10 flex flex-col items-center py-6 gap-5 md:hidden z-50">
                         <button className={`text-[#FF5400] font-semibold cursor-pointer ${location.pathname === '/How-it-Works' ? 'font-bold underline' : ''}`} onClick={() => { setIsOpen(false); handleNavigation("/How-it-Works", 'top'); }}>How it Works</button>
                         <a href="#" className="text-brand-dark font-medium cursor-pointer" onClick={() => setIsOpen(false)}>Pricing</a>
                         <button className={`text-[#FACC15] font-semibold cursor-pointer ${location.pathname === '/explore-recipes' ? 'font-bold underline' : ''}`} onClick={() => { setIsOpen(false); handleNavigation("/explore-recipes", 'top'); }}>Explore Recipes</button>

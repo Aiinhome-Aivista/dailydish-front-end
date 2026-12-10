@@ -1,6 +1,9 @@
 import { useEffect } from 'react';
 
-const SITE_ORIGIN = 'https://mydishwizard.com';
+const SITE_ORIGIN = (
+  import.meta.env.VITE_SITE_URL ||
+  (typeof window !== 'undefined' ? window.location.origin : 'https://mydishwizard.com')
+).replace(/\/+$/, '');
 
 export interface PageSEOConfig {
   title: string;

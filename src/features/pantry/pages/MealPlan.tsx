@@ -192,9 +192,9 @@ const MealPlan = () => {
                                 <span className="font-bold">Back to Plan</span>
                             </button>
 
-                            <div className="mb-6 flex justify-between items-start">
+                            <div className="mb-6 flex justify-between items-start gap-4">
                                 <div>
-                                    <h2 className="text-3xl font-bold text-[#231915]">{meal.menu_name}</h2>
+                                    <h2 className="text-2xl sm:text-3xl font-bold text-[#231915]">{meal.menu_name}</h2>
                                     <p className="text-sm text-[#9C6644] font-medium">Saved for: {new Date(mealItem.saved_at).toLocaleDateString()}</p>
                                 </div>
                                 <button
@@ -225,7 +225,7 @@ const MealPlan = () => {
                                             />
                                         </div>
 
-                                        <div className="absolute bottom-0 left-0 p-8 w-full bg-linear-to-t from-black/80 to-transparent text-white">
+                                        <div className="absolute bottom-0 left-0 p-4 sm:p-6 md:p-8 w-full bg-linear-to-t from-black/80 to-transparent text-white">
                                             <div className="flex gap-4 text-sm font-bold mb-2">
                                                 {meal.time_breakdown?.prep_time && <span className="bg-white/20 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-1">{meal.time_breakdown.prep_time} prep</span>}
                                                 {meal.time_breakdown?.cook_time && <span className="bg-white/20 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-1">{meal.time_breakdown.cook_time} cook</span>}
@@ -235,8 +235,8 @@ const MealPlan = () => {
 
                                     {/* Ingredients */}
                                     <div className="h-fit">
-                                        <div className="bg-[#FFF0E536] border border-[#9C6644]/20 rounded-3xl p-8 h-fit">
-                                            <div className="flex items-center justify-between mb-8 pb-4 border-b border-[#9C6644]/20">
+                                        <div className="bg-[#FFF0E536] border border-[#9C6644]/20 rounded-3xl p-4 sm:p-6 md:p-8 h-fit">
+                                            <div className="flex flex-wrap items-center justify-between gap-3 mb-6 sm:mb-8 pb-4 border-b border-[#9C6644]/20">
                                                 <h3 className="text-xl font-bold text-[#231915]">Ingredients</h3>
                                                 <div className="flex items-center bg-[#FFF4EC] rounded-lg p-1 text-[#231915]">
                                                     <span className="text-xs font-bold px-2">Servings:</span>
@@ -343,9 +343,10 @@ const MealPlan = () => {
                 })()
             ) : (
                 // Calendar Grid
-                <div className="w-full">
+                <div className={viewMode === 'month' ? 'w-full overflow-x-auto pb-2' : 'w-full'}>
+                    <div className={viewMode === 'month' ? 'min-w-[640px]' : 'w-full'}>
                     {/* Days Header */}
-                    <div className="grid grid-cols-7 mb-4">
+                    <div className={`${viewMode === 'week' ? 'hidden md:grid md:grid-cols-7' : 'grid grid-cols-7'} mb-4`}>
                         {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day) => (
                             <div key={day} className="text-center">
                                 <span className="text-brand-dark font-normal uppercase tracking-widest text-sm">{day}</span>
@@ -354,7 +355,7 @@ const MealPlan = () => {
                     </div>
 
                     {/* Grid */}
-                    <div className={`grid grid-cols-7 ${viewMode === 'week' ? 'gap-4 min-h-125' : 'gap-2'}`}>
+                    <div className={`grid ${viewMode === 'week' ? 'grid-cols-1 md:grid-cols-7 gap-4 md:min-h-125' : 'grid-cols-7 gap-2'}`}>
                         {(viewMode === 'week' ? getWeekDays(currentDate) : getDaysInMonth(currentDate)).map((dayObj, index) => {
                             const date = viewMode === 'week' ? dayObj : (dayObj as any).date;
                             const isCurrentMonth = viewMode === 'week' ? true : (dayObj as any).isCurrentMonth;
@@ -364,13 +365,22 @@ const MealPlan = () => {
                             if (!isCurrentMonth && viewMode === 'month') return <div key={index} className="opacity-0"></div>; // Or render faded
 
                             return (
-                                <div key={index} className={`flex flex-col ${viewMode === 'week' ? 'min-h-37.5' : 'h-24 p-2 transition-colors'}`}>
+                                <div key={index} className={`flex flex-col ${viewMode === 'week' ? 'md:min-h-37.5 bg-white/40 md:bg-transparent rounded-2xl p-3 md:p-0 border border-[#E85D04]/10 md:border-none' : 'h-24 p-2 transition-colors'}`}>
                                     {/* Date Number */}
-                                    <div className="flex justify-center mb-2">
-                                        <span className={`${viewMode === 'month' ? 'text-lg' : 'text-xl'} font-bold ${isToday ? 'text-brand-accent scale-110' : 'text-brand-dark'}`}>
+                                    <div className={`flex ${viewMode === 'week' ? 'items-center justify-between md:justify-center' : 'justify-center'} mb-2`}>
+                                        {viewMode === 'week' && (
+                                            <span className="md:hidden text-xs font-bold uppercase tracking-widest text-[#9C6644]">
+                                                {date.toLocaleDateString('en-US', { weekday: 'short' })}
+                                            </span>
+                                        )}
+                                        <span className={`${viewMode === 'month' ? 'text-lg' : 'text-lg md:text-xl'} font-bold ${isToday ? 'text-brand-accent scale-110' : 'text-brand-dark'}`}>
                                             {date.getDate().toString().padStart(2, '0')}
                                         </span>
                                     </div>
+
+                                    {viewMode === 'week' && dayMeals.length === 0 && (
+                                        <p className="md:hidden text-xs text-[#9C6644]/60 italic">No meals planned</p>
+                                    )}
 
                                     {/* Meal Render Section */}
                                     <div className={`flex flex-col gap-3 overflow-y-auto no-scrollbar ${viewMode === 'month' ? 'flex-1 items-center px-1 pb-2' : ''}`}>
@@ -483,6 +493,7 @@ const MealPlan = () => {
                                 </div>
                             );
                         })}
+                    </div>
                     </div>
                 </div>
             )}

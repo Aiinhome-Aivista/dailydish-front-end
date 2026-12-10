@@ -3,10 +3,31 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const distDir = path.resolve(__dirname, '../dist');
+const rootDir = path.resolve(__dirname, '..');
+const distDir = path.resolve(rootDir, 'dist');
 const baseHtmlPath = path.join(distDir, 'index.html');
 
-const SITE_ORIGIN = 'https://mydishwizard.com';
+function loadSiteOriginFromEnv() {
+  if (process.env.VITE_SITE_URL) {
+    return process.env.VITE_SITE_URL.trim().replace(/\/+$/, '');
+  }
+  for (const envFile of ['.env.local', '.env']) {
+    const envPath = path.join(rootDir, envFile);
+    if (!fs.existsSync(envPath)) continue;
+    const lines = fs.readFileSync(envPath, 'utf8').split(/\r?\n/);
+    for (const line of lines) {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.startsWith('#')) continue;
+      const match = trimmed.match(/^VITE_SITE_URL\s*=\s*(.+)$/);
+      if (match) {
+        return match[1].trim().replace(/^['"]|['"]$/g, '').replace(/\/+$/, '');
+      }
+    }
+  }
+  return 'https://mydishwizard.com';
+}
+
+const SITE_ORIGIN = loadSiteOriginFromEnv();
 
 const ROUTE_SEO = [
   {
@@ -154,4 +175,52 @@ for (const route of ROUTE_SEO) {
   fs.writeFileSync(path.join(targetDir, 'index.html'), html, 'utf8');
 }
 
-console.log(`Generated static SEO HTML for ${ROUTE_SEO.length} routes.`);
+// Keep dist/sitemap.xml and dist/robots.txt synced with VITE_SITE_URL
+const sitemapUrls = [
+  { path: '/', changefreq: 'daily', priority: '1.0' },
+  { path: '/explore-recipes', changefreq: 'daily', priority: '0.9' },
+  { path: '/blog', changefreq: 'daily', priority: '0.9' },
+  { path: '/How-it-Works', changefreq: 'weekly', priority: '0.8' },
+  { path: '/nutritional-scoring', changefreq: 'weekly', priority: '0.8' },
+  { path: '/ai-personalization', changefreq: 'weekly', priority: '0.8' },
+  { path: '/speed-efficiency', changefreq: 'weekly', priority: '0.8' },
+  { path: '/help-center', changefreq: 'monthly', priority: '0.5' },
+  { path: '/contact-us', changefreq: 'monthly', priority: '0.5' },
+  { path: '/privacy-policy', changefreq: 'monthly', priority: '0.4' },
+];
+
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls
+  .map(
+    (u) =>
+      `  <url>\n    <loc>${SITE_ORIGIN}${u.path}</loc>\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`
+  )
+  .join('\n')}\n</urlset>\n`;
+fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf8');
+
+const robotsTxt = `User-agent: *
+Allow: /
+Allow: /explore-recipes
+Allow: /How-it-Works
+Allow: /nutritional-scoring
+Allow: /ai-personalization
+Allow: /speed-efficiency
+Allow: /blog
+Allow: /help-center
+Allow: /contact-us
+Allow: /privacy-policy
+
+Disallow: /admin
+Disallow: /recipe-configuration-chat
+Disallow: /ai-menu
+Disallow: /saved-recipes
+Disallow: /meal-plan
+Disallow: /share-masterpiece
+Disallow: /manage-blog-post
+Disallow: /recipe-details
+
+Sitemap: ${SITE_ORIGIN}/sitemap.xml
+Sitemap: ${SITE_ORIGIN}/sitemap-blog.xml
+`;
+fs.writeFileSync(path.join(distDir, 'robots.txt'), robotsTxt, 'utf8');
+
+console.log(`Generated static SEO HTML for ${ROUTE_SEO.length} routes + sitemap.xml + robots.txt (${SITE_ORIGIN}).`);

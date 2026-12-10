@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import RiceDaalIcon from "../../../assets/Rice_Daal.svg";
-import DaalIcon from "../../../assets/Daal.jpg";
+import RiceDaalIcon from "../../../assets/Rice_Daal.webp";
+import DaalIcon from "../../../assets/Daal.webp";
 
 const LandingLeftovers = () => {
     const containerRef = useRef<HTMLDivElement>(null);

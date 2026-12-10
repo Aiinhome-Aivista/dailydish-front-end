@@ -43,7 +43,7 @@ const AdminLayout = ({ onSearch, searchPlaceholder = "Search...", title = "Commu
     };
 
     return (
-        <div className="h-screen bg-brand-beige text-brand-dark flex overflow-hidden">
+        <div className="h-[100dvh] bg-brand-beige text-brand-dark flex overflow-hidden">
             <AdminSidebar
                 isSidebarOpen={isSidebarOpen}
                 isSidebarCollapsed={isSidebarCollapsed}

@@ -10,11 +10,16 @@ import SignUpModal from '../../auth/pages/SignUpModal';
 import Community from '../components/Community';
 import { usePageSEO } from '../../../shared/hooks/usePageSEO';
 
+const SITE_ORIGIN = (
+  import.meta.env.VITE_SITE_URL ||
+  (typeof window !== 'undefined' ? window.location.origin : 'https://mydishwizard.com')
+).replace(/\/+$/, '');
+
 const LANDING_JSON_LD = {
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
   name: 'MyDishWizard',
-  url: 'https://mydishwizard.com/',
+  url: `${SITE_ORIGIN}/`,
   applicationCategory: 'LifestyleApplication',
   operatingSystem: 'Web',
   description:

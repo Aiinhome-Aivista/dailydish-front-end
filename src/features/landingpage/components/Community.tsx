@@ -74,7 +74,7 @@ const Community = () => {
                     {loopedMasterpieces.map((post, index) => (
                         <div
                             key={`${post.post_id}-${index}`}
-                            className="w-[380px] shrink-0 cursor-pointer group"
+                            className="w-[290px] sm:w-[340px] md:w-[380px] shrink-0 cursor-pointer group"
                             onClick={() => navigate(`/blog/${createSlug(post.menu_name)}`, { state: { post } })}
                         >
                             <div className="bg-brand-accent/40 backdrop-blur-xl border border-white/30 rounded-3xl overflow-hidden shadow-md hover:shadow-xl hover:scale-[1.01] transition-all duration-500 flex flex-col h-full p-4">
