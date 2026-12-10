@@ -1,6 +1,7 @@
 import React from 'react';
 import { useLocation, Link } from 'react-router-dom';
 import Logo from '../../assets/cooker.svg';
+import BrandName from '../common/BrandName';
 
 interface SideBarProps {
   isOpen: boolean;
@@ -70,8 +71,12 @@ const SideBar = ({ isOpen, onClose }: SideBarProps) => {
         {/* Logo and Title */}
         <div className={`flex items-center ${isCollapsed ? 'justify-center' : 'justify-between'} px-4 h-20 bg-[#FFF0E5] shrink-0 transition-all`}>
           <div className="flex items-center gap-3">
-            <img src={Logo} alt="DailyDish Logo" className="w-10 h-10 object-contain" />
-            {!isCollapsed && <h1 className="text-brand-dark text-xl font-bold whitespace-nowrap overflow-hidden">DailyDish</h1>}
+            <img src={Logo} alt="MyDishWizard Logo" className="w-10 h-10 object-contain" />
+            {!isCollapsed && (
+              <h1 className="text-lg font-bold whitespace-nowrap overflow-hidden">
+                <BrandName />
+              </h1>
+            )}
           </div>
 
           {/* Desktop Toggle Button */}

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Eye, EyeOff, RefreshCw, Mail, Lock } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import logo from '../../../assets/icons/Recipe logo.svg';
+import BrandName from '../../../components/common/BrandName';
 import { authService } from '../../auth/api/authService';
 import { adminAuthService } from '../api/adminauthservice';
 import { useToast } from '../../../shared/context/ToastContext';
@@ -83,10 +84,10 @@ const AdminLogin = () => {
           {/* Logo Section */}
           <div className="flex flex-col items-center mb-8 text-center">
             <div className="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center p-3 mb-4">
-              <img src={logo} alt="DailyDish Logo" className="w-full h-full object-contain brightness-0 invert" />
+              <img src={logo} alt="MyDishWizard Logo" className="w-full h-full object-contain brightness-0 invert" />
             </div>
             <h1 className="text-white text-3xl font-bold tracking-tight mb-2">
-              DailyDish Admin Login
+              <BrandName variant="dark" /> Admin Login
             </h1>
             <p className="text-white/60 text-sm font-medium">Everyday ingredients. Everyday magic</p>
           </div>

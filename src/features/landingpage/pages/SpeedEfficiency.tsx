@@ -8,7 +8,7 @@ import { usePageSEO } from '../../../shared/hooks/usePageSEO';
 
 const SpeedEfficiency = () => {
   usePageSEO({
-    title: 'Speed & Efficiency — Fast Meal Ideas from Your Fridge | DailyDish',
+    title: 'Speed & Efficiency — Fast Meal Ideas from Your Fridge | MyDishWizard',
     description:
       'Find quick weekday dinner ideas and instant recipes from ingredients already in your fridge—saving time and reducing food waste.',
     keywords:
@@ -293,7 +293,7 @@ const SpeedEfficiency = () => {
                   </div>
                 </div>
                 <div>
-                  <h3 className="text-xl font-semibold mb-4 text-[#E85D04]">With DailyDish</h3>
+                  <h3 className="text-xl font-semibold mb-4 text-[#E85D04]">With MyDishWizard</h3>
                   <div className="space-y-3">
                     <div className="flex justify-between items-center bg-white/80 rounded-lg p-3">
                       <span>Recipe Discovery</span>
@@ -331,7 +331,7 @@ const SpeedEfficiency = () => {
             <div className="bg-gradient-to-r from-[#E85D04] to-[#F48C06] rounded-2xl p-8 text-white shadow-lg">
               <h2 className="text-2xl font-bold mb-4">Reclaim Your Time</h2>
               <p className="mb-6 text-white/95">
-                Stop wasting hours on meal planning and cooking. With DailyDish, you can have
+                Stop wasting hours on meal planning and cooking. With MyDishWizard, you can have
                 delicious, healthy meals ready faster than ever before.
               </p>
               <button

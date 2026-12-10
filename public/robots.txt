@@ -19,5 +19,5 @@ Disallow: /share-masterpiece
 Disallow: /manage-blog-post
 Disallow: /recipe-details
 
-Sitemap: https://example.com/sitemap.xml
-Sitemap: https://example.com/sitemap-blog.xml
+Sitemap: https://mydishwizard.com/sitemap.xml
+Sitemap: https://mydishwizard.com/sitemap-blog.xml

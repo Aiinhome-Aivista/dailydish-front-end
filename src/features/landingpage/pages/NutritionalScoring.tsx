@@ -9,7 +9,7 @@ import { usePageSEO } from '../../../shared/hooks/usePageSEO';
 
 const NutritionalScoring = () => {
   usePageSEO({
-    title: 'Nutritional Scoring — Calories, Macros & Family Suitability | DailyDish',
+    title: 'Nutritional Scoring — Calories, Macros & Family Suitability | MyDishWizard',
     description:
       'Get instant calories, protein, carbs, fat, fiber per serving and age-group meal suitability insights for every dish you cook.',
     keywords:
@@ -241,7 +241,7 @@ const NutritionalScoring = () => {
             <div className=" text-brand-dark">
               <h2 className="text-2xl font-bold mb-4">Start Making Healthier Choices Today</h2>
               <p className="mb-6">
-                Join DailyDish and discover how easy it is to eat healthier with our comprehensive
+                Join MyDishWizard and discover how easy it is to eat healthier with our comprehensive
                 nutritional scoring system guiding your every meal decision.
               </p>
            

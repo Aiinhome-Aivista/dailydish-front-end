@@ -12,9 +12,9 @@ import { usePageSEO } from '../../../shared/hooks/usePageSEO';
 
 function HowItWorks() {
   usePageSEO({
-    title: 'How It Works — Step-by-Step Ingredient Recipe Generator | DailyDish',
+    title: 'How It Works — Step-by-Step Ingredient Recipe Generator | MyDishWizard',
     description:
-      'Learn how DailyDish turns your available pantry ingredients, spices, and cooking time into custom step-by-step recipes and weekly meal plans.',
+      'Learn how MyDishWizard turns your available pantry ingredients, spices, and cooking time into custom step-by-step recipes and weekly meal plans.',
     keywords:
       'how ingredient recipe generator works, step by step meal planning tool, smart pantry cooking guide, cook with leftover ingredients',
     canonicalPath: '/How-it-Works',
@@ -203,7 +203,7 @@ function HowItWorks() {
                   5. Share Your Journey
                 </h2>
                 <p className="text-lg text-[#6B5344] leading-relaxed">
-                  Share your culinary creations with the DailyDish community.
+                  Share your culinary creations with the MyDishWizard community.
                   Inspire others, exchange tips, and become a master home dr.Foodie.
                 </p>
               </div>

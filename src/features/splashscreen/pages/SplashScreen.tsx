@@ -1,4 +1,5 @@
 import React from 'react';
+import BrandName from '../../../components/common/BrandName';
 import LogoSvg from '../../../assets/withoutSmoke.svg';
 const AnimatedLogo = () => {
   return (
@@ -79,8 +80,8 @@ const SplashScreen = () => {
           <AnimatedLogo />
 
           {/* Title with staggered slide-up reveal */}
-          <h1 className=" text-4xl font-bold text-[#F48C06] animate-[fade-in-up_1s_ease-out_0.5s_both]">
-            DailyDish
+          <h1 className="text-4xl font-bold animate-[fade-in-up_1s_ease-out_0.5s_both]">
+            <BrandName variant="dark" />
           </h1>
 
           {/* Subtitle with longer delay */}

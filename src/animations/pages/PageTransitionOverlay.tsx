@@ -1,4 +1,5 @@
 import { motion, AnimatePresence } from 'framer-motion';
+import BrandName from '../../components/common/BrandName';
 import type { Variants } from 'framer-motion';
 import Logo from '../../assets/icons/Recipe logo.svg';
 
@@ -153,8 +154,8 @@ const PageTransitionOverlay = ({ isTransitioning, direction = 'bottom' }: PageTr
                 <div className="">
                   <AnimatedLogo />
                 </div>
-                <span className="text-white font-bold text-3xl tracking-tight drop-shadow-lg">
-                  DailyDish
+                <span className="font-bold text-3xl tracking-tight drop-shadow-lg">
+                  <BrandName variant="overlay" />
                 </span>
               </motion.div>
             </div>

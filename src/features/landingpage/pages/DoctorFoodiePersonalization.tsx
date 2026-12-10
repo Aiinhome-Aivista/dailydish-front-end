@@ -8,7 +8,7 @@ import { usePageSEO } from '../../../shared/hooks/usePageSEO';
 
 const ChefPersonalization = () => {
   usePageSEO({
-    title: 'Dr. Foodie Assistant — Personalized Cuisine & Spice Recipes | DailyDish',
+    title: 'Dr. Foodie Assistant — Personalized Cuisine & Spice Recipes | MyDishWizard',
     description:
       'Chat with Dr. Foodie to match your exact ingredients, spice rack, servings, and cuisine preferences into tailor-made dishes.',
     keywords:
@@ -305,7 +305,7 @@ const ChefPersonalization = () => {
           <div className="bg-gradient-to-r from-[#E85D04] to-[#F48C06] rounded-2xl p-8 text-white shadow-lg">
             <h2 className="text-2xl font-bold mb-4">Experience Personalized Cooking</h2>
             <p className="mb-6 text-white/95">
-              Join DailyDish and let our Dr. Foodie transform your cooking experience.
+              Join MyDishWizard and let our Dr. Foodie transform your cooking experience.
               Start with a few recipes and watch as recommendations become perfectly tailored to you.
             </p>
             <button className="bg-white text-[#E85D04] hover:bg-[#FFFBF5] px-8 py-3 rounded-xl font-bold shadow-md cursor-pointer transition-all" onClick={() => navigate('/recipe-configuration-chat')}>

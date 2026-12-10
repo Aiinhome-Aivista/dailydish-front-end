@@ -9,10 +9,10 @@ import { usePageSEO } from '../shared/hooks/usePageSEO';
 
 const ContactUs = () => {
     usePageSEO({
-        title: 'Contact Us — Support & Feedback | DailyDish',
+        title: 'Contact Us — Support & Feedback | MyDishWizard',
         description:
-            'Reach out to the DailyDish team for recipe feedback, technical support, partnerships, or feature requests.',
-        keywords: 'DailyDish contact, recipe app support, culinary feedback',
+            'Reach out to the MyDishWizard team for recipe feedback, technical support, partnerships, or feature requests.',
+        keywords: 'MyDishWizard contact, recipe app support, culinary feedback',
         canonicalPath: '/contact-us',
     });
 
@@ -54,8 +54,8 @@ const ContactUs = () => {
             icon: <Mail className="w-6 h-6" />,
             title: "Email Us",
             description: "For general inquiries and support",
-            value: "support@dailydish.ai",
-            action: "mailto:support@dailydish.ai"
+            value: "support@mydishwizard.ai",
+            action: "mailto:support@mydishwizard.ai"
         },
         {
             icon: <Clock className="w-6 h-6" />,
@@ -76,7 +76,7 @@ const ContactUs = () => {
             answer: "Yes! Once you create an account, you can save any generated recipe to your personal digital cookbook."
         },
         {
-            question: "Is DailyDish free to use?",
+            question: "Is MyDishWizard free to use?",
             answer: "We offer a generous free tier that includes ingredient-based recipe generation. Premium features are available for advanced meal planning."
         }
     ];

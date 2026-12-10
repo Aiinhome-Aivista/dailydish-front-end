@@ -9,10 +9,10 @@ import { usePageSEO } from '../shared/hooks/usePageSEO';
 
 const HelpCenter = () => {
     usePageSEO({
-        title: 'Help Center & FAQ — Getting Started | DailyDish',
+        title: 'Help Center & FAQ — Getting Started | MyDishWizard',
         description:
-            'Find answers to common questions about DailyDish recipe generation, Dr. Foodie assistant, meal planning, and account settings.',
-        keywords: 'DailyDish help center, recipe generator FAQ, kitchen planner support',
+            'Find answers to common questions about MyDishWizard recipe generation, Dr. Foodie assistant, meal planning, and account settings.',
+        keywords: 'MyDishWizard help center, recipe generator FAQ, kitchen planner support',
         canonicalPath: '/help-center',
     });
 
@@ -33,7 +33,7 @@ const HelpCenter = () => {
         {
             icon: <BookOpen className="w-8 h-8" />,
             title: "Getting Started",
-            description: "Learn the basics of using DailyDish and setting up your kitchen.",
+            description: "Learn the basics of using MyDishWizard and setting up your kitchen.",
             link: "#"
         },
         {

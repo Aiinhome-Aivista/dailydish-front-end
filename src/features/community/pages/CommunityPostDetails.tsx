@@ -43,16 +43,16 @@ const CommunityPostDetails = () => {
                         setPost(foundPost);
                         setError(null);
                         // SEO Updates
-                        document.title = `${foundPost.menu_name} - Community Creations | DailyDish`;
+                        document.title = `${foundPost.menu_name} - Community Creations | MyDishWizard`;
                         const metaDesc = document.querySelector('meta[name="description"]');
                         if (metaDesc) {
                             metaDesc.setAttribute('data-original-content', metaDesc.getAttribute('content') || '');
-                            metaDesc.setAttribute('content', foundPost.comment || `Discover how to make ${foundPost.menu_name} on DailyDish.`);
+                            metaDesc.setAttribute('content', foundPost.comment || `Discover how to make ${foundPost.menu_name} on MyDishWizard.`);
                         }
                     } else if (statePost) {
                         setPost(statePost);
                         setError(null);
-                        document.title = `${statePost.menu_name} - Preview | DailyDish`;
+                        document.title = `${statePost.menu_name} - Preview | MyDishWizard`;
                     } else {
                         setError('Post not found.');
                     }
@@ -73,7 +73,7 @@ const CommunityPostDetails = () => {
 
         // Cleanup function to reset SEO tags when leaving the page
         return () => {
-            document.title = "DailyDish";
+            document.title = "MyDishWizard";
             const metaDesc = document.querySelector('meta[name="description"]');
             if (metaDesc) {
                 const originalContent = metaDesc.getAttribute('data-original-content');
@@ -82,7 +82,7 @@ const CommunityPostDetails = () => {
                     metaDesc.removeAttribute('data-original-content');
                 } else {
                     // Fallback to a default description if no original was stored
-                    metaDesc.setAttribute('content', 'DailyDish - Your ultimate culinary companion.');
+                    metaDesc.setAttribute('content', 'MyDishWizard - Your ultimate culinary companion.');
                 }
             }
         };
@@ -97,9 +97,9 @@ const CommunityPostDetails = () => {
 
     const isPreviewOnly = Boolean((post as any)?.status && (post as any)?.status !== 'approved');
     usePageSEO({
-        title: post ? `${post.menu_name} — Community Recipe & Story | DailyDish` : 'Recipe Story | DailyDish',
-        description: post?.comment || (post ? `Discover how to make ${post.menu_name} with ratings and nutrition insights on DailyDish.` : 'Community recipe story on DailyDish.'),
-        keywords: post ? `${post.menu_name} recipe story, ${post.menu_name} review, how to make ${post.menu_name} at home` : 'DailyDish recipe story',
+        title: post ? `${post.menu_name} — Community Recipe & Story | MyDishWizard` : 'Recipe Story | MyDishWizard',
+        description: post?.comment || (post ? `Discover how to make ${post.menu_name} with ratings and nutrition insights on MyDishWizard.` : 'Community recipe story on MyDishWizard.'),
+        keywords: post ? `${post.menu_name} recipe story, ${post.menu_name} review, how to make ${post.menu_name} at home` : 'MyDishWizard recipe story',
         canonicalPath: `/blog/${slug || ''}`,
         ogImage: post?.image_url ? getImageUrl(post.image_url) : undefined,
         noIndex: isPreviewOnly,
@@ -107,8 +107,8 @@ const CommunityPostDetails = () => {
             '@context': 'https://schema.org',
             '@type': 'Recipe',
             name: post.menu_name,
-            author: { '@type': 'Person', name: post.shared_by || 'DailyDish Cook' },
-            description: post.comment || `Homemade ${post.menu_name} shared on DailyDish`,
+            author: { '@type': 'Person', name: post.shared_by || 'MyDishWizard Cook' },
+            description: post.comment || `Homemade ${post.menu_name} shared on MyDishWizard`,
             image: post.image_url ? getImageUrl(post.image_url) : undefined,
             aggregateRating: post.rating ? {
                 '@type': 'AggregateRating',

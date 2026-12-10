@@ -7,6 +7,7 @@ import LogoLoop from '../../animations/pages/LogoLoop';
 import PageTransitionOverlay from '../../animations/pages/PageTransitionOverlay';
 import { useAuth } from '../../features/auth/hooks/useAuth';
 import LogOutModal from '../modal/pages/LogOutModal';
+import BrandName from '../common/BrandName';
 
 interface NavBarProps {
     onLoginClick?: () => void;
@@ -77,7 +78,7 @@ const NavBar = ({ onLoginClick, onSignUpClick }: NavBarProps) => {
                         renderItem={(item) => (
                             <motion.img
                                 src={item as string}
-                                alt="DailyDish Logo"
+                                alt="MyDishWizard Logo"
                                 className="w-8 h-8"
                                 whileHover={{ scale: 1.1 }}
                                 whileTap={{ scale: 0.9 }}
@@ -86,7 +87,7 @@ const NavBar = ({ onLoginClick, onSignUpClick }: NavBarProps) => {
 
                         )}
                     />
-                    <span className="text-brand-dark font-bold text-xl">DailyDish</span>
+                    <BrandName className="text-xl" />
                 </div>
 
                 {/* Desktop Menu */}

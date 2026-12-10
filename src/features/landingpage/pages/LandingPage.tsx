@@ -13,8 +13,8 @@ import { usePageSEO } from '../../../shared/hooks/usePageSEO';
 const LANDING_JSON_LD = {
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
-  name: 'DailyDish',
-  url: 'https://example.com/',
+  name: 'MyDishWizard',
+  url: 'https://mydishwizard.com/',
   applicationCategory: 'LifestyleApplication',
   operatingSystem: 'Web',
   description:
@@ -23,11 +23,11 @@ const LANDING_JSON_LD = {
 
 function LandingPage() {
   usePageSEO({
-    title: 'DailyDish — Recipe Generator by Ingredients & Meal Plan',
+    title: 'MyDishWizard — Recipe Generator by Ingredients & Meal Plan',
     description:
-      'Turn your kitchen ingredients into delicious homemade meals. DailyDish creates custom recipes, tracks nutrition per serving, and plans weekly meals.',
+      'Turn your kitchen ingredients into delicious homemade meals. MyDishWizard creates custom recipes, tracks nutrition per serving, and plans weekly meals.',
     keywords:
-      'recipe generator by ingredients, what to cook with what I have, smart kitchen assistant, pantry recipe maker, personalized meal planner online, DailyDish',
+      'recipe generator by ingredients, what to cook with what I have, smart kitchen assistant, pantry recipe maker, personalized meal planner online, MyDishWizard',
     canonicalPath: '/',
     jsonLd: LANDING_JSON_LD,
   });

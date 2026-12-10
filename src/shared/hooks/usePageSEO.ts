@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const SITE_ORIGIN = 'https://example.com';
+const SITE_ORIGIN = 'https://mydishwizard.com';
 
 export interface PageSEOConfig {
   title: string;

@@ -12,11 +12,11 @@ import { usePageSEO } from '../../../shared/hooks/usePageSEO';
 
 function ExploreRecipes() {
   usePageSEO({
-    title: 'Explore Recipes — Easy Homemade Dishes & Quick Dinner Ideas | DailyDish',
+    title: 'Explore Recipes — Easy Homemade Dishes & Quick Dinner Ideas | MyDishWizard',
     description:
       'Discover easy homemade recipes across Indian-Sub, Oriental, European, and Mediterranean cuisines crafted from everyday kitchen ingredients.',
     keywords:
-      'easy homemade recipes, quick dinner ideas by ingredients, healthy Indian and European recipes, 30 minute meals, DailyDish explore recipes',
+      'easy homemade recipes, quick dinner ideas by ingredients, healthy Indian and European recipes, 30 minute meals, MyDishWizard explore recipes',
     canonicalPath: '/explore-recipes',
   });
 
@@ -124,7 +124,7 @@ function ExploreRecipes() {
                 Mind Blowing <span className="text-brand-accent">Recipes</span> Await
               </h1>
               <p className="text-xl md:text-2xl text-brand-dark/80 mb-12 max-w-4xl mx-auto font-medium">
-                DailyDish uses advanced AI to transform your unique combination of ingredients into chef-quality culinary experiences.
+                MyDishWizard uses advanced AI to transform your unique combination of ingredients into chef-quality culinary experiences.
               </p>
               <button
                 className="bg-brand-dark text-white px-12 py-5 rounded-full text-xl font-bold hover:bg-brand-accent transition-all duration-300 shadow-xl hover:shadow-2xl transform hover:scale-105 cursor-pointer flex items-center gap-3 mx-auto"
@@ -271,14 +271,14 @@ function ExploreRecipes() {
                 </div>
 
                 <p className="text-xl text-brand-dark/70 mb-12 max-w-xl mx-auto font-medium leading-relaxed">
-                  Join our community of 50k+ food lovers and start your culinary adventure with DailyDish today.
+                  Join our community of 50k+ food lovers and start your culinary adventure with MyDishWizard today.
                 </p>
 
                 <button
                   className="bg-brand-accent text-white px-14 py-6 rounded-full text-2xl font-black hover:scale-105 transition-all shadow-xl shadow-brand-accent/30 cursor-pointer active:scale-95"
                   onClick={() => isLoggedIn ? navigate('/recipe-configuration-chat') : openSignUpModal()}
                 >
-                  {isLoggedIn ? 'Go to Your Kitchen' : 'Join DailyDish For Free'}
+                  {isLoggedIn ? 'Go to Your Kitchen' : 'Join MyDishWizard For Free'}
                 </button>
 
 

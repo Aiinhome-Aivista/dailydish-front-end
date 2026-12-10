@@ -3,6 +3,7 @@ import { Mail, Lock, User, Eye, EyeOff, X, CheckCircle2, AlertCircle, Loader2 } 
 import { useNavigate } from 'react-router-dom';
 import GoogleAuthButton from '../components/GoogleAuthButton';
 import logo from '../../../assets/icons/Recipe logo.svg';
+import BrandName from '../../../components/common/BrandName';
 import { authService } from '../api/authService';
 import { useAuth } from '../hooks/useAuth';
 import { useToast } from '../../../shared/context/ToastContext';
@@ -150,7 +151,9 @@ function SignUpModal({ isOpen, onClose, onSwitchToLogin }: SignUpModalProps) {
         {/* Header */}
         <div className='text-center'>
           <img src={logo} alt="Logo" className="w-14 h-14 mx-auto mb-2" />
-          <h1 className='text-white text-2xl font-bold mb-1'>DailyDish</h1>
+          <h1 className='text-white text-2xl font-bold mb-1'>
+            <BrandName variant="dark" />
+          </h1>
           <p className='text-white/70 text-sm'>Everyday ingredients. Everyday magic</p>
         </div>
 

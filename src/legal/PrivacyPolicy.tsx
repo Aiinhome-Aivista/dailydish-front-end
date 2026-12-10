@@ -9,10 +9,10 @@ import { usePageSEO } from '../shared/hooks/usePageSEO';
 
 const PrivacyPolicy = () => {
     usePageSEO({
-        title: 'Privacy Policy — Data & Security | DailyDish',
+        title: 'Privacy Policy — Data & Security | MyDishWizard',
         description:
-            'Read how DailyDish collects, uses, and protects your personal information, saved recipes, and meal planning data.',
-        keywords: 'DailyDish privacy policy, recipe app data security',
+            'Read how MyDishWizard collects, uses, and protects your personal information, saved recipes, and meal planning data.',
+        keywords: 'MyDishWizard privacy policy, recipe app data security',
         canonicalPath: '/privacy-policy',
     });
 
@@ -87,7 +87,7 @@ const PrivacyPolicy = () => {
                             Privacy <span className="italic text-brand-accent">Policy</span>
                         </h1>
                         <p className="text-lg text-brand-dark/80 max-w-2xl mx-auto leading-relaxed">
-                            At DailyDish, we are committed to protecting your personal information and your right to privacy in the kitchen and beyond.
+                            At MyDishWizard, we are committed to protecting your personal information and your right to privacy in the kitchen and beyond.
                         </p>
 
                     </div>

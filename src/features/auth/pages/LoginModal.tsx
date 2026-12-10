@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Mail, Lock, Eye, EyeOff, X, RefreshCw, ArrowLeft, KeyRound } from 'lucide-react';
 import GoogleAuthButton from '../components/GoogleAuthButton';
 import logo from '../../../assets/icons/Recipe logo.svg';
+import BrandName from '../../../components/common/BrandName';
 import { useAuth } from '../hooks/useAuth';
 import { useToast } from '../../../shared/context/ToastContext';
 
@@ -239,7 +240,7 @@ function LoginModal({ isOpen, onClose, onSwitchToSignUp }: LoginModalProps) {
         <div className='text-center'>
           <img src={logo} alt="Logo" className="w-14 h-14 mx-auto mb-2" />
           <h1 className='text-white text-2xl font-bold mb-1'>
-            {mode === 'login' ? 'DailyDish' : 'Reset Password'}
+            {mode === 'login' ? <BrandName variant="dark" /> : 'Reset Password'}
           </h1>
           <p className='text-white/70 text-sm'>
             {mode === 'login'

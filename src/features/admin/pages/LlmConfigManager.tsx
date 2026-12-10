@@ -387,7 +387,7 @@ const LlmConfigManager: React.FC = () => {
                             <Cpu className="w-10 h-10 text-brand-dark/30 mx-auto mb-3" />
                             <h3 className="text-base font-semibold text-brand-dark">No LLM Providers Configured Yet</h3>
                             <p className="text-sm text-brand-dark/60 mt-1 mb-4">
-                                Add your first LLM provider (Gemini, Ollama, OpenAI, Groq, Claude, etc.) to manage AI dynamically. Until then, DailyDish falls back to .env.
+                                Add your first LLM provider (Gemini, Ollama, OpenAI, Groq, Claude, etc.) to manage AI dynamically. Until then, MyDishWizard falls back to .env.
                             </p>
                             <button
                                 onClick={openAddModal}

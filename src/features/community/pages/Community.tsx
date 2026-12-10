@@ -16,9 +16,9 @@ import foodVideo from '../../../assets/videos/foodvideo.mp4';
 
 const Community = () => {
     usePageSEO({
-        title: 'Community Kitchen Stories & Homemade Recipes | DailyDish',
+        title: 'Community Kitchen Stories & Homemade Recipes | MyDishWizard',
         description:
-            'Explore real homemade dishes, taste ratings, and cooking stories shared by home cooks in the DailyDish community.',
+            'Explore real homemade dishes, taste ratings, and cooking stories shared by home cooks in the MyDishWizard community.',
         keywords:
             'home cook recipe community, share homemade dish stories, cooking reviews and kitchen stories, real user dish photos',
         canonicalPath: '/blog',
@@ -136,7 +136,7 @@ const Community = () => {
                             animate={{ opacity: 1, y: 0 }}
                             className="text-4xl md:text-5xl font-bold mb-4 tracking-tight"
                         >
-                            A Global <span className="text-brand-accent">Community</span> of <span className="text-brand-accent italic">dailydish</span>
+                            A Global <span className="text-brand-accent">Community</span> of <span className="text-brand-accent italic">mydishwizard</span>
                         </motion.h1>
                         <motion.p
                             initial={{ opacity: 0, y: 20 }}
