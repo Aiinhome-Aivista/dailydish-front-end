@@ -1,0 +1,23 @@
+# MyDishWizard
+
+> Turn your kitchen ingredients into custom homemade recipes, track nutrition per serving, and plan weekly meals with Dr. Foodie.
+
+## Public Pages
+- [Home](https://mydishwizard.com/): Ingredient-based recipe generator and Dr. Foodie assistant
+- [Explore Recipes](https://mydishwizard.com/explore-recipes): Browse homemade dishes across cuisines
+- [How It Works](https://mydishwizard.com/How-it-Works): Step-by-step guide to creating custom recipes
+- [Nutritional Scoring](https://mydishwizard.com/nutritional-scoring): Per-serving calories, macros, and family suitability
+- [Dr. Foodie Personalization](https://mydishwizard.com/ai-personalization): Personalized cuisine and spice preferences
+- [Speed & Efficiency](https://mydishwizard.com/speed-efficiency): Quick meal ideas from fridge ingredients
+- [Community](https://mydishwizard.com/blog): Homemade dish stories and taste ratings
+- [Help Center](https://mydishwizard.com/help-center): FAQs and getting started
+- [FAQ](https://mydishwizard.com/faq): Frequently asked questions
+- [About Us](https://mydishwizard.com/about-us): Our mission and smart kitchen story
+- [Contact Us](https://mydishwizard.com/contact-us): Support and feedback
+- [Privacy Policy](https://mydishwizard.com/privacy-policy): Data and privacy policy
+- [Terms of Service](https://mydishwizard.com/terms-of-service): Usage terms and guidelines
+- [Disclaimer](https://mydishwizard.com/disclaimer): Nutritional and culinary disclaimer
+
+## Sitemaps
+- https://mydishwizard.com/sitemap.xml
+- https://mydishwizard.com/sitemap-blog.xml

@@ -154,15 +154,29 @@ const Community = () => {
                             transition={{ delay: 0.4 }}
                             className="max-w-2xl mx-auto"
                         >
-                            <div className="flex items-center bg-white/10 backdrop-blur-md border border-white/20 rounded-xl h-14 px-8 group focus-within:bg-white/20 transition-all shadow-2xl">
-                                <Search size={24} className="text-white/60 group-focus-within:text-white transition-colors" />
+                            <div className="flex items-center bg-white/10 backdrop-blur-md border border-white/20 rounded-xl h-14 px-5 md:px-8 group focus-within:bg-white/20 transition-all shadow-2xl">
+                                <Search size={22} className="text-white/60 group-focus-within:text-white transition-colors shrink-0" />
                                 <input
                                     type="text"
                                     placeholder="Search for recipes, chefs, or flavors..."
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
-                                    className="bg-transparent border-none text-xl text-white placeholder:text-white/40 focus:outline-none w-full ml-4"
+                                    onKeyDown={(e) => {
+                                        if (e.key === 'Enter') {
+                                            document.getElementById('community-feed')?.scrollIntoView({ behavior: 'smooth' });
+                                        }
+                                    }}
+                                    className="bg-transparent border-none text-base md:text-xl text-white placeholder:text-white/40 focus:outline-none w-full ml-3 md:ml-4"
                                 />
+                                {searchQuery && (
+                                    <button
+                                        type="button"
+                                        onClick={() => document.getElementById('community-feed')?.scrollIntoView({ behavior: 'smooth' })}
+                                        className="ml-2 px-3 py-1 rounded-lg bg-brand-accent text-white text-xs font-bold shrink-0 cursor-pointer hover:bg-brand-primary transition-colors"
+                                    >
+                                        View
+                                    </button>
+                                )}
                             </div>
                         </motion.div>
                     </div>
@@ -290,7 +304,7 @@ const Community = () => {
 
 
 
-                    <div className="max-w-7xl mx-auto px-6 py-32 border-t border-brand-accent/5 bg-brand-beige">
+                    <div id="community-feed" className="max-w-7xl mx-auto px-6 py-16 md:py-24 border-t border-brand-accent/5 bg-brand-beige">
 
                         <div className="mb-20 text-center max-w-3xl mx-auto">
                             <motion.h2

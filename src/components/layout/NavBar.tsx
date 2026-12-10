@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, ArrowLeft } from 'lucide-react';
 import cookerIcon from '../../assets/cooker.svg';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -12,11 +12,12 @@ import BrandName from '../common/BrandName';
 interface NavBarProps {
     onLoginClick?: () => void;
     onSignUpClick?: () => void;
-
+    showBackButton?: boolean;
+    onBackClick?: () => void;
 }
 
 
-const NavBar = ({ onLoginClick, onSignUpClick }: NavBarProps) => {
+const NavBar = ({ onLoginClick, onSignUpClick, showBackButton, onBackClick }: NavBarProps) => {
     const [isOpen, setIsOpen] = useState(false);
     const [isTransitioning, setIsTransitioning] = useState(false);
     const [transitionDirection, setTransitionDirection] = useState<'top' | 'bottom'>('bottom');
@@ -68,8 +69,19 @@ const NavBar = ({ onLoginClick, onSignUpClick }: NavBarProps) => {
         <>
             <PageTransitionOverlay isTransitioning={isTransitioning} direction={transitionDirection} />
             <nav className="w-full py-3 px-5 md:px-12 flex justify-between items-center bg-[#FFFBF5]/85 backdrop-blur-md border-b border-[#E85D04]/10 z-50 sticky top-0 shadow-sm">
-                {/* Logo */}
-                <div className="flex items-center gap-2 cursor-pointer" onClick={handleLogoClick}>
+                {/* Logo & Optional Back Button */}
+                <div className="flex items-center gap-2">
+                    {showBackButton && (
+                        <button
+                            type="button"
+                            onClick={onBackClick || handleLogoClick}
+                            aria-label="Go back"
+                            className="p-1.5 -ml-1.5 rounded-full text-brand-dark hover:bg-[#FFF0E5] hover:text-[#E85D04] transition-colors cursor-pointer"
+                        >
+                            <ArrowLeft size={18} />
+                        </button>
+                    )}
+                    <div className="flex items-center gap-2 cursor-pointer" onClick={handleLogoClick}>
                     <LogoLoop
                         items={[cookerIcon]}
                         speed={0}
@@ -88,6 +100,7 @@ const NavBar = ({ onLoginClick, onSignUpClick }: NavBarProps) => {
                         )}
                     />
                     <BrandName className="text-xl" />
+                    </div>
                 </div>
 
                 {/* Desktop Menu */}

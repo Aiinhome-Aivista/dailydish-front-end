@@ -92,7 +92,7 @@ const SplashScreen = () => {
 
         {/* Footer */}
         <p className="absolute bottom-6 text-xs text-[#F3E5D8] opacity-30 animate-pulse">
-          ©2026 AiInhome Technologies Pvt. Ltd. All rights reserved
+          @2026 MyDishWizard Inc. All rights reserved
         </p>
       </div>
 

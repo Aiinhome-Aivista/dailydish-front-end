@@ -5,6 +5,7 @@ import LandingFooter from '../../../components/layout/Footer';
 import PageTransitionOverlay from '../../../animations/pages/PageTransitionOverlay';
 import { motion } from 'framer-motion';
 import { usePageSEO } from '../../../shared/hooks/usePageSEO';
+import { Target, ShieldAlert, Zap, BarChart3, RefreshCw, Users, Clock, Leaf, Sparkles, Lock, Settings, Brain } from 'lucide-react';
 
 const ChefPersonalization = () => {
   usePageSEO({
@@ -100,8 +101,8 @@ const ChefPersonalization = () => {
           <h2 className="text-3xl font-bold text-brand-dark mb-8 text-center">Dr. Foodie-Powered Features</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1]  rounded-2xl p-6 shadow-lg">
-              <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
-                <span className="text-2xl">🎯</span>
+              <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4 text-blue-600">
+                <Target className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-semibold  mb-3">Flavor Profile Analysis</h3>
               <p className=" text-sm">
@@ -111,8 +112,8 @@ const ChefPersonalization = () => {
             </div>
 
             <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1]  rounded-2xl p-6 shadow-lg">
-              <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
-                <span className="text-2xl">🚫</span>
+              <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4 text-emerald-600">
+                <ShieldAlert className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-semibold t mb-3">Smart Allergen Detection</h3>
               <p className=" text-sm">
@@ -122,8 +123,8 @@ const ChefPersonalization = () => {
             </div>
 
             <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1]  rounded-2xl p-6 shadow-lg">
-              <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
-                <span className="text-2xl">⚡</span>
+              <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4 text-purple-600">
+                <Zap className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-semibold  mb-3">Cooking Skill Adaptation</h3>
               <p className=" text-sm">
@@ -133,8 +134,8 @@ const ChefPersonalization = () => {
             </div>
 
             <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1]  rounded-2xl p-6 shadow-lg">
-              <div className="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mb-4">
-                <span className="text-2xl">📊</span>
+              <div className="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mb-4 text-amber-600">
+                <BarChart3 className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-semibold  mb-3">Nutritional Intelligence</h3>
               <p className=" text-sm">
@@ -144,8 +145,8 @@ const ChefPersonalization = () => {
             </div>
 
             <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1]  rounded-2xl p-6 shadow-lg">
-              <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
-                <span className="text-2xl">🔄</span>
+              <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4 text-red-500">
+                <RefreshCw className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-semibold  mb-3">Seasonal Adaptation</h3>
               <p className=" text-sm">
@@ -155,8 +156,8 @@ const ChefPersonalization = () => {
             </div>
 
             <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1]  rounded-2xl p-6 shadow-lg">
-              <div className="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center mb-4">
-                <span className="text-2xl">👥</span>
+              <div className="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center mb-4 text-indigo-600">
+                <Users className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-semibold  mb-3">Family & Group Cooking</h3>
               <p className=" text-sm">
@@ -231,28 +232,28 @@ const ChefPersonalization = () => {
           <h2 className="text-3xl font-bold text-brand-dark mb-8 text-center">Why Dr. Foodie Personalization Matters</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1]  rounded-2xl p-6 shadow-lg">
-              <h3 className="text-xl font-semibold  mb-4">🎯 Reduced Food Waste</h3>
+              <h3 className="text-xl font-semibold mb-4 flex items-center gap-2"><Target className="w-5 h-5 text-brand-primary" /> Reduced Food Waste</h3>
               <p className=" text-sm">
                 By suggesting recipes you'll actually enjoy and finish, you waste less food
                 and save money on groceries.
               </p>
             </div>
             <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1]  rounded-2xl p-6 shadow-lg">
-              <h3 className="text-xl font-semibold  mb-4">⏰ Time Savings</h3>
+              <h3 className="text-xl font-semibold mb-4 flex items-center gap-2"><Clock className="w-5 h-5 text-brand-primary" /> Time Savings</h3>
               <p className=" text-sm">
                 Skip the endless scrolling through irrelevant recipes. Get instant suggestions
                 that match your preferences and schedule.
               </p>
             </div>
             <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1]  rounded-2xl p-6 shadow-lg">
-              <h3 className="text-xl font-semibold  mb-4">🌱 Healthier Eating</h3>
+              <h3 className="text-xl font-semibold mb-4 flex items-center gap-2"><Leaf className="w-5 h-5 text-brand-primary" /> Healthier Eating</h3>
               <p className=" text-sm">
                 The Dr. Foodie considers your nutritional goals while respecting your taste preferences,
                 making healthy eating enjoyable.
               </p>
             </div>
             <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1]  rounded-2xl p-6 shadow-lg">
-              <h3 className="text-xl font-semibold  mb-4">✨ Culinary Discovery</h3>
+              <h3 className="text-xl font-semibold mb-4 flex items-center gap-2"><Sparkles className="w-5 h-5 text-brand-primary" /> Culinary Discovery</h3>
               <p className=" text-sm">
                 Gradually introduces new ingredients and flavors that complement your existing
                 preferences, expanding your culinary horizons.
@@ -267,8 +268,8 @@ const ChefPersonalization = () => {
             <h2 className="text-3xl font-bold text-brand-dark mb-6 text-center">Your Data, Your Control</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="text-center">
-                <div className="w-16 h-16 bg-brand-primary rounded-full flex items-center justify-center mx-auto mb-4">
-                  <span className="text-2xl text-white">🔒</span>
+                <div className="w-16 h-16 bg-brand-primary rounded-full flex items-center justify-center mx-auto mb-4 text-white">
+                  <Lock className="w-7 h-7" />
                 </div>
                 <h3 className="text-lg font-semibold text-brand-dark mb-2">Secure & Private</h3>
                 <p className="text-brand-dark text-sm">
@@ -277,8 +278,8 @@ const ChefPersonalization = () => {
                 </p>
               </div>
               <div className="text-center">
-                <div className="w-16 h-16 bg-brand-primary rounded-full flex items-center justify-center mx-auto mb-4">
-                  <span className="text-2xl text-white">⚙️</span>
+                <div className="w-16 h-16 bg-brand-primary rounded-full flex items-center justify-center mx-auto mb-4 text-white">
+                  <Settings className="w-7 h-7" />
                 </div>
                 <h3 className="text-lg font-semibold text-brand-dark mb-2">Full Control</h3>
                 <p className="text-brand-dark text-sm">
@@ -287,8 +288,8 @@ const ChefPersonalization = () => {
                 </p>
               </div>
               <div className="text-center">
-                <div className="w-16 h-16 bg-brand-primary rounded-full flex items-center justify-center mx-auto mb-4">
-                  <span className="text-2xl text-white">🧠</span>
+                <div className="w-16 h-16 bg-brand-primary rounded-full flex items-center justify-center mx-auto mb-4 text-white">
+                  <Brain className="w-7 h-7" />
                 </div>
                 <h3 className="text-lg font-semibold text-brand-dark mb-2">Smart Learning</h3>
                 <p className="text-brand-dark text-sm">

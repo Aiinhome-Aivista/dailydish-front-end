@@ -7,7 +7,7 @@ import LoginModal from '../../auth/pages/LoginModal';
 import SignUpModal from '../../auth/pages/SignUpModal';
 import { useAuth } from '../../auth/hooks/useAuth';
 import AnimatedChef from '../../../assets/animated_chef-removebg-preview.png';
-import { Utensils, Globe, Leaf, ChefHat, Sparkles, Flame, Timer, Package } from 'lucide-react';
+import { Utensils, Globe, Leaf, ChefHat, Sparkles, Flame, Timer, Package, Wheat, Dumbbell, Salad, Clock } from 'lucide-react';
 import { usePageSEO } from '../../../shared/hooks/usePageSEO';
 
 function ExploreRecipes() {
@@ -52,10 +52,10 @@ function ExploreRecipes() {
   ];
 
   const lifestyles = [
-    { name: 'Vegan', desc: 'Plant-based deliciousness without compromise.', icon: '🌿' },
-    { name: 'Keto', desc: 'Low carb, high energy meals for your goals.', icon: '🥑' },
-    { name: 'Gluten-Free', desc: 'Flavor-first recipes for gluten sensitivity.', icon: '🌾' },
-    { name: 'High Protein', desc: 'Fuel your muscles with protein-packed meals.', icon: '💪' },
+    { name: 'Vegan', desc: 'Plant-based deliciousness without compromise.', icon: <Leaf className="w-7 h-7 text-brand-accent" /> },
+    { name: 'Keto', desc: 'Low carb, high energy meals for your goals.', icon: <Flame className="w-7 h-7 text-brand-accent" /> },
+    { name: 'Gluten-Free', desc: 'Flavor-first recipes for gluten sensitivity.', icon: <Wheat className="w-7 h-7 text-brand-accent" /> },
+    { name: 'High Protein', desc: 'Fuel your muscles with protein-packed meals.', icon: <Dumbbell className="w-7 h-7 text-brand-accent" /> },
   ];
 
   const collections = [
@@ -139,12 +139,12 @@ function ExploreRecipes() {
           <section className="py-12 px-6 w-full max-w-7xl">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 px-4">
               {[
-                { title: 'Spicy Delights', icon: '🌶️', desc: 'Ignite your taste buds' },
-                { title: 'Healthy Options', icon: '🥗', desc: 'Nutritious & flavorful' },
-                { title: 'Quick & Easy', icon: '⏱️', desc: 'Meals in under 30 mins' },
+                { title: 'Spicy Delights', icon: <Flame className="w-11 h-11 text-brand-primary" />, desc: 'Ignite your taste buds' },
+                { title: 'Healthy Options', icon: <Salad className="w-11 h-11 text-brand-primary" />, desc: 'Nutritious & flavorful' },
+                { title: 'Quick & Easy', icon: <Clock className="w-11 h-11 text-brand-primary" />, desc: 'Meals in under 30 mins' },
               ].map((cat, i) => (
                 <div key={i} className="bg-[#231915B2] backdrop-blur-2xl text-white rounded-[2.5rem] p-8 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 cursor-pointer border border-white/10 group text-left">
-                  <div className="text-5xl mb-6 group-hover:scale-110 transition-transform">{cat.icon}</div>
+                  <div className="mb-6 group-hover:scale-110 transition-transform inline-flex">{cat.icon}</div>
                   <h3 className="text-2xl font-bold mb-2">{cat.title}</h3>
                   <p className="text-white/70 text-sm font-medium">{cat.desc}</p>
                 </div>

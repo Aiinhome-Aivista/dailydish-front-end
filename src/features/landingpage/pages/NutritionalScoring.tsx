@@ -6,6 +6,7 @@ import Carousel from '../components/Carousel';
 import PageTransitionOverlay from '../../../animations/pages/PageTransitionOverlay';
 import { motion } from 'framer-motion';
 import { usePageSEO } from '../../../shared/hooks/usePageSEO';
+import { Beef, Wheat, Droplets, Salad, Pill } from 'lucide-react';
 
 const NutritionalScoring = () => {
   usePageSEO({
@@ -93,8 +94,8 @@ const NutritionalScoring = () => {
             <h2 className="text-3xl font-bold text-brand-dark mb-8 text-center">Macro-Nutrient Breakdown</h2>
             <Carousel>
               <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6 text-center h-full">
-                <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <span className="text-2xl">🥩</span>
+                <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4 text-blue-600">
+                  <Beef className="w-7 h-7" />
                 </div>
                 <h3 className="text-xl font-semibold mb-3">Proteins</h3>
                 <p className=" mb-4 text-sm">
@@ -107,8 +108,8 @@ const NutritionalScoring = () => {
               </div>
 
               <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg  p-6 text-center h-full">
-                <div className="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <span className="text-2xl">🍞</span>
+                <div className="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4 text-amber-600">
+                  <Wheat className="w-7 h-7" />
                 </div>
                 <h3 className="text-xl font-semibold  mb-3">Carbohydrates</h3>
                 <p className=" mb-4 text-sm">
@@ -121,8 +122,8 @@ const NutritionalScoring = () => {
               </div>
 
               <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6 text-center h-full">
-                <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <span className="text-2xl">🧈</span>
+                <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4 text-red-500">
+                  <Droplets className="w-7 h-7" />
                 </div>
                 <h3 className="text-xl font-semibold  mb-3">Fats</h3>
                 <p className=" mb-4 text-sm">
@@ -135,8 +136,8 @@ const NutritionalScoring = () => {
               </div>
 
               <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6 text-center h-full">
-                <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <span className="text-2xl">🥦</span>
+                <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4 text-emerald-600">
+                  <Salad className="w-7 h-7" />
                 </div>
                 <h3 className="text-xl font-semibold  mb-3">Fiber</h3>
                 <p className=" mb-4 text-sm">
@@ -149,8 +150,8 @@ const NutritionalScoring = () => {
               </div>
 
               <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6 text-center h-full">
-                <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <span className="text-2xl">💊</span>
+                <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4 text-purple-600">
+                  <Pill className="w-7 h-7" />
                 </div>
                 <h3 className="text-xl font-semibold mb-3">Micronutrients</h3>
                 <p className=" mb-4 text-sm">

@@ -5,6 +5,7 @@ import LandingFooter from "../../../components/layout/Footer";
 import PageTransitionOverlay from '../../../animations/pages/PageTransitionOverlay';
 import { motion } from 'framer-motion';
 import { usePageSEO } from '../../../shared/hooks/usePageSEO';
+import { Zap, Clock, RefreshCw, Smartphone, Flame, Snowflake, ShoppingCart, ClipboardList, Search, CalendarDays } from 'lucide-react';
 
 const SpeedEfficiency = () => {
   usePageSEO({
@@ -54,8 +55,8 @@ const SpeedEfficiency = () => {
           <section className="mb-16">
             <div className="bg-gradient-to-r from-[#E85D04] to-[#F48C06] rounded-2xl p-8 text-white shadow-lg">
               <div className="text-center mb-8">
-                <div className="inline-flex items-center justify-center w-20 h-20 bg-white rounded-full mb-4 shadow-md">
-                  <span className="text-3xl ">⚡</span>
+                <div className="inline-flex items-center justify-center w-20 h-20 bg-white rounded-full mb-4 shadow-md text-[#E85D04]">
+                  <Zap className="w-9 h-9" />
                 </div>
                 <h2 className="text-3xl font-bold mb-4 text-white">Lightning-Fast Recipe Discovery</h2>
                 <p className="text-lg text-white/95 max-w-2xl mx-auto">
@@ -85,8 +86,8 @@ const SpeedEfficiency = () => {
             <h2 className="text-3xl font-bold text-brand-dark mb-8 text-center">Smart Time Optimization</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6">
-                <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
-                  <span className="text-2xl">⏱️</span>
+                <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4 text-blue-600">
+                  <Clock className="w-6 h-6" />
                 </div>
                 <h3 className="text-lg font-semibold  mb-3">Time-Based Filtering</h3>
                 <p className=" text-sm">
@@ -96,8 +97,8 @@ const SpeedEfficiency = () => {
               </div>
 
               <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6">
-                <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
-                  <span className="text-2xl">🔄</span>
+                <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4 text-emerald-600">
+                  <RefreshCw className="w-6 h-6" />
                 </div>
                 <h3 className="text-lg font-semibold  mb-3">Parallel Cooking</h3>
                 <p className=" text-sm">
@@ -107,8 +108,8 @@ const SpeedEfficiency = () => {
               </div>
 
               <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6">
-                <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
-                  <span className="text-2xl">📱</span>
+                <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4 text-purple-600">
+                  <Smartphone className="w-6 h-6" />
                 </div>
                 <h3 className="text-lg font-semibold  mb-3">Voice-Activated Cooking</h3>
                 <p className=" text-sm">
@@ -118,8 +119,8 @@ const SpeedEfficiency = () => {
               </div>
 
               <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6">
-                <div className="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mb-4">
-                  <span className="text-2xl">🔥</span>
+                <div className="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mb-4 text-amber-600">
+                  <Flame className="w-6 h-6" />
                 </div>
                 <h3 className="text-lg font-semibold  mb-3">One-Pot Meals</h3>
                 <p className=" text-sm">
@@ -129,8 +130,8 @@ const SpeedEfficiency = () => {
               </div>
 
               <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6">
-                <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
-                  <span className="text-2xl">🧊</span>
+                <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4 text-sky-600">
+                  <Snowflake className="w-6 h-6" />
                 </div>
                 <h3 className="text-lg font-semibold  mb-3">Make-Ahead Prep</h3>
                 <p className=" text-sm">
@@ -140,8 +141,8 @@ const SpeedEfficiency = () => {
               </div>
 
               <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6">
-                <div className="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center mb-4">
-                  <span className="text-2xl">⚡</span>
+                <div className="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center mb-4 text-indigo-600">
+                  <Zap className="w-6 h-6" />
                 </div>
                 <h3 className="text-lg font-semibold  mb-3">Express Mode</h3>
                 <p className=" text-sm">
@@ -212,7 +213,7 @@ const SpeedEfficiency = () => {
             <h2 className="text-3xl font-bold text-brand-dark mb-8 text-center">Kitchen Efficiency Tools</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6">
-                <h3 className="text-xl font-semibold  mb-4">🛒 Smart Shopping Lists</h3>
+                <h3 className="text-xl font-semibold mb-4 flex items-center gap-2"><ShoppingCart className="w-5 h-5 text-brand-primary" /> Smart Shopping Lists</h3>
                 <p className=" mb-4">
                   Automatically generated shopping lists with quantities optimized for your recipes.
                   Never buy too much or too little again.
@@ -224,7 +225,7 @@ const SpeedEfficiency = () => {
                 </div>
               </div>
               <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6">
-                <h3 className="text-xl font-semibold  mb-4">📋 Step-by-Step Timers</h3>
+                <h3 className="text-xl font-semibold mb-4 flex items-center gap-2"><ClipboardList className="w-5 h-5 text-brand-primary" /> Step-by-Step Timers</h3>
                 <p className=" mb-4">
                   Built-in timers for each cooking step with notifications and progress tracking.
                   Never overcook or burn your food.
@@ -236,7 +237,7 @@ const SpeedEfficiency = () => {
                 </div>
               </div>
               <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6">
-                <h3 className="text-xl font-semibold  mb-4">🔍 Pantry Inventory</h3>
+                <h3 className="text-xl font-semibold mb-4 flex items-center gap-2"><Search className="w-5 h-5 text-brand-primary" /> Pantry Inventory</h3>
                 <p className=" mb-4">
                   Track what you have on hand and get recipes that use your existing ingredients first.
                   Maximize your current stock.
@@ -248,7 +249,7 @@ const SpeedEfficiency = () => {
                 </div>
               </div>
               <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1] rounded-2xl shadow-lg p-6">
-                <h3 className="text-xl font-semibold  mb-4">📊 Meal Planning Calendar</h3>
+                <h3 className="text-xl font-semibold mb-4 flex items-center gap-2"><CalendarDays className="w-5 h-5 text-brand-primary" /> Meal Planning Calendar</h3>
                 <p className=" mb-4">
                   Plan your week in advance with drag-and-drop meal scheduling.
                   Prepare efficiently for the entire week.

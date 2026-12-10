@@ -108,6 +108,38 @@ const ROUTE_SEO = [
     keywords: 'MyDishWizard privacy policy, recipe app data security',
     h1: 'MyDishWizard Privacy Policy',
   },
+  {
+    path: '/disclaimer',
+    title: 'Disclaimer — Nutrition & Recipe Guidance | MyDishWizard',
+    description:
+      'Read the MyDishWizard disclaimer regarding recipe suggestions, nutritional estimates, allergen awareness, and general culinary information.',
+    keywords: 'MyDishWizard disclaimer, recipe nutrition disclaimer, food allergy notice',
+    h1: 'MyDishWizard Disclaimer',
+  },
+  {
+    path: '/terms-of-service',
+    title: 'Terms of Service — Usage & Guidelines | MyDishWizard',
+    description:
+      'Review the MyDishWizard Terms of Service covering account usage, recipe generation, community sharing guidelines, and service terms.',
+    keywords: 'MyDishWizard terms of service, terms and conditions, recipe platform rules',
+    h1: 'MyDishWizard Terms of Service',
+  },
+  {
+    path: '/about-us',
+    title: 'About Us — Our Kitchen Mission | MyDishWizard',
+    description:
+      'Learn about MyDishWizard, our mission to reduce food waste, and how Dr. Foodie helps home cooks turn everyday ingredients into nutritious meals.',
+    keywords: 'about MyDishWizard, smart kitchen mission, reduce food waste cooking app',
+    h1: 'About MyDishWizard',
+  },
+  {
+    path: '/faq',
+    title: 'FAQ & Help Center — Common Questions | MyDishWizard',
+    description:
+      'Find answers to frequently asked questions about MyDishWizard recipe generation, Dr. Foodie assistant, meal planning, and account settings.',
+    keywords: 'MyDishWizard FAQ, recipe generator questions, kitchen planner help',
+    h1: 'MyDishWizard FAQ & Help Center',
+  },
 ];
 
 const escapeHtml = (str) =>
@@ -185,8 +217,12 @@ const sitemapUrls = [
   { path: '/ai-personalization', changefreq: 'weekly', priority: '0.8' },
   { path: '/speed-efficiency', changefreq: 'weekly', priority: '0.8' },
   { path: '/help-center', changefreq: 'monthly', priority: '0.5' },
+  { path: '/faq', changefreq: 'monthly', priority: '0.5' },
+  { path: '/about-us', changefreq: 'monthly', priority: '0.5' },
   { path: '/contact-us', changefreq: 'monthly', priority: '0.5' },
   { path: '/privacy-policy', changefreq: 'monthly', priority: '0.4' },
+  { path: '/terms-of-service', changefreq: 'monthly', priority: '0.4' },
+  { path: '/disclaimer', changefreq: 'monthly', priority: '0.4' },
 ];
 
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls
@@ -206,8 +242,12 @@ Allow: /ai-personalization
 Allow: /speed-efficiency
 Allow: /blog
 Allow: /help-center
+Allow: /faq
+Allow: /about-us
 Allow: /contact-us
 Allow: /privacy-policy
+Allow: /terms-of-service
+Allow: /disclaimer
 
 Disallow: /admin
 Disallow: /recipe-configuration-chat

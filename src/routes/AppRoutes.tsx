@@ -3,18 +3,14 @@ import { Route, Routes, Navigate, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "../features/auth/hooks/useAuth";
 import AppLayout from "../components/layout/Applayout";
 import DailyDishLoader from "../components/feedback/DailyDishLoader";
-
-
+import LandingPage from "../features/landingpage/pages/LandingPage";
 
 // Lazy Load Pages
-// LandingPage loaded manually in SplashToLanding
 const RecipesPage = lazy(() => import('../features/landingpage/components/ExploreRecipes'));
-const LandingPage = lazy(() => import('../features/landingpage/pages/LandingPage'));
 const HowItWorks = lazy(() => import('../features/landingpage/components/HowItWorks'));
 const NutritionalScoring = lazy(() => import('../features/landingpage/pages/NutritionalScoring'));
 const AiPersonalization = lazy(() => import('../features/landingpage/pages/DoctorFoodiePersonalization'));
 const SpeedEfficiency = lazy(() => import('../features/landingpage/pages/SpeedEfficiency'));
-const SplashScreen = lazy(() => import('../features/splashscreen/pages/SplashScreen'));
 const RecipeConfigurationChat = lazy(() => import("../features/pantry/components/RecipeConfigurationChat"));
 const RecipeDetails = lazy(() => import("../features/pantry/components/RecipeDetails"));
 const AiCuratedMenu = lazy(() => import("../features/pantry/components/AiCuratedMenu"));
@@ -25,6 +21,9 @@ const Community = lazy(() => import("../features/community/pages/Community"));
 const CommunityPostDetails = lazy(() => import("../features/community/pages/CommunityPostDetails"));
 const ContactUs = lazy(() => import("../support/ContactUs"));
 const PrivacyPolicy = lazy(() => import("../legal/PrivacyPolicy"));
+const Disclaimer = lazy(() => import("../legal/Disclaimer"));
+const TermsOfService = lazy(() => import("../legal/TermsOfService"));
+const AboutUs = lazy(() => import("../support/AboutUs"));
 const HelpCenter = lazy(() => import("../support/HelpCenter"));
 const AdminLogin = lazy(() => import("../features/admin/pages/AdminLogin"));
 const AdminDashboard = lazy(() => import("../features/admin/pages/AdminDashboard"));
@@ -35,35 +34,7 @@ const ManageBlogPost = lazy(() => import("../features/community/pages/ManageBlog
 const AdminLayout = lazy(() => import("../features/admin/components/layout/AdminLayout"));
 
 
-const SplashToLanding = () => {
-  const location = useLocation();
-  const shouldSkipSplash = location.state?.skipSplash;
-  const [phase, setPhase] = useState<'splash' | 'landing'>(shouldSkipSplash ? 'landing' : 'splash');
-  const [LandingComponent, setLandingComponent] = useState<any>(null);
-
-  useEffect(() => {
-    if (shouldSkipSplash) return;
-
-    // Preload LandingPage + Minimum Wait (3s total)
-    Promise.all([
-      new Promise(resolve => setTimeout(resolve, 3000)),
-      import('../features/landingpage/pages/LandingPage')
-    ])
-      .then(([_, module]) => {
-        setLandingComponent(() => module.default);
-        setPhase('landing');
-      })
-      .catch(err => {
-        console.error("Failed to load LandingPage", err);
-      });
-  }, [shouldSkipSplash]);
-
-  if (shouldSkipSplash) return <LandingPage />;
-  if (phase === 'splash') return <SplashScreen />;
-  if (phase === 'landing' && LandingComponent) return <LandingComponent />;
-
-  return <DailyDishLoader />;
-};
+const SplashToLanding = () => <LandingPage />;
 
 // Route Guards
 const PrivateRoute = () => {
@@ -131,6 +102,10 @@ function AppRoutes() {
         <Route path="speed-efficiency" element={<SpeedEfficiency />} />
         <Route path="contact-us" element={<ContactUs />} />
         <Route path="privacy-policy" element={<PrivacyPolicy />} />
+        <Route path="disclaimer" element={<Disclaimer />} />
+        <Route path="terms-of-service" element={<TermsOfService />} />
+        <Route path="about-us" element={<AboutUs />} />
+        <Route path="faq" element={<HelpCenter />} />
         <Route path="help-center" element={<HelpCenter />} />
         <Route path="/admin" element={<AdminLogin />} />
 

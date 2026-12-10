@@ -87,16 +87,13 @@ const FirstSection = ({ onGetStarted }: FirstSectionProps) => {
       {/* Background Layer */}
       <div className="absolute inset-0 z-0 flex pointer-events-none">
         <div className="flex-1 relative">
-          {/* <img src={Image1} alt="" className="w-full h-full object-cover" /> */}
-          <video src={video1} autoPlay loop muted playsInline className="w-full h-full object-cover"></video>
+          <video src={video1} autoPlay loop muted playsInline preload="metadata" aria-hidden="true" className="w-full h-full object-cover"></video>
         </div>
         <div className="flex-1 relative">
-          {/* <img src={Image2} alt="" className="w-full h-full object-cover" /> */}
-          <video src={video2} autoPlay loop muted playsInline className="w-full h-full object-cover"></video>
+          <video src={video2} autoPlay loop muted playsInline preload="metadata" aria-hidden="true" className="w-full h-full object-cover"></video>
         </div>
         <div className="flex-1 relative">
-          {/* <img src={Image3} alt="" className="w-full h-full object-cover" /> */}
-          <video src={video3} autoPlay loop muted playsInline className="w-full h-full object-cover"></video>
+          <video src={video3} autoPlay loop muted playsInline preload="metadata" aria-hidden="true" className="w-full h-full object-cover"></video>
         </div>
       
         {/* Overlay for readability */}

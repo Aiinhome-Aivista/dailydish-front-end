@@ -54,8 +54,8 @@ const ContactUs = () => {
             icon: <Mail className="w-6 h-6" />,
             title: "Email Us",
             description: "For general inquiries and support",
-            value: "support@mydishwizard.ai",
-            action: "mailto:support@mydishwizard.ai"
+            value: "support@mydishwizard.com",
+            action: "mailto:support@mydishwizard.com"
         },
         {
             icon: <Clock className="w-6 h-6" />,
@@ -93,7 +93,7 @@ const ContactUs = () => {
                 className="flex flex-col"
             >
                 {/* Hero Section */}
-                <section className="relative py-16 px-6 md:px-12">
+                <section className="relative py-10 md:py-12 px-6 md:px-12">
                     <div className="max-w-4xl mx-auto text-center relative z-10">
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
@@ -181,12 +181,12 @@ const ContactUs = () => {
                                         value={formData.subject}
                                         onChange={handleChange}
                                         required
-                                        className="w-full px-4 py-3 bg-white/50 border border-brand-primary/20 rounded-xl text-brand-dark focus:outline-none focus:border-brand-accent transition-colors"
+                                        className="w-full px-4 py-3 bg-[#FFFBF5] [color-scheme:light] border border-brand-primary/20 rounded-xl text-brand-dark focus:outline-none focus:border-brand-accent transition-colors cursor-pointer"
                                     >
-                                        <option value="">Select a topic</option>
-                                        <option value="general">General Inquiry</option>
-                                        <option value="support">Technical Support</option>
-                                        <option value="feedback">Feedback</option>
+                                        <option value="" className="bg-[#FFFBF5] text-[#231915]">Select a topic</option>
+                                        <option value="general" className="bg-[#FFFBF5] text-[#231915]">General Inquiry</option>
+                                        <option value="support" className="bg-[#FFFBF5] text-[#231915]">Technical Support</option>
+                                        <option value="feedback" className="bg-[#FFFBF5] text-[#231915]">Feedback</option>
                                     </select>
                                 </div>
                                 <div>

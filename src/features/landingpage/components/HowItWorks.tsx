@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import Footer from '../../../components/layout/Footer';
 import PageTransitionOverlay from '../../../animations/pages/PageTransitionOverlay';
 import { motion } from 'framer-motion';
-import { ChefHat, CalendarDays, Users } from 'lucide-react';
+import { ChefHat, CalendarDays, Users, Carrot, Smartphone, Heart, BookOpen, Sparkles, Leaf, Zap, Target } from 'lucide-react';
 import LoginModal from '../../auth/pages/LoginModal';
 import SignUpModal from '../../auth/pages/SignUpModal';
 import { useAuth } from '../../auth/hooks/useAuth';
@@ -78,7 +78,7 @@ function HowItWorks() {
             {/* Step 1 */}
             <div className="flex flex-col md:flex-row items-center mb-20">
               <div className="md:w-1/2 mb-8 md:mb-0 md:pr-12">
-                <div className="text-6xl mb-6 animate-bounce">🥕</div>
+                <div className="mb-6 animate-bounce inline-flex text-brand-accent"><Carrot className="w-14 h-14" /></div>
                 <h2 className="text-3xl md:text-4xl font-bold text-brand-dark mb-4">
                   1. Tell Us What You Have
                 </h2>
@@ -90,7 +90,7 @@ function HowItWorks() {
               <div className="md:w-1/2">
                 <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1] rounded-3xl p-8 shadow-2xl">
                   <div className="text-center">
-                    <div className="text-4xl mb-4">📱</div>
+                    <div className="mb-4 flex justify-center text-brand-primary"><Smartphone className="w-10 h-10" /></div>
                     <h3 className="text-xl font-bold  mb-2">Smart Input</h3>
                     <p className="">Voice or text input for easy ingredient entry</p>
                   </div>
@@ -101,7 +101,7 @@ function HowItWorks() {
             {/* Step 2 */}
             <div className="flex flex-col md:flex-row items-center mb-20">
               <div className="md:w-1/2 mb-8 md:mb-0 md:pr-12">
-                <div className="text-6xl mb-6 animate-bounce">👨‍🍳</div>
+                <div className="mb-6 animate-bounce inline-flex text-brand-accent"><ChefHat className="w-14 h-14" /></div>
                 <h2 className="text-3xl md:text-4xl font-bold text-brand-dark mb-4">
                   2. Cook & Enjoy
                 </h2>
@@ -138,7 +138,7 @@ function HowItWorks() {
             {/* Step 3 */}
             <div className="flex flex-col md:flex-row-reverse items-center mb-20">
               <div className="md:w-1/2 mb-8 md:mb-0 md:pl-12">
-                <div className="text-6xl mb-6 animate-pulse">❤️</div>
+                <div className="mb-6 animate-pulse inline-flex text-brand-accent"><Heart className="w-14 h-14" /></div>
                 <h2 className="text-3xl md:text-4xl font-bold text-brand-dark mb-4">
                   3. Save Your Favorites
                 </h2>
@@ -150,7 +150,7 @@ function HowItWorks() {
               <div className="md:w-1/2">
                 <div className="bg-[#231915B2] backdrop-blur-2xl text-[#F4F8F1] rounded-3xl p-8 shadow-2xl">
                   <div className="text-center">
-                    <div className="text-4xl mb-4">📚</div>
+                    <div className="mb-4 flex justify-center text-brand-primary"><BookOpen className="w-10 h-10" /></div>
                     <h3 className="text-xl font-bold  mb-2">Digital Cookbook</h3>
                     <p className="">Your personal collection, organized and accessible</p>
                   </div>
@@ -198,7 +198,7 @@ function HowItWorks() {
             {/* Step 5 */}
             <div className="flex flex-col md:flex-row-reverse items-center mb-20">
               <div className="md:w-1/2 mb-8 md:mb-0 md:pl-12">
-                <div className="text-6xl mb-6 animate-pulse">🌟</div>
+                <div className="mb-6 animate-pulse inline-flex text-brand-accent"><Sparkles className="w-14 h-14" /></div>
                 <h2 className="text-3xl md:text-4xl font-bold text-brand-dark mb-4">
                   5. Share Your Journey
                 </h2>
@@ -235,22 +235,22 @@ function HowItWorks() {
             {/* Features Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
               <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-6 text-center hover:scale-105 transition-transform">
-                <div className="text-3xl mb-3">🌱</div>
+                <div className="mb-3 flex justify-center text-brand-accent"><Leaf className="w-8 h-8" /></div>
                 <h3 className="font-bold text-brand-dark mb-2">Eco-Friendly</h3>
                 <p className="text-sm text-[#6B5344]">Reduce food waste with smart ingredient usage</p>
               </div>
               <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-6 text-center hover:scale-105 transition-transform">
-                <div className="text-3xl mb-3">⚡</div>
+                <div className="mb-3 flex justify-center text-brand-accent"><Zap className="w-8 h-8" /></div>
                 <h3 className="font-bold text-brand-dark mb-2">Lightning Fast</h3>
                 <p className="text-sm text-[#6B5344]">Get recipes in seconds, not hours</p>
               </div>
               <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-6 text-center hover:scale-105 transition-transform">
-                <div className="text-3xl mb-3">🎯</div>
+                <div className="mb-3 flex justify-center text-brand-accent"><Target className="w-8 h-8" /></div>
                 <h3 className="font-bold text-brand-dark mb-2">Personalized</h3>
                 <p className="text-sm text-[#6B5344]">Recipes tailored to your taste preferences</p>
               </div>
               <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-6 text-center hover:scale-105 transition-transform">
-                <div className="text-3xl mb-3">📱</div>
+                <div className="mb-3 flex justify-center text-brand-accent"><Smartphone className="w-8 h-8" /></div>
                 <h3 className="font-bold text-brand-dark mb-2">Mobile First</h3>
                 <p className="text-sm text-[#6B5344]">Cook anywhere with our mobile app</p>
               </div>
