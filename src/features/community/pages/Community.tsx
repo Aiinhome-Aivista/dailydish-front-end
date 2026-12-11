@@ -13,6 +13,7 @@ import Navbar from '../../../components/layout/NavBar';
 import { usePageSEO } from '../../../shared/hooks/usePageSEO';
 
 import foodVideo from '../../../assets/videos/foodvideo.mp4';
+import foodVideoPoster from '../../../assets/videos/foodvideo-poster.webp';
 
 const Community = () => {
     usePageSEO({
@@ -118,12 +119,15 @@ const Community = () => {
                 {/* Header */}
                 <Navbar />
 
-                <section className="relative h-[60vh] min-h-125 w-full flex items-center justify-center overflow-hidden">
+                <section className="relative h-[60vh] min-h-125 w-full flex items-center justify-center overflow-hidden bg-[#231915]">
                     <video
+                        poster={foodVideoPoster}
                         autoPlay
                         loop
                         muted
                         playsInline
+                        preload="auto"
+                        aria-hidden="true"
                         className="absolute inset-0 w-full h-full object-cover"
                     >
                         <source src={foodVideo} type="video/mp4" />

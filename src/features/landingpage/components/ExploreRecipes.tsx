@@ -6,7 +6,7 @@ import { motion } from 'framer-motion';
 import LoginModal from '../../auth/pages/LoginModal';
 import SignUpModal from '../../auth/pages/SignUpModal';
 import { useAuth } from '../../auth/hooks/useAuth';
-import AnimatedChef from '../../../assets/animated_chef-removebg-preview.png';
+import AnimatedChef from '../../../assets/animated_chef.webp';
 import { Utensils, Globe, Leaf, ChefHat, Sparkles, Flame, Timer, Package, Wheat, Dumbbell, Salad, Clock } from 'lucide-react';
 import { usePageSEO } from '../../../shared/hooks/usePageSEO';
 

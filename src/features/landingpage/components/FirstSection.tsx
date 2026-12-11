@@ -2,7 +2,7 @@ import { Sparkles } from "lucide-react";
 import { useState, useEffect } from "react";
 import RecipeLogo from "../../../assets/icons/Recipe logo.svg";
 import ChatModal from "../../../components/modal/pages/ChatModal";
-import AnimatedChef from "../../../assets/animated_chef-removebg-preview.png";
+import AnimatedChef from "../../../assets/animated_chef.webp";
 import { useNavigate } from "react-router-dom";
 import LogoLoop from "../../../animations/pages/LogoLoop";
 import { motion } from "framer-motion";
@@ -11,6 +11,9 @@ import ShinyText from "../../../animations/pages/ShinyText";
 import video1 from "../../../assets/videos/video 1.mp4";
 import video2 from "../../../assets/videos/video 2.mp4";
 import video3 from "../../../assets/videos/video 3.mp4";
+import video1Poster from "../../../assets/videos/video-1-poster.webp";
+import video2Poster from "../../../assets/videos/video-2-poster.webp";
+import video3Poster from "../../../assets/videos/video-3-poster.webp";
 
 
 interface FirstSectionProps {
@@ -85,15 +88,15 @@ const FirstSection = ({ onGetStarted }: FirstSectionProps) => {
   return (
     <div className="relative min-h-[calc(100dvh-57px)] py-10 md:py-16 px-4 flex flex-col justify-center items-center overflow-hidden">
       {/* Background Layer */}
-      <div className="absolute inset-0 z-0 flex pointer-events-none">
-        <div className="flex-1 relative">
-          <video src={video1} autoPlay loop muted playsInline preload="metadata" aria-hidden="true" className="w-full h-full object-cover"></video>
+      <div className="absolute inset-0 z-0 flex pointer-events-none bg-[#231915]">
+        <div className="flex-1 relative bg-[#231915]">
+          <video src={video1} poster={video1Poster} autoPlay loop muted playsInline preload="auto" aria-hidden="true" className="w-full h-full object-cover"></video>
         </div>
-        <div className="flex-1 relative">
-          <video src={video2} autoPlay loop muted playsInline preload="metadata" aria-hidden="true" className="w-full h-full object-cover"></video>
+        <div className="hidden md:block flex-1 relative bg-[#231915]">
+          <video src={video2} poster={video2Poster} autoPlay loop muted playsInline preload="metadata" aria-hidden="true" className="w-full h-full object-cover"></video>
         </div>
-        <div className="flex-1 relative">
-          <video src={video3} autoPlay loop muted playsInline preload="metadata" aria-hidden="true" className="w-full h-full object-cover"></video>
+        <div className="hidden md:block flex-1 relative bg-[#231915]">
+          <video src={video3} poster={video3Poster} autoPlay loop muted playsInline preload="metadata" aria-hidden="true" className="w-full h-full object-cover"></video>
         </div>
       
         {/* Overlay for readability */}
