@@ -27,7 +27,7 @@ const LandingLeftovers = () => {
 
                     <div className="space-y-4">
                         {[
-                            "No-waste cooking algorithms.",
+                            "No-waste cooking ideas.",
                             "Dynamic portion scaling",
                             "Smart ingredient substitutions"
                         ].map((item, i) => (

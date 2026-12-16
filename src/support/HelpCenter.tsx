@@ -63,7 +63,7 @@ const HelpCenter = () => {
     const popularArticles = [
         {
             title: "How do I add my own ingredients?",
-            answer: "Enter your available ingredients directly in the Home page prompt or inside Dr. Foodie chat. You can list main proteins, vegetables, spices, and pantry staples, and MyDishWizard will craft custom recipes around what you already have.",
+            answer: "Enter your available ingredients directly in the Home page input or inside Dr. Foodie chat. You can list main proteins, vegetables, spices, and pantry staples, and MyDishWizard will craft custom recipes around what you already have.",
             ctaLabel: "Open How It Works",
             ctaPath: "/How-it-Works"
         },

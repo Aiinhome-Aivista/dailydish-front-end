@@ -124,7 +124,7 @@ function ExploreRecipes() {
                 Mind Blowing <span className="text-brand-accent">Recipes</span> Await
               </h1>
               <p className="text-xl md:text-2xl text-brand-dark/80 mb-12 max-w-4xl mx-auto font-medium">
-                MyDishWizard uses advanced AI to transform your unique combination of ingredients into chef-quality culinary experiences.
+                MyDishWizard transforms your unique combination of ingredients into chef-quality culinary experiences.
               </p>
               <button
                 className="bg-brand-dark text-white px-12 py-5 rounded-full text-xl font-bold hover:bg-brand-accent transition-all duration-300 shadow-xl hover:shadow-2xl transform hover:scale-105 cursor-pointer flex items-center gap-3 mx-auto"

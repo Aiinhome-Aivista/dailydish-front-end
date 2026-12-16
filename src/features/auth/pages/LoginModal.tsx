@@ -92,7 +92,7 @@ function LoginModal({ isOpen, onClose, onSwitchToSignUp }: LoginModalProps) {
           cooking_preference: (parsedData.meal_type as string) || 'Daily'
         };
 
-        showToast('info', 'Generating', 'Preparing your AI Menu...');
+        showToast('info', 'Generating', 'Preparing your custom menu...');
         const response = await generateRecipes(payload);
 
         if (response && response.status === 'success') {

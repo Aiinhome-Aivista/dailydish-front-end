@@ -84,7 +84,7 @@ function HowItWorks() {
                 </h2>
                 <p className="text-lg text-brand-dark leading-relaxed">
                   Input your available ingredients, dietary preferences, and cooking time.
-                  Our AI analyzes your pantry to create personalized recipe suggestions.
+                  Dr. Foodie analyzes your pantry to create personalized recipe suggestions.
                 </p>
               </div>
               <div className="md:w-1/2">
