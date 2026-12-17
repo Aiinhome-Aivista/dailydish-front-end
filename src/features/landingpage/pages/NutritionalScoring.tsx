@@ -7,16 +7,10 @@ import PageTransitionOverlay from '../../../animations/pages/PageTransitionOverl
 import { motion } from 'framer-motion';
 import { usePageSEO } from '../../../shared/hooks/usePageSEO';
 import { Beef, Wheat, Droplets, Salad, Pill } from 'lucide-react';
+import { ROUTE_SEO } from '../../../seo/routeSeo';
 
 const NutritionalScoring = () => {
-  usePageSEO({
-    title: 'Nutritional Scoring — Calories, Macros & Family Suitability | MyDishWizard',
-    description:
-      'Get instant calories, protein, carbs, fat, fiber per serving and age-group meal suitability insights for every dish you cook.',
-    keywords:
-      'recipe nutrition calculator, calories protein carbs fiber per serving, family meal suitability checker, healthy dish nutrition breakdown',
-    canonicalPath: '/nutritional-scoring',
-  });
+  usePageSEO({ ...ROUTE_SEO['/nutritional-scoring'], canonicalPath: '/nutritional-scoring' });
 
   const navigate = useNavigate();
   const [isTransitioning, setIsTransitioning] = useState(false);

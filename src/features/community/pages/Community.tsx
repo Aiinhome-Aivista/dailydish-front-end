@@ -14,16 +14,10 @@ import { usePageSEO } from '../../../shared/hooks/usePageSEO';
 
 import foodVideo from '../../../assets/videos/foodvideo.mp4';
 import foodVideoPoster from '../../../assets/videos/foodvideo-poster.webp';
+import { ROUTE_SEO } from '../../../seo/routeSeo';
 
 const Community = () => {
-    usePageSEO({
-        title: 'Community Kitchen Stories & Homemade Recipes | MyDishWizard',
-        description:
-            'Explore real homemade dishes, taste ratings, and cooking stories shared by home cooks in the MyDishWizard community.',
-        keywords:
-            'home cook recipe community, share homemade dish stories, cooking reviews and kitchen stories, real user dish photos',
-        canonicalPath: '/blog',
-    });
+    usePageSEO({ ...ROUTE_SEO['/blog'], canonicalPath: '/blog' });
 
     const navigate = useNavigate();
     const [posts, setPosts] = useState<CommunityPost[]>([]);

@@ -147,7 +147,7 @@ const LlmConfigManager: React.FC = () => {
         setFormProviderType(item.providerType || 'gemini');
         setFormModelName(item.modelName || '');
         setFormBaseUrl(item.baseUrl || '');
-        setFormApiKey(item.apiKey || '');
+        setFormApiKey(''); // the server never returns the stored key; blank keeps it
         setFormTimeoutSeconds(item.timeoutSeconds || 600);
         setFormIsActive(item.isActive);
         setShowApiKey(false);
@@ -706,7 +706,7 @@ const LlmConfigManager: React.FC = () => {
                                 <div className="relative">
                                     <input
                                         type={showApiKey ? 'text' : 'password'}
-                                        placeholder="Enter API key..."
+                                        placeholder={editingConfig?.hasApiKey ? `Saved: ${editingConfig.apiKeyMasked || '••••'} — leave blank to keep` : 'Enter API key...'}
                                         value={formApiKey}
                                         onChange={(e) => setFormApiKey(e.target.value)}
                                         className="w-full pl-3.5 pr-10 py-2 rounded-xl border border-brand-primary/20 text-sm font-mono"

@@ -6,15 +6,11 @@ import NavBar from '../components/layout/NavBar';
 import Footer from '../components/layout/Footer';
 import PageTransitionOverlay from '../animations/pages/PageTransitionOverlay';
 import { usePageSEO } from '../shared/hooks/usePageSEO';
+import { ROUTE_SEO } from '../seo/routeSeo';
+import { plainClick } from '../shared/utils/crawlableLink';
 
 const AboutUs = () => {
-    usePageSEO({
-        title: 'About Us — Our Kitchen Mission | MyDishWizard',
-        description:
-            'Learn about MyDishWizard, our mission to reduce food waste, and how Dr. Foodie helps home cooks turn everyday ingredients into nutritious meals.',
-        keywords: 'about MyDishWizard, smart kitchen mission, reduce food waste cooking app',
-        canonicalPath: '/about-us',
-    });
+    usePageSEO({ ...ROUTE_SEO['/about-us'], canonicalPath: '/about-us' });
 
     const navigate = useNavigate();
     const [isTransitioning, setIsTransitioning] = useState(false);
@@ -117,18 +113,18 @@ const AboutUs = () => {
                                 Explore recipes shared by fellow foodies or get in touch with our team anytime.
                             </p>
                             <div className="flex flex-wrap justify-center gap-4">
-                                <button
-                                    onClick={() => navigate('/explore-recipes')}
-                                    className="px-7 py-3.5 rounded-xl bg-brand-accent text-white font-bold hover:bg-brand-primary transition-all shadow-lg cursor-pointer"
+                                <a href="/explore-recipes"
+                                    onClick={plainClick(() => navigate('/explore-recipes'))}
+                                    className="px-7 py-3.5 rounded-xl bg-brand-accent text-white font-bold hover:bg-brand-primary transition-all shadow-lg cursor-pointer inline-block text-center"
                                 >
                                     Explore Recipes
-                                </button>
-                                <button
-                                    onClick={() => navigate('/contact-us')}
-                                    className="px-7 py-3.5 rounded-xl bg-white text-brand-dark font-bold hover:bg-brand-light transition-all cursor-pointer"
+                                </a>
+                                <a href="/contact-us"
+                                    onClick={plainClick(() => navigate('/contact-us'))}
+                                    className="px-7 py-3.5 rounded-xl bg-white text-brand-dark font-bold hover:bg-brand-light transition-all cursor-pointer inline-block text-center"
                                 >
                                     Contact Us
-                                </button>
+                                </a>
                             </div>
                         </div>
                     </div>

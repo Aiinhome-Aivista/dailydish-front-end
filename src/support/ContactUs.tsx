@@ -6,15 +6,10 @@ import NavBar from '../components/layout/NavBar';
 import Footer from '../components/layout/Footer';
 import PageTransitionOverlay from '../animations/pages/PageTransitionOverlay';
 import { usePageSEO } from '../shared/hooks/usePageSEO';
+import { ROUTE_SEO } from '../seo/routeSeo';
 
 const ContactUs = () => {
-    usePageSEO({
-        title: 'Contact Us — Support & Feedback | MyDishWizard',
-        description:
-            'Reach out to the MyDishWizard team for recipe feedback, technical support, partnerships, or feature requests.',
-        keywords: 'MyDishWizard contact, recipe app support, culinary feedback',
-        canonicalPath: '/contact-us',
-    });
+    usePageSEO({ ...ROUTE_SEO['/contact-us'], canonicalPath: '/contact-us' });
 
     const navigate = useNavigate();
     const [isTransitioning, setIsTransitioning] = useState(false);

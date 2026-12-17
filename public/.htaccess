@@ -3,6 +3,16 @@
   RewriteBase /
   DirectorySlash Off
 
+  # Canonical host: send www.* to the non-www site in one 301 (matches canonical tags/sitemap)
+  RewriteCond %{HTTP_HOST} ^www\.mydishwizard\.com$ [NC]
+  RewriteRule ^ https://mydishwizard.com%{REQUEST_URI} [L,R=301]
+
+  # /faq duplicates /help-center: 301 to the canonical page
+  RewriteRule ^faq/?$ /help-center [L,R=301]
+
+  # Case-sensitive duplicate: lowercase /how-it-works -> canonical /How-it-Works
+  RewriteRule ^how-it-works/?$ /How-it-Works [L,R=301]
+
   # Force HTTPS (uncomment in production when SSL is active)
   # RewriteCond %{HTTPS} !=on
   # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]

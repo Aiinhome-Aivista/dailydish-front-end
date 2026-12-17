@@ -9,16 +9,10 @@ import { useAuth } from '../../auth/hooks/useAuth';
 import AnimatedChef from '../../../assets/animated_chef.webp';
 import { Utensils, Globe, Leaf, ChefHat, Sparkles, Flame, Timer, Package, Wheat, Dumbbell, Salad, Clock } from 'lucide-react';
 import { usePageSEO } from '../../../shared/hooks/usePageSEO';
+import { ROUTE_SEO } from '../../../seo/routeSeo';
 
 function ExploreRecipes() {
-  usePageSEO({
-    title: 'Explore Recipes — Easy Homemade Dishes & Quick Dinner Ideas | MyDishWizard',
-    description:
-      'Discover easy homemade recipes across Indian-Sub, Oriental, European, and Mediterranean cuisines crafted from everyday kitchen ingredients.',
-    keywords:
-      'easy homemade recipes, quick dinner ideas by ingredients, healthy Indian and European recipes, 30 minute meals, MyDishWizard explore recipes',
-    canonicalPath: '/explore-recipes',
-  });
+  usePageSEO({ ...ROUTE_SEO['/explore-recipes'], canonicalPath: '/explore-recipes' });
 
   const navigate = useNavigate();
   const { isLoggedIn } = useAuth();
@@ -121,7 +115,7 @@ function ExploreRecipes() {
                 </div>
               </motion.div>
               <h1 className="text-4xl md:text-6xl font-black text-brand-dark mb-6 tracking-tight leading-tight">
-                Mind Blowing <span className="text-brand-accent">Recipes</span> Await
+                Easy Homemade <span className="text-brand-accent">Recipes</span> from Your Ingredients
               </h1>
               <p className="text-xl md:text-2xl text-brand-dark/80 mb-12 max-w-4xl mx-auto font-medium">
                 MyDishWizard transforms your unique combination of ingredients into chef-quality culinary experiences.

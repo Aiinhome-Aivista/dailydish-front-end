@@ -2,6 +2,7 @@
 import cookerIcon from "../../assets/cooker.svg"
 import { useNavigate } from 'react-router-dom';
 import BrandName from '../common/BrandName';
+import { plainClick } from '../../shared/utils/crawlableLink';
 
 const LandingFooter = () => {
   const navigate = useNavigate();
@@ -24,9 +25,9 @@ const LandingFooter = () => {
           <div>
             <h3 className="font-bold text-brand-dark mb-4">Product</h3>
             <ul className="space-y-2 text-sm text-brand-dark">
-              <li><button type="button" onClick={() => { navigate("/How-it-Works"); window.scrollTo(0, 0); }} className="hover:text-[#E85D04] transition-colors cursor-pointer">How it works</button></li>
-              <li><button type="button" onClick={() => { navigate("/ai-personalization"); window.scrollTo(0, 0); }} className="hover:text-[#E85D04] transition-colors cursor-pointer">Integrations</button></li>
-              <li><button type="button" onClick={() => { navigate("/about-us"); window.scrollTo(0, 0); }} className="hover:text-[#E85D04] transition-colors cursor-pointer">About Us</button></li>
+              <li><a href="/How-it-Works" onClick={plainClick(() => { navigate("/How-it-Works"); window.scrollTo(0, 0); })} className="hover:text-[#E85D04] transition-colors cursor-pointer">How it works</a></li>
+              <li><a href="/ai-personalization" onClick={plainClick(() => { navigate("/ai-personalization"); window.scrollTo(0, 0); })} className="hover:text-[#E85D04] transition-colors cursor-pointer">Integrations</a></li>
+              <li><a href="/about-us" onClick={plainClick(() => { navigate("/about-us"); window.scrollTo(0, 0); })} className="hover:text-[#E85D04] transition-colors cursor-pointer">About Us</a></li>
             </ul>
           </div>
 
@@ -34,10 +35,9 @@ const LandingFooter = () => {
           <div>
             <h3 className="font-bold text-brand-dark mb-4">Support</h3>
             <ul className="space-y-2 text-sm text-brand-dark">
-              <li><button type="button" onClick={() => { navigate("/help-center"); window.scrollTo(0, 0); }} className="hover:text-[#E85D04] transition-colors cursor-pointer">Help Center</button></li>
-              <li><button type="button" onClick={() => { navigate("/faq"); window.scrollTo(0, 0); }} className="hover:text-[#E85D04] transition-colors cursor-pointer">FAQ</button></li>
-              <li><button type="button" onClick={() => { navigate("/blog"); window.scrollTo(0, 0); }} className="hover:text-[#E85D04] transition-colors cursor-pointer">Community</button></li>
-              <li><button type="button" onClick={() => { navigate("/contact-us"); window.scrollTo(0, 0); }} className="hover:text-[#E85D04] transition-colors cursor-pointer">Contact Us</button></li>
+              <li><a href="/help-center" onClick={plainClick(() => { navigate("/help-center"); window.scrollTo(0, 0); })} className="hover:text-[#E85D04] transition-colors cursor-pointer">Help Center</a></li>
+              <li><a href="/blog" onClick={plainClick(() => { navigate("/blog"); window.scrollTo(0, 0); })} className="hover:text-[#E85D04] transition-colors cursor-pointer">Community</a></li>
+              <li><a href="/contact-us" onClick={plainClick(() => { navigate("/contact-us"); window.scrollTo(0, 0); })} className="hover:text-[#E85D04] transition-colors cursor-pointer">Contact Us</a></li>
             </ul>
           </div>
 
@@ -45,9 +45,9 @@ const LandingFooter = () => {
           <div>
             <h3 className="font-bold text-brand-dark mb-4">Legal</h3>
             <ul className="space-y-2 text-sm text-brand-dark">
-              <li><button type="button" onClick={() => { navigate("/privacy-policy"); window.scrollTo(0, 0); }} className="hover:text-[#E85D04] transition-colors cursor-pointer">Privacy Policy</button></li>
-              <li><button type="button" onClick={() => { navigate("/terms-of-service"); window.scrollTo(0, 0); }} className="hover:text-[#E85D04] transition-colors cursor-pointer">Terms of Service</button></li>
-              <li><button type="button" onClick={() => { navigate("/disclaimer"); window.scrollTo(0, 0); }} className="hover:text-[#E85D04] transition-colors cursor-pointer">Disclaimer</button></li>
+              <li><a href="/privacy-policy" onClick={plainClick(() => { navigate("/privacy-policy"); window.scrollTo(0, 0); })} className="hover:text-[#E85D04] transition-colors cursor-pointer">Privacy Policy</a></li>
+              <li><a href="/terms-of-service" onClick={plainClick(() => { navigate("/terms-of-service"); window.scrollTo(0, 0); })} className="hover:text-[#E85D04] transition-colors cursor-pointer">Terms of Service</a></li>
+              <li><a href="/disclaimer" onClick={plainClick(() => { navigate("/disclaimer"); window.scrollTo(0, 0); })} className="hover:text-[#E85D04] transition-colors cursor-pointer">Disclaimer</a></li>
             </ul>
           </div>
 

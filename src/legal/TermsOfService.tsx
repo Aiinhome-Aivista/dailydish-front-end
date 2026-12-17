@@ -6,15 +6,11 @@ import NavBar from '../components/layout/NavBar';
 import Footer from '../components/layout/Footer';
 import PageTransitionOverlay from '../animations/pages/PageTransitionOverlay';
 import { usePageSEO } from '../shared/hooks/usePageSEO';
+import { ROUTE_SEO } from '../seo/routeSeo';
+import { plainClick } from '../shared/utils/crawlableLink';
 
 const TermsOfService = () => {
-    usePageSEO({
-        title: 'Terms of Service — Usage & Guidelines | MyDishWizard',
-        description:
-            'Review the MyDishWizard Terms of Service covering account usage, recipe generation, community sharing guidelines, and service terms.',
-        keywords: 'MyDishWizard terms of service, terms and conditions, recipe platform rules',
-        canonicalPath: '/terms-of-service',
-    });
+    usePageSEO({ ...ROUTE_SEO['/terms-of-service'], canonicalPath: '/terms-of-service' });
 
     const navigate = useNavigate();
     const [isTransitioning, setIsTransitioning] = useState(false);
@@ -112,12 +108,12 @@ const TermsOfService = () => {
                             <p className="text-white/70 mb-8 max-w-xl mx-auto text-sm leading-relaxed">
                                 Reach out to our support team anytime if you have questions regarding these Terms of Service.
                             </p>
-                            <button
-                                onClick={() => navigate('/contact-us')}
-                                className="px-8 py-4 rounded-xl bg-brand-accent text-white font-bold hover:bg-brand-primary transition-all shadow-lg cursor-pointer"
+                            <a href="/contact-us"
+                                onClick={plainClick(() => navigate('/contact-us'))}
+                                className="px-8 py-4 rounded-xl bg-brand-accent text-white font-bold hover:bg-brand-primary transition-all shadow-lg cursor-pointer inline-block text-center"
                             >
                                 Contact Support
-                            </button>
+                            </a>
                         </div>
                     </div>
                 </section>

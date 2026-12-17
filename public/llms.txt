@@ -11,7 +11,6 @@
 - [Speed & Efficiency](https://mydishwizard.com/speed-efficiency): Quick meal ideas from fridge ingredients
 - [Community](https://mydishwizard.com/blog): Homemade dish stories and taste ratings
 - [Help Center](https://mydishwizard.com/help-center): FAQs and getting started
-- [FAQ](https://mydishwizard.com/faq): Frequently asked questions
 - [About Us](https://mydishwizard.com/about-us): Our mission and smart kitchen story
 - [Contact Us](https://mydishwizard.com/contact-us): Support and feedback
 - [Privacy Policy](https://mydishwizard.com/privacy-policy): Data and privacy policy

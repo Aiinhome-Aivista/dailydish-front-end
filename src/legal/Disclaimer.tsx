@@ -6,15 +6,11 @@ import NavBar from '../components/layout/NavBar';
 import Footer from '../components/layout/Footer';
 import PageTransitionOverlay from '../animations/pages/PageTransitionOverlay';
 import { usePageSEO } from '../shared/hooks/usePageSEO';
+import { ROUTE_SEO } from '../seo/routeSeo';
+import { plainClick } from '../shared/utils/crawlableLink';
 
 const Disclaimer = () => {
-    usePageSEO({
-        title: 'Disclaimer — Nutrition & Recipe Guidance | MyDishWizard',
-        description:
-            'Read the MyDishWizard disclaimer regarding recipe suggestions, nutritional estimates, allergen awareness, and general culinary information.',
-        keywords: 'MyDishWizard disclaimer, recipe nutrition disclaimer, food allergy notice',
-        canonicalPath: '/disclaimer',
-    });
+    usePageSEO({ ...ROUTE_SEO['/disclaimer'], canonicalPath: '/disclaimer' });
 
     const navigate = useNavigate();
     const [isTransitioning, setIsTransitioning] = useState(false);
@@ -107,12 +103,12 @@ const Disclaimer = () => {
                             <p className="text-white/70 mb-8 max-w-xl mx-auto text-sm leading-relaxed">
                                 If you notice an issue with a recipe, nutritional estimate, or community post, please reach out to our team.
                             </p>
-                            <button
-                                onClick={() => navigate('/contact-us')}
-                                className="px-8 py-4 rounded-xl bg-brand-accent text-white font-bold hover:bg-brand-primary transition-all shadow-lg cursor-pointer"
+                            <a href="/contact-us"
+                                onClick={plainClick(() => navigate('/contact-us'))}
+                                className="px-8 py-4 rounded-xl bg-brand-accent text-white font-bold hover:bg-brand-primary transition-all shadow-lg cursor-pointer inline-block text-center"
                             >
                                 Contact Us
-                            </button>
+                            </a>
                         </div>
                     </div>
                 </section>

@@ -1,6 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createServer } from 'vite';
+
+// Replace the contents of <div id="root"> (hidden h1 placeholder) with crawlable body HTML.
+const injectRootBody = (html, body) =>
+  html.replace(/(<div id="root">)[\s\S]*?(<\/div>\s*<\/body>)/i, (_m, a, b) => `${a}${body}${b}`);
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -29,118 +34,8 @@ function loadSiteOriginFromEnv() {
 
 const SITE_ORIGIN = loadSiteOriginFromEnv();
 
-const ROUTE_SEO = [
-  {
-    path: '/explore-recipes',
-    title: 'Explore Recipes — Easy Homemade Dishes | MyDishWizard',
-    description:
-      'Discover easy homemade recipes across Indian-Sub, Oriental, European, and Mediterranean cuisines crafted from everyday kitchen ingredients.',
-    keywords:
-      'easy homemade recipes, quick dinner ideas by ingredients, healthy Indian and European recipes, 30 minute meals, MyDishWizard explore recipes',
-    h1: 'Explore Recipes on MyDishWizard',
-  },
-  {
-    path: '/How-it-Works',
-    title: 'How It Works — Step-by-Step Recipe Maker | MyDishWizard',
-    description:
-      'Learn how MyDishWizard turns your available pantry ingredients, spices, and cooking time into custom step-by-step recipes and weekly meal plans.',
-    keywords:
-      'how ingredient recipe generator works, step by step meal planning tool, smart pantry cooking guide, cook with leftover ingredients',
-    h1: 'How MyDishWizard Works',
-  },
-  {
-    path: '/nutritional-scoring',
-    title: 'Nutritional Scoring & Family Suitability | MyDishWizard',
-    description:
-      'Get instant calories, protein, carbs, fat, fiber per serving and age-group meal suitability insights for every dish you cook.',
-    keywords:
-      'recipe nutrition calculator, calories protein carbs fiber per serving, family meal suitability checker, healthy dish nutrition breakdown',
-    h1: 'Nutritional Scoring & Meal Suitability',
-  },
-  {
-    path: '/ai-personalization',
-    title: 'Dr. Foodie — Personalized Cuisine Recipes | MyDishWizard',
-    description:
-      'Chat with Dr. Foodie to match your exact ingredients, spice rack, servings, and cuisine preferences into tailor-made dishes.',
-    keywords:
-      'personalized recipe assistant, custom spice and cuisine recipe maker, smart cooking assistant Dr. Foodie, kitchen integrations',
-    h1: 'Dr. Foodie Personalized Recipe Assistant',
-  },
-  {
-    path: '/speed-efficiency',
-    title: 'Speed & Efficiency — Fast Fridge Recipes | MyDishWizard',
-    description:
-      'Find quick weekday dinner ideas and instant recipes from ingredients already in your fridge—saving time and reducing food waste.',
-    keywords:
-      'instant recipe finder, fast meal planning app, quick cooking ideas from fridge, quick weekday dinner planner',
-    h1: 'Fast Recipe Ideas from Your Fridge',
-  },
-  {
-    path: '/blog',
-    title: 'Community Kitchen Stories & Recipes | MyDishWizard',
-    description:
-      'Explore real homemade dishes, taste ratings, and cooking stories shared by home cooks in the MyDishWizard community.',
-    keywords:
-      'home cook recipe community, share homemade dish stories, cooking reviews and kitchen stories, real user dish photos',
-    h1: 'MyDishWizard Community Kitchen Stories',
-  },
-  {
-    path: '/help-center',
-    title: 'Help Center & FAQ — Getting Started | MyDishWizard',
-    description:
-      'Find answers to common questions about MyDishWizard recipe generation, Dr. Foodie assistant, meal planning, and account settings.',
-    keywords: 'MyDishWizard help center, recipe generator FAQ, kitchen planner support',
-    h1: 'MyDishWizard Help Center',
-  },
-  {
-    path: '/contact-us',
-    title: 'Contact Us — Support & Feedback | MyDishWizard',
-    description:
-      'Reach out to the MyDishWizard team for recipe feedback, technical support, partnerships, or feature requests.',
-    keywords: 'MyDishWizard contact, recipe app support, culinary feedback',
-    h1: 'Contact MyDishWizard',
-  },
-  {
-    path: '/privacy-policy',
-    title: 'Privacy Policy — Data & Security | MyDishWizard',
-    description:
-      'Read how MyDishWizard collects, uses, and protects your personal information, saved recipes, and meal planning data.',
-    keywords: 'MyDishWizard privacy policy, recipe app data security',
-    h1: 'MyDishWizard Privacy Policy',
-  },
-  {
-    path: '/disclaimer',
-    title: 'Disclaimer — Nutrition & Recipe Guidance | MyDishWizard',
-    description:
-      'Read the MyDishWizard disclaimer regarding recipe suggestions, nutritional estimates, allergen awareness, and general culinary information.',
-    keywords: 'MyDishWizard disclaimer, recipe nutrition disclaimer, food allergy notice',
-    h1: 'MyDishWizard Disclaimer',
-  },
-  {
-    path: '/terms-of-service',
-    title: 'Terms of Service — Usage & Guidelines | MyDishWizard',
-    description:
-      'Review the MyDishWizard Terms of Service covering account usage, recipe generation, community sharing guidelines, and service terms.',
-    keywords: 'MyDishWizard terms of service, terms and conditions, recipe platform rules',
-    h1: 'MyDishWizard Terms of Service',
-  },
-  {
-    path: '/about-us',
-    title: 'About Us — Our Kitchen Mission | MyDishWizard',
-    description:
-      'Learn about MyDishWizard, our mission to reduce food waste, and how Dr. Foodie helps home cooks turn everyday ingredients into nutritious meals.',
-    keywords: 'about MyDishWizard, smart kitchen mission, reduce food waste cooking app',
-    h1: 'About MyDishWizard',
-  },
-  {
-    path: '/faq',
-    title: 'FAQ & Help Center — Common Questions | MyDishWizard',
-    description:
-      'Find answers to frequently asked questions about MyDishWizard recipe generation, Dr. Foodie assistant, meal planning, and account settings.',
-    keywords: 'MyDishWizard FAQ, recipe generator questions, kitchen planner help',
-    h1: 'MyDishWizard FAQ & Help Center',
-  },
-];
+let ROUTE_SEO; // loaded from src/seo/routeSeo.ts (single source of truth) once Vite SSR is up
+
 
 const escapeHtml = (str) =>
   str
@@ -156,8 +51,31 @@ if (!fs.existsSync(baseHtmlPath)) {
 
 const baseHtml = fs.readFileSync(baseHtmlPath, 'utf8');
 
+// Render the real React pages (src/ssr-entry.tsx) to HTML so crawlers get the same content users
+// see, with no duplicated copy to keep in sync. A failure on one page keeps the old placeholder.
+const renderedBodies = new Map();
+const viteServer = await createServer({
+  root: rootDir,
+  server: { middlewareMode: true },
+  appType: 'custom',
+  logLevel: 'error',
+});
+try {
+  ROUTE_SEO = (await viteServer.ssrLoadModule('/src/seo/routeSeo.ts')).ROUTE_SEO_LIST;
+  const ssr = await viteServer.ssrLoadModule('/src/ssr-entry.tsx');
+  for (const routePath of ['/', ...ROUTE_SEO.map((r) => r.path)]) {
+    try {
+      renderedBodies.set(routePath, await ssr.render(routePath));
+    } catch (err) {
+      console.warn(`SSR failed for ${routePath}, keeping placeholder:`, err.message);
+    }
+  }
+} finally {
+  await viteServer.close();
+}
+
 for (const route of ROUTE_SEO) {
-  const canonical = `${SITE_ORIGIN}${route.path}`;
+  const canonical = `${SITE_ORIGIN}${route.canonicalPath || route.path}`;
   const titleEsc = escapeHtml(route.title);
   const descEsc = escapeHtml(route.description);
   const kwEsc = escapeHtml(route.keywords);
@@ -202,10 +120,17 @@ for (const route of ROUTE_SEO) {
       `<h1$1>${h1Esc}</h1>`
     );
 
+  if (renderedBodies.has(route.path)) html = injectRootBody(html, renderedBodies.get(route.path));
+
+  if (!renderedBodies.has(route.path)) html = injectRootBody(html, `<h1>${h1Esc}</h1>`); // visible fallback if SSR failed
+
   const targetDir = path.join(distDir, route.path.replace(/^\/+/, ''));
   fs.mkdirSync(targetDir, { recursive: true });
   fs.writeFileSync(path.join(targetDir, 'index.html'), html, 'utf8');
 }
+
+// Homepage: dist/index.html is also the SPA fallback for private routes; React replaces the body on mount.
+if (renderedBodies.has('/')) fs.writeFileSync(baseHtmlPath, injectRootBody(baseHtml, renderedBodies.get('/')), 'utf8');
 
 // Keep dist/sitemap.xml and dist/robots.txt synced with VITE_SITE_URL
 const sitemapUrls = [
@@ -217,7 +142,6 @@ const sitemapUrls = [
   { path: '/ai-personalization', changefreq: 'weekly', priority: '0.8' },
   { path: '/speed-efficiency', changefreq: 'weekly', priority: '0.8' },
   { path: '/help-center', changefreq: 'monthly', priority: '0.5' },
-  { path: '/faq', changefreq: 'monthly', priority: '0.5' },
   { path: '/about-us', changefreq: 'monthly', priority: '0.5' },
   { path: '/contact-us', changefreq: 'monthly', priority: '0.5' },
   { path: '/privacy-policy', changefreq: 'monthly', priority: '0.4' },
@@ -242,7 +166,6 @@ Allow: /ai-personalization
 Allow: /speed-efficiency
 Allow: /blog
 Allow: /help-center
-Allow: /faq
 Allow: /about-us
 Allow: /contact-us
 Allow: /privacy-policy
@@ -263,4 +186,39 @@ Sitemap: ${SITE_ORIGIN}/sitemap-blog.xml
 `;
 fs.writeFileSync(path.join(distDir, 'robots.txt'), robotsTxt, 'utf8');
 
-console.log(`Generated static SEO HTML for ${ROUTE_SEO.length} routes + sitemap.xml + robots.txt (${SITE_ORIGIN}).`);
+// sitemap-blog.xml: built from the public community feed. Always emits valid XML
+// (empty urlset if the API is unreachable) so Search Console never gets index.html back.
+const escXml = (v) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+let blogPaths = [];
+try {
+  let apiBase = process.env.VITE_API_BASE_URL;
+  if (!apiBase) {
+    for (const envFile of ['.env.local', '.env']) {
+      const envPath = path.join(rootDir, envFile);
+      if (!fs.existsSync(envPath)) continue;
+      const m = fs.readFileSync(envPath, 'utf8').match(/^VITE_API_BASE_URL\s*=\s*(.+)$/m);
+      if (m) { apiBase = m[1].trim().replace(/^['"]|['"]$/g, ''); break; }
+    }
+  }
+  if (apiBase) {
+    const res = await fetch(`${apiBase.replace(/\/+$/, '')}/get-community-feed`, { signal: AbortSignal.timeout(15000) });
+    const json = await res.json();
+    if (json?.status === 'success' && Array.isArray(json.data)) {
+      const seen = new Set();
+      for (const p of json.data) {
+        if (!p?.menu_name) continue;
+        const slug = encodeURIComponent(p.menu_name.toLowerCase().trim().replace(/\s+/g, '-'));
+        seen.add(`/blog/${slug}`);
+      }
+      blogPaths = [...seen];
+    }
+  }
+} catch (err) {
+  console.warn('sitemap-blog.xml: could not fetch community feed, writing empty sitemap:', err.message);
+}
+const blogSitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${blogPaths
+  .map((u) => `  <url>\n    <loc>${escXml(SITE_ORIGIN + u)}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.6</priority>\n  </url>`)
+  .join('\n')}${blogPaths.length ? '\n' : ''}</urlset>\n`;
+fs.writeFileSync(path.join(distDir, 'sitemap-blog.xml'), blogSitemapXml, 'utf8');
+
+console.log(`Generated static SEO HTML for ${ROUTE_SEO.length} routes + sitemap.xml + sitemap-blog.xml (${blogPaths.length} posts) + robots.txt (${SITE_ORIGIN}); pre-rendered body for ${renderedBodies.size} pages.`);

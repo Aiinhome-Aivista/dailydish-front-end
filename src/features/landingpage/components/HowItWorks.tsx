@@ -9,16 +9,11 @@ import LoginModal from '../../auth/pages/LoginModal';
 import SignUpModal from '../../auth/pages/SignUpModal';
 import { useAuth } from '../../auth/hooks/useAuth';
 import { usePageSEO } from '../../../shared/hooks/usePageSEO';
+import { ROUTE_SEO } from '../../../seo/routeSeo';
+import { plainClick } from '../../../shared/utils/crawlableLink';
 
 function HowItWorks() {
-  usePageSEO({
-    title: 'How It Works — Step-by-Step Ingredient Recipe Generator | MyDishWizard',
-    description:
-      'Learn how MyDishWizard turns your available pantry ingredients, spices, and cooking time into custom step-by-step recipes and weekly meal plans.',
-    keywords:
-      'how ingredient recipe generator works, step by step meal planning tool, smart pantry cooking guide, cook with leftover ingredients',
-    canonicalPath: '/How-it-Works',
-  });
+  usePageSEO({ ...ROUTE_SEO['/How-it-Works'], canonicalPath: '/How-it-Works' });
 
   const navigate = useNavigate();
   const { isLoggedIn } = useAuth();
@@ -271,12 +266,12 @@ function HowItWorks() {
                 >
                   {isLoggedIn ? 'Start Cooking Now' : 'Get Started Free'}
                 </button>
-                <button
-                  className="border-2 border-brand-dark text-brand-dark px-8 py-4 rounded-full text-lg font-bold hover:bg-brand-dark hover:text-white transition-all duration-300 cursor-pointer"
-                  onClick={() => navigate("/explore-recipes")}
+                <a href="/explore-recipes"
+                  className="border-2 border-brand-dark text-brand-dark px-8 py-4 rounded-full text-lg font-bold hover:bg-brand-dark hover:text-white transition-all duration-300 cursor-pointer inline-block text-center"
+                  onClick={plainClick(() => navigate("/explore-recipes"))}
                 >
                   Explore Recipes
-                </button>
+                </a>
               </div>
             </div>
 

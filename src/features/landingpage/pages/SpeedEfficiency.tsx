@@ -6,16 +6,10 @@ import PageTransitionOverlay from '../../../animations/pages/PageTransitionOverl
 import { motion } from 'framer-motion';
 import { usePageSEO } from '../../../shared/hooks/usePageSEO';
 import { Zap, Clock, RefreshCw, Smartphone, Flame, Snowflake, ShoppingCart, ClipboardList, Search, CalendarDays } from 'lucide-react';
+import { ROUTE_SEO } from '../../../seo/routeSeo';
 
 const SpeedEfficiency = () => {
-  usePageSEO({
-    title: 'Speed & Efficiency — Fast Meal Ideas from Your Fridge | MyDishWizard',
-    description:
-      'Find quick weekday dinner ideas and instant recipes from ingredients already in your fridge—saving time and reducing food waste.',
-    keywords:
-      'instant recipe finder, fast meal planning app, quick cooking ideas from fridge, quick weekday dinner planner',
-    canonicalPath: '/speed-efficiency',
-  });
+  usePageSEO({ ...ROUTE_SEO['/speed-efficiency'], canonicalPath: '/speed-efficiency' });
 
   const navigate = useNavigate();
   const [isTransitioning, setIsTransitioning] = useState(false);

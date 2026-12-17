@@ -1,5 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import { plainClickStop } from '../../../shared/utils/crawlableLink';
 
 interface MaterialIconProps {
     iconName: string;
@@ -74,7 +75,7 @@ const LandingFeatures = () => {
                             <div className="w-12 h-12 bg-gradient-to-br from-[#E85D04] to-[#F48C06] rounded-xl flex items-center justify-center mb-6 shadow-sm transition-transform group-hover:scale-110">
                                 <MaterialIcon iconName={feature.iconName} />
                             </div>
-                            <h3 className="text-xl font-bold text-brand-dark mb-3">{feature.title}</h3>
+                            <h3 className="text-xl font-bold text-brand-dark mb-3"><a href={feature.link} onClick={plainClickStop(() => navigate(feature.link))}>{feature.title}</a></h3>
                             <p className="text-brand-dark/80 text-sm leading-relaxed font-medium">
                                 {feature.description}
                             </p>

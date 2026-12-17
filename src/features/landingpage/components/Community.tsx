@@ -5,6 +5,7 @@ import { communityService } from '../../community/api/communityService';
 import type { CommunityPost } from '../../community/types/community';
 import { BASE_URL } from '../../../config/endpoints';
 import defaultRecipeImage from '../../../assets/Recipe_default_image.webp';
+import { plainClickStop } from '../../../shared/utils/crawlableLink';
 
 const Community = () => {
     const navigate = useNavigate();
@@ -92,7 +93,7 @@ const Community = () => {
                                     </div>
                                     <div className="flex flex-col justify-center">
                                         <h3 className="text-lg font-bold text-[#231915] leading-snug line-clamp-2">
-                                            {post.menu_name}
+                                            <a href={`/blog/${createSlug(post.menu_name)}`} onClick={plainClickStop(() => navigate(`/blog/${createSlug(post.menu_name)}`, { state: { post } }))}>{post.menu_name}</a>
                                         </h3>
                                         <span className="text-xs font-bold text-[#9C6644] uppercase tracking-wider mt-1">
                                             By {post.shared_by}

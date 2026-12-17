@@ -6,16 +6,10 @@ import PageTransitionOverlay from '../../../animations/pages/PageTransitionOverl
 import { motion } from 'framer-motion';
 import { usePageSEO } from '../../../shared/hooks/usePageSEO';
 import { Target, ShieldAlert, Zap, BarChart3, RefreshCw, Users, Clock, Leaf, Sparkles, Lock, Settings, Brain } from 'lucide-react';
+import { ROUTE_SEO } from '../../../seo/routeSeo';
 
 const ChefPersonalization = () => {
-  usePageSEO({
-    title: 'Dr. Foodie Assistant — Personalized Cuisine & Spice Recipes | MyDishWizard',
-    description:
-      'Chat with Dr. Foodie to match your exact ingredients, spice rack, servings, and cuisine preferences into tailor-made dishes.',
-    keywords:
-      'personalized recipe assistant, custom spice and cuisine recipe maker, smart cooking assistant Dr. Foodie, kitchen integrations',
-    canonicalPath: '/ai-personalization',
-  });
+  usePageSEO({ ...ROUTE_SEO['/ai-personalization'], canonicalPath: '/ai-personalization' });
 
   const navigate = useNavigate();
    const [isTransitioning, setIsTransitioning] = useState(false);

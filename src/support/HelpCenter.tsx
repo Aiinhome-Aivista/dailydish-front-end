@@ -6,15 +6,11 @@ import NavBar from '../components/layout/NavBar';
 import Footer from '../components/layout/Footer';
 import PageTransitionOverlay from '../animations/pages/PageTransitionOverlay';
 import { usePageSEO } from '../shared/hooks/usePageSEO';
+import { ROUTE_SEO } from '../seo/routeSeo';
+import { plainClickStop } from '../shared/utils/crawlableLink';
 
 const HelpCenter = () => {
-    usePageSEO({
-        title: 'Help Center & FAQ — Getting Started | MyDishWizard',
-        description:
-            'Find answers to common questions about MyDishWizard recipe generation, Dr. Foodie assistant, meal planning, and account settings.',
-        keywords: 'MyDishWizard help center, recipe generator FAQ, kitchen planner support',
-        canonicalPath: '/help-center',
-    });
+    usePageSEO({ ...ROUTE_SEO['/help-center'], canonicalPath: '/help-center' });
 
     const navigate = useNavigate();
     const [isTransitioning, setIsTransitioning] = useState(false);
@@ -35,18 +31,21 @@ const HelpCenter = () => {
             icon: <BookOpen className="w-8 h-8" />,
             title: "Getting Started",
             description: "Learn the basics of using MyDishWizard and setting up your kitchen.",
+            href: '/How-it-Works',
             action: () => navigate('/How-it-Works')
         },
         {
             icon: <Utensils className="w-8 h-8" />,
             title: "Dr. Foodie Assistant",
             description: "How to get the best recipe recommendations from Dr. Foodie.",
+            href: '/ai-personalization',
             action: () => navigate('/ai-personalization')
         },
         {
             icon: <Users className="w-8 h-8" />,
             title: "Community",
             description: "Share your masterpieces and interact with other foodies.",
+            href: '/blog',
             action: () => navigate('/blog')
         },
         {
@@ -213,7 +212,7 @@ const HelpCenter = () => {
                                     <div className="w-16 h-16 rounded-2xl bg-brand-primary/10 flex items-center justify-center mx-auto mb-6 text-brand-accent group-hover:bg-brand-accent group-hover:text-white transition-all duration-300">
                                         {cat.icon}
                                     </div>
-                                    <h3 className="text-lg font-bold text-brand-dark mb-3">{cat.title}</h3>
+                                    <h3 className="text-lg font-bold text-brand-dark mb-3">{cat.href ? <a href={cat.href} onClick={plainClickStop(() => cat.action())}>{cat.title}</a> : cat.title}</h3>
                                     <p className="text-brand-dark/60 text-sm leading-relaxed">{cat.description}</p>
                                 </motion.div>
                             ))}

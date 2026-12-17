@@ -6,15 +6,11 @@ import NavBar from '../components/layout/NavBar';
 import Footer from '../components/layout/Footer';
 import PageTransitionOverlay from '../animations/pages/PageTransitionOverlay';
 import { usePageSEO } from '../shared/hooks/usePageSEO';
+import { ROUTE_SEO } from '../seo/routeSeo';
+import { plainClick } from '../shared/utils/crawlableLink';
 
 const PrivacyPolicy = () => {
-    usePageSEO({
-        title: 'Privacy Policy — Data & Security | MyDishWizard',
-        description:
-            'Read how MyDishWizard collects, uses, and protects your personal information, saved recipes, and meal planning data.',
-        keywords: 'MyDishWizard privacy policy, recipe app data security',
-        canonicalPath: '/privacy-policy',
-    });
+    usePageSEO({ ...ROUTE_SEO['/privacy-policy'], canonicalPath: '/privacy-policy' });
 
     const navigate = useNavigate();
     const [isTransitioning, setIsTransitioning] = useState(false);
@@ -131,13 +127,13 @@ const PrivacyPolicy = () => {
                             <p className="text-white/80 mb-10 text-lg">
                                 If you have any questions or concerns about our privacy practices, our team is here to help and clarify.
                             </p>
-                            <button
-                                onClick={() => navigate('/contact-us')}
+                            <a href="/contact-us"
+                                onClick={plainClick(() => navigate('/contact-us'))}
                                 className="inline-flex items-center gap-2 px-10 py-4 rounded-full bg-white text-brand-dark font-bold hover:bg-brand-accent hover:text-white transition-all duration-300 shadow-lg hover:shadow-brand-accent/20"
                             >
                                 <span>Get in Touch</span>
                                 <RefreshCw className="w-4 h-4" />
-                            </button>
+                            </a>
                         </div>
                     </div>
                 </section>

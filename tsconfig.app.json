@@ -24,5 +24,6 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true
   },
-  "include": ["src", "src/features/landingpage/components/FirstSection.tsx"]
+  "include": ["src", "src/features/landingpage/components/FirstSection.tsx"],
+  "exclude": ["src/ssr-entry.tsx"]
 }

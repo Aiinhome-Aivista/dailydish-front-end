@@ -1,17 +1,13 @@
-
-
 import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Soup, ChefHat, Utensils, Flame, Salad } from "lucide-react";
 
-const icons = [
-  { icon: "soup_kitchen", color: "#D9D9D9" },
-  { icon: "kebab_dining", color: "#D9D9D9" },
-  { icon: "bakery_dining", color: "#D9D9D9" },
-  { icon: "restaurant", color: "#D9D9D9" },
-  { icon: "lunch_dining", color: "#D9D9D9" },
-  { icon: "ramen_dining", color: "#D9D9D9" },
-  { icon: "local_pizza", color: "#D9D9D9" },
-  { icon: "icecream", color: "#D9D9D9" },
-  { icon: "local_cafe", color: "#D9D9D9" },
+const DISH_ICONS = [
+  { Icon: Soup, label: "Simmering flavors..." },
+  { Icon: ChefHat, label: "Prepping your kitchen..." },
+  { Icon: Utensils, label: "Setting the table..." },
+  { Icon: Flame, label: "Warming up the stove..." },
+  { Icon: Salad, label: "Selecting fresh ingredients..." },
 ];
 
 const DailyDishLoader: React.FC = () => {
@@ -19,62 +15,62 @@ const DailyDishLoader: React.FC = () => {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % icons.length);
-    }, 1300);
+      setActiveIndex((prev) => (prev + 1) % DISH_ICONS.length);
+    }, 1200);
     return () => clearInterval(interval);
   }, []);
 
-  const getVisibleIcons = () => {
-    const visibleItems = [];
-    for (let i = -2; i <= 2; i++) {
-      const index = (activeIndex + i + icons.length) % icons.length;
-      let position = "";
-      if (i === -2) position = "far-left";
-      else if (i === -1) position = "left";
-      else if (i === 0) position = "center";
-      else if (i === 1) position = "right";
-      else if (i === 2) position = "far-right";
-
-      visibleItems.push({ ...icons[index], key: icons[index].icon, position });
-    }
-    return visibleItems;
-  };
+  const current = DISH_ICONS[activeIndex];
+  const ActiveIcon = current.Icon;
 
   return (
-    <div className="fixed inset-0 flex flex-col items-center justify-center text-center space-y-3 z-100 ">
-   
-      <div className="relative flex items-center justify-center h-20 w-full">
-        {getVisibleIcons().map((item) => (
-          <span
-            key={item.key}
-            className={`material-symbols-outlined absolute transition-all duration-500 ease-in-out
-              ${item.position === "center" ? "text-6xl opacity-100 z-20" : ""}
-              ${item.position === "left" || item.position === "right" ? "text-3xl z-10" : ""}
-              ${item.position === "far-left" || item.position === "far-right" ? "text-xl opacity-0 z-0" : ""}
-            `}
-            style={{
-              transform:
-                item.position === "center"
-                  ? "translateX(0) translateY(0) scale(1.5)"
-                  : item.position === "left"
-                  ? "translateX(-70px) translateY(10px) scale(1)"
-                  : item.position === "right"
-                  ? "translateX(70px) translateY(10px) scale(1)"
-                  : item.position === "far-left"
-                  ? "translateX(-120px) translateY(25px) scale(0.5)"
-                  : "translateX(120px) translateY(25px) scale(0.5)",
-              color: item.position === "center" ? "#231915" : item.color,
-            }}
-          >
-            {item.icon}
-          </span>
-        ))}
+    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#FFFBF5] px-6 text-center select-none">
+      {/* Warm Brand Glow & Icon Ring */}
+      <div className="relative flex items-center justify-center w-24 h-24 mb-6">
+        <motion.div
+          animate={{ scale: [1, 1.12, 1], opacity: [0.45, 0.85, 0.45] }}
+          transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#E85D04]/30 via-[#F48C06]/25 to-[#FACC15]/35 blur-md"
+        />
+        <motion.div
+          animate={{ rotate: 360 }}
+          transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
+          className="absolute inset-0 rounded-full border-4 border-[#F3DFCE] border-t-[#E85D04] border-r-[#F48C06]"
+        />
+        <div className="relative w-16 h-16 rounded-full bg-[#FFF0E5] border border-[#E85D04]/20 flex items-center justify-center shadow-sm">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeIndex}
+              initial={{ opacity: 0, scale: 0.7 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.7 }}
+              transition={{ duration: 0.25 }}
+            >
+              <ActiveIcon className="w-8 h-8 text-[#E85D04]" strokeWidth={2.2} />
+            </motion.div>
+          </AnimatePresence>
+        </div>
       </div>
 
-     
-      <p className="text-md text-brand-dark tracking-wide animate-pulse font-bold">
-        Preparing your Cuisine...
+      {/* Brand Name */}
+      <div className="text-2xl font-extrabold tracking-tight mb-1.5">
+        <span className="text-[#231915]">MyDish</span>
+        <span className="text-[#E85D04]">Wizard</span>
+      </div>
+
+      {/* Dynamic Subtitle */}
+      <p className="text-sm font-semibold text-[#9C6644] min-h-[1.25rem]">
+        {current.label}
       </p>
+
+      {/* Indeterminate Brand Progress Bar */}
+      <div className="w-44 h-1.5 mt-5 rounded-full bg-[#F3DFCE] overflow-hidden">
+        <motion.div
+          animate={{ x: ["-100%", "100%"] }}
+          transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
+          className="w-1/2 h-full rounded-full bg-gradient-to-r from-[#E85D04] via-[#FACC15] to-[#F48C06]"
+        />
+      </div>
     </div>
   );
 };

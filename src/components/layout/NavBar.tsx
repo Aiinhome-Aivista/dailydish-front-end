@@ -8,6 +8,7 @@ import PageTransitionOverlay from '../../animations/pages/PageTransitionOverlay'
 import { useAuth } from '../../features/auth/hooks/useAuth';
 import LogOutModal from '../modal/pages/LogOutModal';
 import BrandName from '../common/BrandName';
+import { plainClick } from '../../shared/utils/crawlableLink';
 
 interface NavBarProps {
     onLoginClick?: () => void;
@@ -81,7 +82,7 @@ const NavBar = ({ onLoginClick, onSignUpClick, showBackButton, onBackClick }: Na
                             <ArrowLeft size={18} />
                         </button>
                     )}
-                    <div className="flex items-center gap-2 cursor-pointer" onClick={handleLogoClick}>
+                    <a href="/" className="flex items-center gap-2 cursor-pointer" onClick={plainClick(handleLogoClick)} aria-label="MyDishWizard home">
                     <LogoLoop
                         items={[cookerIcon]}
                         speed={0}
@@ -100,13 +101,14 @@ const NavBar = ({ onLoginClick, onSignUpClick, showBackButton, onBackClick }: Na
                         )}
                     />
                     <BrandName className="text-xl" />
-                    </div>
+                    </a>
                 </div>
 
                 {/* Desktop Menu */}
                 <div className="hidden md:flex gap-4 font-bold text-sm items-center">
-                    <motion.button
-                        onClick={() => handleNavigation("/How-it-Works", 'top')}
+                    <motion.a
+                        href="/How-it-Works"
+                        onClick={plainClick(() => handleNavigation("/How-it-Works", 'top'))}
                         className={`px-4 py-1.5 rounded-full transition-colors cursor-pointer ${
                             location.pathname === '/How-it-Works'
                                 ? 'bg-[#FF5400] text-white shadow-sm'
@@ -117,9 +119,10 @@ const NavBar = ({ onLoginClick, onSignUpClick, showBackButton, onBackClick }: Na
                         transition={{ type: "spring", stiffness: 400, damping: 10 }}
                     >
                         How it Works
-                    </motion.button>
-                    <motion.button
-                        onClick={() => handleNavigation("/explore-recipes", 'top')}
+                    </motion.a>
+                    <motion.a
+                        href="/explore-recipes"
+                        onClick={plainClick(() => handleNavigation("/explore-recipes", 'top'))}
                         className={`px-4 py-1.5 rounded-full transition-colors cursor-pointer ${
                             location.pathname === '/explore-recipes'
                                 ? 'bg-[#FDE047] text-[#422006] shadow-sm'
@@ -130,9 +133,10 @@ const NavBar = ({ onLoginClick, onSignUpClick, showBackButton, onBackClick }: Na
                         transition={{ type: "spring", stiffness: 400, damping: 10 }}
                     >
                         Explore Recipes
-                    </motion.button>
-                    <motion.button
-                        onClick={() => handleNavigation("/blog", 'top')}
+                    </motion.a>
+                    <motion.a
+                        href="/blog"
+                        onClick={plainClick(() => handleNavigation("/blog", 'top'))}
                         className={`px-4 py-1.5 rounded-full transition-colors cursor-pointer ${
                             location.pathname === '/blog' || location.pathname.startsWith('/blog/')
                                 ? 'bg-[#E11D48] text-white shadow-sm'
@@ -143,7 +147,7 @@ const NavBar = ({ onLoginClick, onSignUpClick, showBackButton, onBackClick }: Na
                         transition={{ type: "spring", stiffness: 400, damping: 10 }}
                     >
                         Community
-                    </motion.button>
+                    </motion.a>
                 </div>
 
                 {/* Actions */}
@@ -205,10 +209,10 @@ const NavBar = ({ onLoginClick, onSignUpClick, showBackButton, onBackClick }: Na
                 {/* Mobile Menu Overlay */}
                 {isOpen && (
                     <div className="absolute top-full left-0 w-full bg-brand-light shadow-lg border-t border-[#E85D04]/10 flex flex-col items-center py-6 gap-5 md:hidden z-50">
-                        <button className={`text-[#FF5400] font-semibold cursor-pointer ${location.pathname === '/How-it-Works' ? 'font-bold underline' : ''}`} onClick={() => { setIsOpen(false); handleNavigation("/How-it-Works", 'top'); }}>How it Works</button>
+                        <a href="/How-it-Works" className={`text-[#FF5400] font-semibold cursor-pointer ${location.pathname === '/How-it-Works' ? 'font-bold underline' : ''}`} onClick={plainClick(() => { setIsOpen(false); handleNavigation("/How-it-Works", 'top'); })}>How it Works</a>
                         <a href="#" className="text-brand-dark font-medium cursor-pointer" onClick={() => setIsOpen(false)}>Pricing</a>
-                        <button className={`text-[#FACC15] font-semibold cursor-pointer ${location.pathname === '/explore-recipes' ? 'font-bold underline' : ''}`} onClick={() => { setIsOpen(false); handleNavigation("/explore-recipes", 'top'); }}>Explore Recipes</button>
-                        <button className={`text-[#E11D48] font-semibold cursor-pointer ${location.pathname === '/blog' || location.pathname.startsWith('/community') ? 'font-bold underline' : ''}`} onClick={() => { setIsOpen(false); handleNavigation("/blog", 'top'); }}>Community</button>
+                        <a href="/explore-recipes" className={`text-[#FACC15] font-semibold cursor-pointer ${location.pathname === '/explore-recipes' ? 'font-bold underline' : ''}`} onClick={plainClick(() => { setIsOpen(false); handleNavigation("/explore-recipes", 'top'); })}>Explore Recipes</a>
+                        <a href="/blog" className={`text-[#E11D48] font-semibold cursor-pointer ${location.pathname === '/blog' || location.pathname.startsWith('/community') ? 'font-bold underline' : ''}`} onClick={plainClick(() => { setIsOpen(false); handleNavigation("/blog", 'top'); })}>Community</a>
                         <hr className="w-1/2 border-brand-dark opacity-20" />
 
                         {isLoggedIn ? (
