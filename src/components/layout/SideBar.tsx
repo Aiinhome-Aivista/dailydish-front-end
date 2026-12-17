@@ -26,13 +26,19 @@ const NavItem = ({
   <Link
     to={to}
     onClick={onClick}
-    className={`relative group flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 font-bold text-sm ${isActive
+    className={`relative group flex items-center py-3 rounded-xl transition-colors duration-150 font-bold text-sm ${isActive
       ? 'bg-[#FFF0E5] text-brand-accent border border-[#E85D04]/30 shadow-xs'
       : 'text-brand-primary hover:bg-brand-light/50 hover:text-brand-dark '
-      } ${isCollapsed ? 'justify-center px-2' : ''}`}
+      } ${isCollapsed ? 'justify-center px-2 gap-0' : 'px-4 gap-3'}`}
   >
-    <span className="material-symbols-outlined text-[24px]">{icon}</span>
-    {!isCollapsed && <span className="whitespace-nowrap overflow-hidden transition-all duration-300">{label}</span>}
+    <span className="material-symbols-outlined text-[24px] shrink-0">{icon}</span>
+    <span
+      className={`whitespace-nowrap overflow-hidden transition-[max-width,opacity] duration-200 ease-out ${
+        isCollapsed ? 'max-w-0 opacity-0' : 'max-w-[160px] opacity-100'
+      }`}
+    >
+      {label}
+    </span>
     {isCollapsed && (
       <div className="absolute left-full top-1/2 -translate-y-1/2 ml-3 px-3 py-1.5 bg-[#231915] text-[#FFFBF5] text-xs font-medium rounded-md opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap z-50 pointer-events-none shadow-lg border border-[#FFF0E5]/20">
         {label}
@@ -67,21 +73,23 @@ const SideBar = ({ isOpen, onClose }: SideBarProps) => {
       <aside
         className={`
           fixed top-0 left-0 z-50 h-full bg-brand-beige border-r border-brand-primary
-          transition-all duration-300 ease-in-out flex flex-col
+          transition-[width,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col
           ${isOpen ? 'translate-x-0' : '-translate-x-full'}
           ${effectiveCollapsed ? 'w-20' : 'w-64'}
           md:translate-x-0 md:static md:flex
         `}
       >
         {/* Logo and Title */}
-        <div className={`flex items-center ${effectiveCollapsed ? 'justify-center px-3' : 'justify-between px-3'} h-14 md:h-16 bg-[#FFF0E5] shrink-0 transition-all`}>
-          <div className="flex items-center gap-2 min-w-0">
+        <div className={`flex items-center ${effectiveCollapsed ? 'justify-center px-3' : 'justify-between px-3'} h-14 md:h-16 bg-[#FFF0E5] shrink-0 overflow-hidden`}>
+          <div className="flex items-center gap-2 min-w-0 overflow-hidden">
             <img src={Logo} alt="MyDishWizard Logo" className="w-8 h-8 object-contain shrink-0" />
-            {!effectiveCollapsed && (
-              <h1 className="text-base font-bold whitespace-nowrap">
-                <BrandName />
-              </h1>
-            )}
+            <h1
+              className={`text-base font-bold whitespace-nowrap overflow-hidden transition-[max-width,opacity] duration-200 ease-out ${
+                effectiveCollapsed ? 'max-w-0 opacity-0' : 'max-w-[150px] opacity-100'
+              }`}
+            >
+              <BrandName />
+            </h1>
           </div>
 
           {/* Mobile Close Button */}

@@ -63,10 +63,14 @@ const AppLayout = () => {
       {/* Main Content Area (Right side of Sidebar) */}
       <div className="relative flex flex-1 flex-col overflow-y-auto overflow-x-hidden">
 
-        <div className="absolute inset-0 flex justify-center  pointer-events-none z-0">
+        <div
+          className="fixed inset-0 flex justify-center pointer-events-none z-0 overflow-hidden"
+          style={{ contain: 'strict' }}
+        >
           <img
             src={BgImage}
             alt="Healthy Food Background"
+            decoding="async"
             className="object-cover w-full h-full opacity-30"
           />
         </div>
